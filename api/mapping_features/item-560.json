@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/473", "@type": "o-module-mapping:Feature", "o:id": 473, "o:item": {"@id": "http://localhost:8080/api/items/560", "o:id": 560}, "o:media": null, "o:label": "王氏宅", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.0100169, 30.8890109]}]

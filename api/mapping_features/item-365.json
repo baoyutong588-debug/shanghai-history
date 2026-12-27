@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/424", "@type": "o-module-mapping:Feature", "o:id": 424, "o:item": {"@id": "http://localhost:8080/api/items/365", "o:id": 365}, "o:media": null, "o:label": "郑洞国旧居", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.4354594, 31.2097689]}]

@@ -1,0 +1,399 @@
+<!DOCTYPE html><html lang="en-US">    <head>
+        <meta charset="utf-8">
+<meta name="viewport" content="width&#x3D;device-width,&#x20;initial-scale&#x3D;1">
+<meta name="description" content="&#x4E0A;&#x6D77;&#x56FE;&#x4E66;&#x9986;&#x5F00;&#x653E;&#x6570;&#x636E;&#x91CC;&#x7684;&#x8001;&#x5EFA;&#x7B51;&#x4E0E;&#x5386;&#x53F2;&#x4E8B;&#x4EF6;&#xFF1A;&#x5EFA;&#x7B51;&#x5730;&#x56FE;&#x3001;&#x8D44;&#x6599;&#x5E93;&#x4E0E;&#x7279;&#x522B;&#x4E13;&#x9898;&#x3002;&#xC911;&#xAD6D;&#xC5B4;&#xB7;&#xD55C;&#xAD6D;&#xC5B4;&#xB7;English.">
+<meta property="og&#x3A;site_name" content="&#x4E0A;&#x6D77;&#x5386;&#x53F2;&#x8D44;&#x6599;&#x20;&#xB7;&#x20;&#xC0C1;&#xD558;&#xC774;&#x20;&#xC5ED;&#xC0AC;&#xC790;&#xB8CC;&#x20;&#xB7;&#x20;Shanghai&#x20;History&#x20;Archive">
+<meta property="og&#x3A;description" content="&#x4E0A;&#x6D77;&#x56FE;&#x4E66;&#x9986;&#x5F00;&#x653E;&#x6570;&#x636E;&#x91CC;&#x7684;&#x8001;&#x5EFA;&#x7B51;&#x4E0E;&#x5386;&#x53F2;&#x4E8B;&#x4EF6;&#x20;&#xB7;&#x20;&#xC0C1;&#xD558;&#xC774;&#xC758;&#x20;&#xC61B;&#x20;&#xAC74;&#xCD95;&#xACFC;&#x20;&#xC5ED;&#xC0AC;&#x20;&#xB7;&#x20;Old&#x20;buildings&#x20;and&#x20;history&#x20;of&#x20;Shanghai">        <title>王元化故居 · 상하이 역사자료</title>        <link href="../../../../application/asset/css/iconfonts.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../application/asset/css/resource-page-blocks.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../modules/Mapping/asset/vendor/leaflet/dist/leaflet.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../modules/Mapping/asset/vendor/leaflet.markercluster/dist/MarkerCluster.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../modules/Mapping/asset/vendor/leaflet.markercluster/dist/MarkerCluster.Default.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../modules/Mapping/asset/vendor/leaflet.fullscreen/Control.FullScreen.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../modules/Mapping/asset/css/mapping.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../themes/foundation/asset/css/seafoam.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../themes/foundation/asset/css/lang-toggle.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../themes/foundation/asset/css/shl-fonts.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../themes/foundation/asset/css/shl-style.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../themes/foundation/asset/css/shl-print.css" media="print" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../themes/foundation/asset/img/shl-favicon.svg" rel="icon" type="image&#x2F;svg&#x2B;xml">                <script  src="https&#x3A;&#x2F;&#x2F;code.jquery.com&#x2F;jquery-3.7.1.min.js"></script><script src="../../../../static-shim.js"></script>
+<script  src="../../../../themes/foundation/asset/vendor/foundation/foundation.min.js"></script>
+<script  src="../../../../application/asset/js/global.js"></script>
+<script  src="../../../../themes/foundation/asset/js/omeka-foundation.js"></script>
+<script  src="../../../../modules/Mapping/asset/vendor/leaflet/dist/leaflet.js"></script>
+<script  src="../../../../modules/Mapping/asset/vendor/leaflet.markercluster/dist/leaflet.markercluster-src.js"></script>
+<script  src="../../../../modules/Mapping/asset/vendor/leaflet.fullscreen/Control.FullScreen.js"></script>
+<script  src="../../../../modules/Mapping/asset/vendor/leaflet-providers/leaflet-providers.js"></script>
+<script  src="../../../../modules/Mapping/asset/js/mapping-basemap.js"></script>
+<script >
+    //<!--
+    MappingBasemap.credentials.CartoDB.apikey = "";
+MappingBasemap.credentials.MapBox.accessToken = "";
+    //-->
+</script>
+<script  src="../../../../modules/Mapping/asset/vendor/Leaflet.Deflate/dist/L.Deflate.js"></script>
+<script  src="../../../../modules/Mapping/asset/js/MappingModule.js"></script>
+<script  src="../../../../modules/Mapping/asset/js/mapping-show.js"></script>
+<script  src="../../../../modules/Mapping/asset/js/control.fit-bounds.js"></script>
+<script  src="../../../../themes/foundation/asset/js/lang-toggle.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-map-callouts.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-carousel.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-filter.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-reco.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-walk.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-print.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-copy.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-item.js"></script>
+<script >
+    //<!--
+    
+Omeka.jsTranslate = function(str) {
+    var jsTranslations = {"Something went wrong":"Something went wrong","Make private":"Make private","Make public":"Make public","Expand":"Expand","Collapse":"Collapse","You have unsaved changes.":"You have unsaved changes.","Restore item set":"Restore item set","Close icon set":"Close icon set","Open icon set":"Open icon set","[Untitled]":"[Untitled]","Failed loading resource template from API":"Failed loading resource template from API","Restore property":"Restore property","There are no available pages.":"There are no available pages.","Please enter a valid language tag":"Please enter a valid language tag","Title":"Title","Description":"Description","Unknown block layout":"Unknown block layout","Required field must be completed":"Required field must be completed","Select a group":"Select a group","Return to groups":"Return to groups"};
+    return (str in jsTranslations) ? jsTranslations[str] : str;
+};
+    //-->
+</script>        <style>
+    .banner {
+        height: auto;
+                background-position: center;
+    }
+</style>    </head>
+
+    <body class="item&#x20;resource&#x20;show&#x20;dropdown-menu">    
+        <div id="offCanvas" class="off-canvas position-left" data-off-canvas>
+            <nav id="offcanvas-nav" aria-label="Main Navigation">
+<ul class="vertical menu accordion-menu" data-accordion-menu data-submenu-toggle="true">
+                                                        <li>
+                <a
+                    class="nav-header"
+                    href="../../page/shanghai-buildings-map/index.html"
+                                        >
+                                                <span class=""></span>
+                                        建筑地图 · 건축 지도 · Architecture Map                </a>
+            </li>
+                                                                <li>
+                <a
+                    class="nav-header"
+                    href="../q-f492423a13/index.html"
+                                        >
+                                                <span class=""></span>
+                                        资料库 · 자료실 · The Archive                </a>
+            </li>
+                                                                                <li class="dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="../../page/specials/index.html">
+                        特别专题 · 특별 기획 · Special Features                    </a>
+                    
+<ul class="menu vertical nested">
+					        
+                      <li>
+                <a
+                    class="nav-header"
+                    href="../../page/wukang/index.html"
+                                        >
+                                                <span class=""></span>
+                                        武康路 · 우캉로 · Wukang Road                </a>
+            </li>
+            				        
+                      <li>
+                <a
+                    class="nav-header"
+                    href="../../page/songhu/index.html"
+                                        >
+                                                <span class=""></span>
+                                        淞沪会战 · 쑹후 전투 · The Battle of Shanghai                </a>
+            </li>
+            				        
+                      <li>
+                <a
+                    class="nav-header"
+                    href="../../page/korea-special/index.html"
+                                        >
+                                                <span class=""></span>
+                                        大韩民国临时政府在上海 · 상하이의 대한민국 임시정부 · The Korean Provisional Government in Shanghai                </a>
+            </li>
+            </ul>
+                </li>
+                                                                            <li>
+                <a
+                    class="nav-header"
+                    href="../../page/gallery/index.html"
+                                        >
+                                                <span class=""></span>
+                                        光影长廊 · 빛의 회랑 · Gallery of Light                </a>
+            </li>
+                                                                <li>
+                <a
+                    class="nav-header"
+                    href="../../page/contact/index.html"
+                                        >
+                                                <span class=""></span>
+                                        联系我们 · 연락처 · Contact Us                </a>
+            </li>
+            </ul>
+</nav>        </div>
+        <div class="off-canvas-content" data-off-canvas-content>
+            <a id="skipnav" href="#content">Skip to main content</a>
+                        <header>
+                                <div class="top-bar" id="dropdown-bar">
+    <div class="top-bar-left">
+        <nav class="title-bar" data-responsive-toggle="responsive-menu" data-hide-for="large" aria-label="Mobile navigation">
+            <button class="menu-toggle" type="button" data-toggle="offCanvas" aria-label="Menu"><i class="fas fa-bars"></i></button>
+        </nav>
+                <h1 class="site-title"><a href="../../index.html"><span class="site-title-label ">상하이 역사자료</span></a></h1>
+    </div>
+    <nav class="top-bar-right" id="responsive-menu" aria-label="Main">
+        <div class="flex-fix">
+            <nav id="main-nav" aria-label="Main Navigation">
+<ul class="dropdown menu" data-dropdown-menu>
+                                                        <li>
+                <a
+                    class="nav-header"
+                    href="../../page/shanghai-buildings-map/index.html"
+                                        >
+                                                <span class=""></span>
+                                        建筑地图 · 건축 지도 · Architecture Map                </a>
+            </li>
+                                                                <li>
+                <a
+                    class="nav-header"
+                    href="../q-f492423a13/index.html"
+                                        >
+                                                <span class=""></span>
+                                        资料库 · 자료실 · The Archive                </a>
+            </li>
+                                                                                <li class="dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="../../page/specials/index.html">
+                        特别专题 · 특별 기획 · Special Features                    </a>
+                    
+<ul class="menu vertical nested">
+					        
+                      <li>
+                <a
+                    class="nav-header"
+                    href="../../page/wukang/index.html"
+                                        >
+                                                <span class=""></span>
+                                        武康路 · 우캉로 · Wukang Road                </a>
+            </li>
+            				        
+                      <li>
+                <a
+                    class="nav-header"
+                    href="../../page/songhu/index.html"
+                                        >
+                                                <span class=""></span>
+                                        淞沪会战 · 쑹후 전투 · The Battle of Shanghai                </a>
+            </li>
+            				        
+                      <li>
+                <a
+                    class="nav-header"
+                    href="../../page/korea-special/index.html"
+                                        >
+                                                <span class=""></span>
+                                        大韩民国临时政府在上海 · 상하이의 대한민국 임시정부 · The Korean Provisional Government in Shanghai                </a>
+            </li>
+            </ul>
+                </li>
+                                                                            <li>
+                <a
+                    class="nav-header"
+                    href="../../page/gallery/index.html"
+                                        >
+                                                <span class=""></span>
+                                        光影长廊 · 빛의 회랑 · Gallery of Light                </a>
+            </li>
+                                                                <li>
+                <a
+                    class="nav-header"
+                    href="../../page/contact/index.html"
+                                        >
+                                                <span class=""></span>
+                                        联系我们 · 연락처 · Contact Us                </a>
+            </li>
+            </ul>
+</nav>        </div>
+    </nav>
+    <button type="button" class="search-toggle closed button" aria-controls="search-form" aria-expanded="false" aria-label="Toggle search form"><i class="fas fa-search"></i></button>
+</div>
+<div id="search-container" class="closed">
+    <form action="../index.html" id="search-form" aria-label="搜索 · 검색 · Search" role="search">
+    <input type="text" id="fulltext-search" name="q" value=""
+        placeholder="&#x641C;&#x7D22;&#x5EFA;&#x7B51;&#x3001;&#x4EBA;&#x7269;&#x3001;&#x5730;&#x70B9;&#x20;&#x2F;&#x20;&#xAC74;&#xCD95;&#xB7;&#xC778;&#xBB3C;&#xB7;&#xC7A5;&#xC18C;&#x20;&#xAC80;&#xC0C9;&#x20;&#x2F;&#x20;Search&#x20;buildings,&#x20;people,&#x20;places" aria-label="搜索 · 검색 · Search">
+    <button id="search-submit" type="submit" aria-label="搜索 · 검색 · Search" title="搜索 · 검색 · Search"><span class="o-icon-search" aria-hidden="true"></span></button>
+</form>
+</div>
+                            </header>
+                        <div id="content" role="main">
+                                
+<div class="resource-title">
+<h2><span class="title">王元化故居</span></h2><h3 class="label">Item</h3>
+</div>
+
+<div class="stack">
+        
+        
+        
+    <div class="grid-x grid-margin-x">
+        
+                <div class="main-with-sidebar cell medium-8">
+                                        <dl>
+    <div class="property">
+        <dt>
+        Title                </dt>
+                        <dd class="value literal" lang="">
+                        <span class="value-content">王元化故居</span>
+                                            </dd>
+            </div>
+    <div class="property">
+        <dt>
+        Description                </dt>
+                        <dd class="value literal" lang="">
+                        <span class="value-content">武康路100弄建于1918年，是当时来沪发展的美商德士古石油公司为其高级职员建造的公寓，建筑为欧陆风格的花园住宅。弄内共有4幢三层英式乡村别墅式的住宅，其中1号与2号联立。住宅山墙和外墙上均有半露木构架，红砖勒脚，屋顶高大而且坡度陡，干粘石墙面，门前有五级台阶。住宅底楼南向有连续拱形敞廊，二楼有宽大的长长的带木质栅栏的内阳台，面向一大片绿荫草坪，楼梯护栏有着精致的雕花图案。三楼为斜坡屋顶，同样有裸露木架构，住宅顶部有小露台。北面入口较小，门前有简单的廊柱和五级台阶，廊柱上部设置阳台。1949年新中国成立前夕，外侨撤离回国。上海解放后，该房产由上海市委机关安排给华东局高干居住，弄内1号的花园洋房分配给了王元化。尽管后来他因胡风案蒙冤受屈，但这里却存留下了他与妻子张可无忧无虑的一段美好岁月。</span>
+                                            </dd>
+            </div>
+    <div class="property">
+        <dt>
+        Identifier                </dt>
+                        <dd class="value uri" lang="">
+                        <span class="value-content"><a class="uri-value-link" target="_blank" href="http&#x3A;&#x2F;&#x2F;data.library.sh.cn&#x2F;entity&#x2F;architecture&#x2F;ekj8766dtt3jlui6">上海图书馆建筑URI</a></span>
+                                            </dd>
+            </div>
+    <div class="property">
+        <dt>
+        Source                </dt>
+                        <dd class="value literal" lang="">
+                        <span class="value-content">上海图书馆开放数据平台</span>
+                                            </dd>
+            </div>
+    <div class="property">
+        <dt>
+        Type                </dt>
+                        <dd class="value literal" lang="">
+                        <span class="value-content">武康路建筑</span>
+                                            </dd>
+            </div>
+    <div class="property">
+        <dt>
+        Date Created                </dt>
+                        <dd class="value literal" lang="">
+                        <span class="value-content">1918</span>
+                                            </dd>
+            </div>
+    <div class="property">
+        <dt>
+        Medium                </dt>
+                        <dd class="value literal" lang="">
+                        <span class="value-content">建筑结构：3层花园别墅，东南立面，砖木结构</span>
+                                            </dd>
+            </div>
+    <div class="property">
+        <dt>
+        Subject                </dt>
+                        <dd class="value literal" lang="">
+                        <span class="value-content">建筑风格：英国乡村别墅式</span>
+                                            </dd>
+                        <dd class="value literal" lang="">
+                        <span class="value-content">名人旧居</span>
+                                            </dd>
+            </div>
+    <div class="property">
+        <dt>
+        Spatial Coverage                </dt>
+                        <dd class="value literal" lang="">
+                        <span class="value-content">武康路100弄1号</span>
+                                            </dd>
+                        <dd class="value literal" lang="">
+                        <span class="value-content">里弄：武康路100弄</span>
+                                            </dd>
+                        <dd class="value uri" lang="">
+                        <span class="value-content"><a class="uri-value-link" target="_blank" href="http&#x3A;&#x2F;&#x2F;data.library.sh.cn&#x2F;entity&#x2F;road&#x2F;24v4webnqbccmflv">武康路</a></span>
+                                            </dd>
+            </div>
+    <div class="property">
+        <dt>
+        Creator                </dt>
+                        <dd class="value uri" lang="">
+                        <span class="value-content"><a class="uri-value-link" target="_blank" href="http&#x3A;&#x2F;&#x2F;data.library.sh.cn&#x2F;entity&#x2F;organization&#x2F;qs5ghpk0pi0iopse">设计者：美商德士古石油公司</a></span>
+                                            </dd>
+            </div>
+    <div class="property">
+        <dt>
+        Relation                </dt>
+                        <dd class="value uri" lang="">
+                        <span class="value-content"><a class="uri-value-link" target="_blank" href="http&#x3A;&#x2F;&#x2F;data.library.sh.cn&#x2F;entity&#x2F;person&#x2F;v2smz2y37d6dubme">张可</a></span>
+                                            </dd>
+                        <dd class="value uri" lang="">
+                        <span class="value-content"><a class="uri-value-link" target="_blank" href="http&#x3A;&#x2F;&#x2F;data.library.sh.cn&#x2F;entity&#x2F;person&#x2F;f3szpbfqgv7me65u">王元化</a></span>
+                                            </dd>
+                        <dd class="value uri" lang="">
+                        <span class="value-content"><a class="uri-value-link" target="_blank" href="http&#x3A;&#x2F;&#x2F;data.library.sh.cn&#x2F;entity&#x2F;person&#x2F;gbvhm8wleb1a1y1k">王承义</a></span>
+                                            </dd>
+            </div>
+</dl>
+<dl class="item-sets">
+    <div class="property">
+        <dt>Item sets</dt>
+                <dd class="value">
+            <a href="../../item-set/12/index.html">上海建筑（上海图书馆开放数据）</a>
+        </dd>
+            </div>
+</dl>
+
+<div id="mapping-section" class="section">
+    <div id="mapping-map" style="height:700px;"
+        data-mapping="null"
+        data-disable-clustering="0"
+        data-basemap-provider=""
+        data-features-url="/s/shanghaihistory/mapping/index/get-features"
+        data-feature-popup-content-url="/s/shanghaihistory/mapping/index/get-feature-popup-content"
+        data-items-query="{&quot;id&quot;:348}"
+        data-features-query="[]">
+    </div>
+</div>
+                    </div>
+        
+            </div>
+    
+    <script type="application/ld+json">{"@context":"http:\/\/localhost:8080\/api-context","@id":"http:\/\/localhost:8080\/api\/items\/348","@type":["o:Item","dctype:PhysicalObject"],"o:id":348,"o:is_public":true,"o:owner":{"@id":"http:\/\/localhost:8080\/api\/users\/1","o:id":1},"o:resource_class":{"@id":"http:\/\/localhost:8080\/api\/resource_classes\/32","o:id":32},"o:resource_template":null,"o:thumbnail":null,"o:title":"\u738b\u5143\u5316\u6545\u5c45","thumbnail_display_urls":{"large":null,"medium":null,"square":null},"o:created":{"@value":"2026-12-06T14:23:19+00:00","@type":"http:\/\/www.w3.org\/2001\/XMLSchema#dateTime"},"o:modified":{"@value":"2026-12-13T10:16:48+00:00","@type":"http:\/\/www.w3.org\/2001\/XMLSchema#dateTime"},"o:primary_media":null,"o:media":[],"o:item_set":[{"@id":"http:\/\/localhost:8080\/api\/item_sets\/12","o:id":12}],"o:site":[{"@id":"http:\/\/localhost:8080\/api\/sites\/1","o:id":1}],"dcterms:title":[{"type":"literal","property_id":1,"property_label":"Title","is_public":true,"@value":"\u738b\u5143\u5316\u6545\u5c45"}],"dcterms:description":[{"type":"literal","property_id":4,"property_label":"Description","is_public":true,"@value":"\u6b66\u5eb7\u8def100\u5f04\u5efa\u4e8e1918\u5e74\uff0c\u662f\u5f53\u65f6\u6765\u6caa\u53d1\u5c55\u7684\u7f8e\u5546\u5fb7\u58eb\u53e4\u77f3\u6cb9\u516c\u53f8\u4e3a\u5176\u9ad8\u7ea7\u804c\u5458\u5efa\u9020\u7684\u516c\u5bd3\uff0c\u5efa\u7b51\u4e3a\u6b27\u9646\u98ce\u683c\u7684\u82b1\u56ed\u4f4f\u5b85\u3002\u5f04\u5185\u5171\u67094\u5e62\u4e09\u5c42\u82f1\u5f0f\u4e61\u6751\u522b\u5885\u5f0f\u7684\u4f4f\u5b85\uff0c\u5176\u4e2d1\u53f7\u4e0e2\u53f7\u8054\u7acb\u3002\u4f4f\u5b85\u5c71\u5899\u548c\u5916\u5899\u4e0a\u5747\u6709\u534a\u9732\u6728\u6784\u67b6\uff0c\u7ea2\u7816\u52d2\u811a\uff0c\u5c4b\u9876\u9ad8\u5927\u800c\u4e14\u5761\u5ea6\u9661\uff0c\u5e72\u7c98\u77f3\u5899\u9762\uff0c\u95e8\u524d\u6709\u4e94\u7ea7\u53f0\u9636\u3002\u4f4f\u5b85\u5e95\u697c\u5357\u5411\u6709\u8fde\u7eed\u62f1\u5f62\u655e\u5eca\uff0c\u4e8c\u697c\u6709\u5bbd\u5927\u7684\u957f\u957f\u7684\u5e26\u6728\u8d28\u6805\u680f\u7684\u5185\u9633\u53f0\uff0c\u9762\u5411\u4e00\u5927\u7247\u7eff\u836b\u8349\u576a\uff0c\u697c\u68af\u62a4\u680f\u6709\u7740\u7cbe\u81f4\u7684\u96d5\u82b1\u56fe\u6848\u3002\u4e09\u697c\u4e3a\u659c\u5761\u5c4b\u9876\uff0c\u540c\u6837\u6709\u88f8\u9732\u6728\u67b6\u6784\uff0c\u4f4f\u5b85\u9876\u90e8\u6709\u5c0f\u9732\u53f0\u3002\u5317\u9762\u5165\u53e3\u8f83\u5c0f\uff0c\u95e8\u524d\u6709\u7b80\u5355\u7684\u5eca\u67f1\u548c\u4e94\u7ea7\u53f0\u9636\uff0c\u5eca\u67f1\u4e0a\u90e8\u8bbe\u7f6e\u9633\u53f0\u30021949\u5e74\u65b0\u4e2d\u56fd\u6210\u7acb\u524d\u5915\uff0c\u5916\u4fa8\u64a4\u79bb\u56de\u56fd\u3002\u4e0a\u6d77\u89e3\u653e\u540e\uff0c\u8be5\u623f\u4ea7\u7531\u4e0a\u6d77\u5e02\u59d4\u673a\u5173\u5b89\u6392\u7ed9\u534e\u4e1c\u5c40\u9ad8\u5e72\u5c45\u4f4f\uff0c\u5f04\u51851\u53f7\u7684\u82b1\u56ed\u6d0b\u623f\u5206\u914d\u7ed9\u4e86\u738b\u5143\u5316\u3002\u5c3d\u7ba1\u540e\u6765\u4ed6\u56e0\u80e1\u98ce\u6848\u8499\u51a4\u53d7\u5c48\uff0c\u4f46\u8fd9\u91cc\u5374\u5b58\u7559\u4e0b\u4e86\u4ed6\u4e0e\u59bb\u5b50\u5f20\u53ef\u65e0\u5fe7\u65e0\u8651\u7684\u4e00\u6bb5\u7f8e\u597d\u5c81\u6708\u3002"}],"dcterms:identifier":[{"type":"uri","property_id":10,"property_label":"Identifier","is_public":true,"@id":"http:\/\/data.library.sh.cn\/entity\/architecture\/ekj8766dtt3jlui6","o:label":"\u4e0a\u6d77\u56fe\u4e66\u9986\u5efa\u7b51URI"}],"dcterms:source":[{"type":"literal","property_id":11,"property_label":"Source","is_public":true,"@value":"\u4e0a\u6d77\u56fe\u4e66\u9986\u5f00\u653e\u6570\u636e\u5e73\u53f0"}],"dcterms:type":[{"type":"literal","property_id":8,"property_label":"Type","is_public":true,"@value":"\u6b66\u5eb7\u8def\u5efa\u7b51"}],"dcterms:created":[{"type":"literal","property_id":20,"property_label":"Date Created","is_public":true,"@value":"1918"}],"dcterms:medium":[{"type":"literal","property_id":26,"property_label":"Medium","is_public":true,"@value":"\u5efa\u7b51\u7ed3\u6784\uff1a3\u5c42\u82b1\u56ed\u522b\u5885\uff0c\u4e1c\u5357\u7acb\u9762\uff0c\u7816\u6728\u7ed3\u6784"}],"dcterms:subject":[{"type":"literal","property_id":3,"property_label":"Subject","is_public":true,"@value":"\u5efa\u7b51\u98ce\u683c\uff1a\u82f1\u56fd\u4e61\u6751\u522b\u5885\u5f0f"},{"type":"literal","property_id":3,"property_label":"Subject","is_public":true,"@value":"\u540d\u4eba\u65e7\u5c45"}],"dcterms:spatial":[{"type":"literal","property_id":40,"property_label":"Spatial Coverage","is_public":true,"@value":"\u6b66\u5eb7\u8def100\u5f041\u53f7"},{"type":"literal","property_id":40,"property_label":"Spatial Coverage","is_public":true,"@value":"\u91cc\u5f04\uff1a\u6b66\u5eb7\u8def100\u5f04"},{"type":"uri","property_id":40,"property_label":"Spatial Coverage","is_public":true,"@id":"http:\/\/data.library.sh.cn\/entity\/road\/24v4webnqbccmflv","o:label":"\u6b66\u5eb7\u8def"}],"dcterms:creator":[{"type":"uri","property_id":2,"property_label":"Creator","is_public":true,"@id":"http:\/\/data.library.sh.cn\/entity\/organization\/qs5ghpk0pi0iopse","o:label":"\u8bbe\u8ba1\u8005\uff1a\u7f8e\u5546\u5fb7\u58eb\u53e4\u77f3\u6cb9\u516c\u53f8"}],"dcterms:relation":[{"type":"uri","property_id":13,"property_label":"Relation","is_public":true,"@id":"http:\/\/data.library.sh.cn\/entity\/person\/v2smz2y37d6dubme","o:label":"\u5f20\u53ef"},{"type":"uri","property_id":13,"property_label":"Relation","is_public":true,"@id":"http:\/\/data.library.sh.cn\/entity\/person\/f3szpbfqgv7me65u","o:label":"\u738b\u5143\u5316"},{"type":"uri","property_id":13,"property_label":"Relation","is_public":true,"@id":"http:\/\/data.library.sh.cn\/entity\/person\/gbvhm8wleb1a1y1k","o:label":"\u738b\u627f\u4e49"}],"o-module-mapping:feature":[{"@context":"http:\/\/localhost:8080\/api-context","@id":"http:\/\/localhost:8080\/api\/mapping_features\/419","@type":"o-module-mapping:Feature","o:id":419,"o:item":{"@id":"http:\/\/localhost:8080\/api\/items\/348","o:id":348},"o:media":null,"o:label":"\u738b\u5143\u5316\u6545\u5c45","o-module-mapping:geography-type":"Point","o-module-mapping:geography-coordinates":[121.4360407,31.2135653]}]}</script></div>
+            </div>
+            <footer>
+                                    <div class="shl-footer">
+    <div class="shl-footer-grid">
+        <div class="shl-footer-about">
+            <p class="shl-footer-name"><span lang="zh-Hans">上海历史资料</span><span lang="ko">상하이 역사자료</span><span lang="en">Shanghai History Archive</span></p>
+            <p><span lang="zh-Hans">上海图书馆开放数据里的老建筑与历史事件，以中文、韩文、英文三种语言呈现。</span><span lang="ko">상하이도서관 오픈 데이터 속 옛 건축과 역사적 사건을 중국어·한국어·영어로 소개합니다.</span><span lang="en">Old buildings and historical events from the Shanghai Library open data, in Chinese, Korean and English.</span></p>
+        </div>
+        <nav class="shl-footer-nav" aria-label="Footer">
+            <p class="shl-footer-h"><span lang="zh-Hans">浏览</span><span lang="ko">둘러보기</span><span lang="en">Explore</span></p>
+            <ul class="shl-footer-links">
+    <li>
+        <a href="../../page/shanghai-buildings-map/index.html">建筑地图 · 건축 지도 · Architecture Map</a>
+    </li>
+    <li>
+        <a href="../q-f492423a13/index.html">资料库 · 자료실 · The Archive</a>
+    </li>
+    <li>
+        <a href="../../page/specials/index.html">特别专题 · 특별 기획 · Special Features</a>
+    </li>
+    <li>
+        <a href="../../page/gallery/index.html">光影长廊 · 빛의 회랑 · Gallery of Light</a>
+    </li>
+    <li>
+        <a href="../../page/contact/index.html">联系我们 · 연락처 · Contact Us</a>
+    </li>
+</ul>        </nav>
+        <div class="shl-footer-source">
+            <p class="shl-footer-h"><span lang="zh-Hans">数据与图片</span><span lang="ko">자료와 사진</span><span lang="en">Data &amp; images</span></p>
+            <p><span lang="zh-Hans">资料来源：上海图书馆开放数据平台。</span><span lang="ko">자료 출처: 상하이도서관 오픈 데이터 플랫폼.</span><span lang="en">Data: Shanghai Library Open Data Platform.</span></p>
+            <p><span lang="zh-Hans">照片的作者与许可写在各自的建筑页面上。</span><span lang="ko">사진의 저작자와 라이선스는 각 건축 페이지에 있습니다.</span><span lang="en">Photo credits and licences are given on each building page.</span></p>
+                    </div>
+    </div>
+    <p class="shl-footer-base">© 2026 <span lang="zh-Hans">上海历史资料</span><span lang="ko">상하이 역사자료</span><span lang="en">Shanghai History Archive</span> · Omeka S</p>
+</div>
+                            </footer>
+        </div>
+        <script>
+          $(document).foundation();
+        </script>
+    </body>
+</html>

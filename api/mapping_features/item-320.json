@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/415", "@type": "o-module-mapping:Feature", "o:id": 415, "o:item": {"@id": "http://localhost:8080/api/items/320", "o:id": 320}, "o:media": null, "o:label": "正广和老屋", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.4366743, 31.2129932]}]

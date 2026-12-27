@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/402", "@type": "o-module-mapping:Feature", "o:id": 402, "o:item": {"@id": "http://localhost:8080/api/items/245", "o:id": 245}, "o:media": null, "o:label": "唐绍仪旧居", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.4356484, 31.214318]}]

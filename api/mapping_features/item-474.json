@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/323", "@type": "o-module-mapping:Feature", "o:id": 323, "o:item": {"@id": "http://localhost:8080/api/items/474", "o:id": 474}, "o:media": null, "o:label": "廖家礽烈士墓", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.2999867, 31.3471016]}]

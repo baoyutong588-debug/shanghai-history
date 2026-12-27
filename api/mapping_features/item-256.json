@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/405", "@type": "o-module-mapping:Feature", "o:id": 405, "o:item": {"@id": "http://localhost:8080/api/items/256", "o:id": 256}, "o:media": null, "o:label": "孙家花园", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.4353929, 31.2144066]}]

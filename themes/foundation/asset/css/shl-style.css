@@ -1,0 +1,2800 @@
+/*
+ * Page design for the Shanghai site pages (map, contact). Loaded by the Foundation theme layout after the
+ * theme's own stylesheet (see theme_overrides/foundation/install.sh).
+ * Display fonts come from shl-fonts.css, which scripts/build_fonts.py writes. They are self-hosted subsets
+ * that contain only the characters used in headings, so visitors never need Google.
+ */
+
+:root {
+    --shl-teal: #007a78;
+    --shl-teal-dark: #005a58;
+    --shl-teal-soft: #e6f2f1;
+    --shl-brick: #a0412d;
+    --shl-paper: #faf6ee;
+    --shl-ink: #2b2723;
+    --shl-muted: #6f675e;
+    --shl-line: #e7dfd2;
+    --shl-serif-zh: "SHL Serif ZH", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    --shl-serif-ko: "SHL Serif KO", "Nanum Myeongjo", "Noto Serif KR", "Batang", serif;
+    --shl-serif-en: "SHL Display EN", "Playfair Display", Georgia, "Times New Roman", serif;
+    --shl-brush-zh: "SHL Brush ZH", "STXingkai", "KaiTi", "STKaiti", var(--shl-serif-zh);
+    --shl-brush-ko: "SHL Brush KO", var(--shl-serif-ko);
+    --shl-display-en: "SHL Display EN", var(--shl-serif-en);
+}
+
+body.page .blocks {
+    color: var(--shl-ink);
+}
+
+/* ---------- Page title: brush lettering with a small red "seal" bar underneath ---------- */
+body.page .block-pageTitle h2 {
+    position: relative;
+    margin: 1.2rem 0 1.6rem;
+    padding-bottom: 0.9rem;
+    font-family: var(--shl-brush-zh);
+    font-weight: normal;
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    line-height: 1.15;
+    letter-spacing: 0.06em;
+    color: var(--shl-ink);
+}
+body.page .block-pageTitle h2 [lang|="ko"] {
+    font-family: var(--shl-brush-ko);
+    letter-spacing: 0.02em;
+    font-size: 1.08em;
+}
+body.page .block-pageTitle h2 [lang|="en"] {
+    font-family: var(--shl-display-en);
+    font-style: italic;
+    letter-spacing: 0;
+    font-size: 0.82em;
+}
+body.page .block-pageTitle h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 3.2rem;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--shl-brick);
+}
+
+/* ---------- Lead paragraph: quiet serif, like the first lines of an essay ---------- */
+body.page .blocks .lead {
+    max-width: 52em;
+    margin-bottom: 2rem;
+    padding-left: 1.1rem;
+    border-left: 3px solid var(--shl-brick);
+    font-family: var(--shl-serif-zh);
+    font-size: 1.2rem;
+    line-height: 1.9;
+    color: #4a433c;
+}
+body.page .blocks .lead[lang|="ko"] { font-family: var(--shl-serif-ko); }
+body.page .blocks .lead[lang|="en"] { font-family: var(--shl-serif-en); font-style: italic; }
+
+/* ---------- Section headings ---------- */
+body.page .blocks h3.shl-section {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 2.6rem 0 1.1rem;
+    font-family: var(--shl-brush-zh);
+    font-weight: normal;
+    font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+    color: var(--shl-teal-dark);
+}
+body.page .blocks h3.shl-section[lang|="ko"] { font-family: var(--shl-brush-ko); font-size: clamp(1.9rem, 3.5vw, 2.5rem); }
+body.page .blocks h3.shl-section[lang|="en"] { font-family: var(--shl-display-en); font-style: italic; }
+body.page .blocks h3.shl-section::before {
+    content: "";
+    flex: 0 0 1.8rem;
+    height: 2px;
+    background: var(--shl-brick);
+}
+
+/* ---------- Number cards ---------- */
+body.page .card.shl-stat {
+    border: 0;
+    border-top: 3px solid var(--shl-teal);
+    border-radius: 6px;
+    background: var(--shl-paper);
+    box-shadow: 0 1px 2px rgba(60, 45, 30, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+/* Number cards are not links: no hover lift (it made the card under the mouse look misaligned). */
+body.page .card.shl-stat .card-section {
+    padding: 1.6rem 1rem 1.3rem;
+}
+body.page .shl-num {
+    margin: 0 0 0.35rem;
+    font-family: var(--shl-display-en);
+    font-size: clamp(2.6rem, 5vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--shl-teal);
+    /* Lining figures: with the font's old-style digits "288" sat higher than "313" and the row looked uneven */
+    font-variant-numeric: lining-nums tabular-nums;
+}
+body.page .shl-label {
+    margin: 0;
+    font-family: var(--shl-serif-zh);
+    font-size: 0.98rem;
+    line-height: 1.6;
+    letter-spacing: 0.04em;
+    color: var(--shl-muted);
+}
+body.page .shl-label [lang|="ko"] { font-family: var(--shl-serif-ko); letter-spacing: 0; }
+body.page .shl-label [lang|="en"] { font-family: var(--shl-serif-en); font-style: italic; letter-spacing: 0; }
+
+/* ---------- Note boxes ("怎么逛？", "关于数据") ---------- */
+body.page .callout.shl-note {
+    margin: 1.6rem 0;
+    padding: 1.2rem 1.4rem;
+    border: 0;
+    border-left: 4px solid var(--shl-brick);
+    border-radius: 0 6px 6px 0;
+    background: var(--shl-paper);
+    font-family: var(--shl-serif-zh);
+    line-height: 1.85;
+    color: #4a433c;
+}
+body.page .callout.shl-note p { margin: 0; }
+body.page .callout.shl-note [lang|="ko"] { font-family: var(--shl-serif-ko); }
+body.page .callout.shl-note [lang|="en"] { font-family: var(--shl-serif-en); }
+body.page .callout.shl-note strong {
+    display: inline-block;
+    margin-right: 0.4rem;
+    font-family: var(--shl-brush-zh);
+    font-weight: normal;
+    font-size: 1.35em;
+    color: var(--shl-brick);
+}
+body.page .callout.shl-note [lang|="ko"] strong { font-family: var(--shl-brush-ko); font-size: 1.5em; }
+body.page .callout.shl-note [lang|="en"] strong { font-family: var(--shl-display-en); font-style: italic; font-size: 1.15em; }
+body.page .callout.shl-note.shl-quiet {
+    border-left-color: var(--shl-line);
+    background: transparent;
+    font-size: 0.92rem;
+    color: var(--shl-muted);
+}
+body.page .callout.shl-note.shl-quiet strong { color: var(--shl-teal-dark); }
+
+/* ---------- Category / contact cards ---------- */
+body.page .card.shl-card {
+    border: 1px solid var(--shl-line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+/* The cards themselves are not links (only their buttons are), so no hover lift. Cards in a row are equal
+   height with the button at the bottom, so the "去看看" buttons line up. */
+body.page .grid-x > .cell > .card.shl-card { height: calc(100% - 1rem); display: flex; flex-direction: column; }
+body.page .grid-x > .cell > .card.shl-card > .card-section { flex: 1; display: flex; flex-direction: column; }
+body.page .grid-x > .cell > .card.shl-card > .card-section > p:last-child:has(> .button) { margin-top: auto; margin-bottom: 0; }
+
+/* Omeka's "Prev / Next" page links: the site has its own navigation, so they only confuse. */
+body.page .site-page-pagination { display: none; }
+
+/* Map clusters in the site's colours instead of Leaflet's green/yellow/orange */
+body.page .marker-cluster-small, body.page .marker-cluster-medium, body.page .marker-cluster-large {
+    background-color: rgba(0, 122, 120, 0.22);
+}
+body.page .marker-cluster-small div, body.page .marker-cluster-medium div, body.page .marker-cluster-large div {
+    background-color: var(--shl-teal);
+    color: #fff;
+    font-family: var(--shl-display-en), Georgia, serif;
+    font-weight: 700;
+}
+body.page .marker-cluster-large { background-color: rgba(160, 65, 45, 0.22); }
+body.page .marker-cluster-large div { background-color: var(--shl-brick); }
+body.page .card.shl-card .card-divider {
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.9rem 1.1rem;
+    border-bottom: 1px solid var(--shl-line);
+    background: var(--shl-teal-soft);
+    font-family: var(--shl-serif-zh);
+    font-size: 1.08rem;
+    color: var(--shl-teal-dark);
+}
+body.page .card.shl-card .card-divider [lang|="ko"] { font-family: var(--shl-serif-ko); }
+body.page .card.shl-card .card-divider [lang|="en"] { font-family: var(--shl-serif-en); }
+body.page .card.shl-card .badge {
+    min-width: 2.4em;
+    padding: 0.35em 0.6em;
+    border-radius: 999px;
+    background: var(--shl-brick);
+    font-family: var(--shl-serif-en);
+    font-size: 0.85rem;
+}
+body.page .card.shl-card .card-section {
+    font-family: var(--shl-serif-zh);
+    line-height: 1.8;
+    color: #4a433c;
+}
+body.page .card.shl-card .card-section [lang|="ko"] { font-family: var(--shl-serif-ko); }
+body.page .card.shl-card .card-section [lang|="en"] { font-family: var(--shl-serif-en); }
+body.page .card.shl-card .shl-meta {
+    margin-bottom: 0.6rem;
+    font-family: var(--shl-display-en);
+    font-style: italic;
+    font-size: 0.92rem;
+    letter-spacing: 0.03em;
+    color: var(--shl-brick);
+}
+body.page .shl-qr {
+    border: 1px solid var(--shl-line);
+    border-radius: 8px;
+    background: #fff;
+}
+/* Contact page (scripts/setup_contact_page.py): "来信 · 资料补充" + WeChat side by side, equal height; the WeChat
+   card is Chinese-only, so on the Korean/English pages the email card stands alone. Not links: no hover lift. */
+body.page .shl-contact { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.5rem; margin-bottom: 1.5rem; }
+html.show-ko body.page .shl-contact, html.show-en body.page .shl-contact { grid-template-columns: minmax(0, 1fr); max-width: 44rem; }
+@media (max-width: 760px) { body.page .shl-contact { grid-template-columns: minmax(0, 1fr); } }
+body.page .shl-contact > .cell { display: flex; width: auto; }
+body.page .shl-contact .card.shl-card { flex: 1; display: flex; flex-direction: column; margin: 0; }
+body.page .shl-contact .shl-card-action { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.8rem; }
+body.page .shl-contact .shl-form-link { font-size: 0.9rem; color: var(--shl-teal-dark); }
+body.page .shl-contact .card.shl-card:hover { transform: none; box-shadow: none; }
+body.page .shl-contact .card-section { flex: 1; display: flex; flex-direction: column; }
+body.page .shl-contact .shl-card-action { margin: auto 0 0; padding-top: 0.6rem; }
+body.page .shl-contact .shl-card-action .button { margin: 0; }
+body.page .shl-contact .shl-qr { width: 150px; padding: 6px; }
+body.page .shl-contact .shl-small { margin: 0; font-size: 0.85rem; color: #7a7066; }
+body.page .shl-copyable { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; word-break: break-all; }
+body.page .shl-copy {
+    padding: 0.15rem 0.6rem; border: 1px solid var(--shl-line); border-radius: 999px; background: #fff;
+    font-size: 0.78rem; line-height: 1.5; color: var(--shl-teal-dark); cursor: pointer;
+}
+body.page .shl-copy:hover, body.page .shl-copy:focus { border-color: var(--shl-teal-dark); }
+body.page .shl-copy.is-done { background: var(--shl-teal-dark); border-color: var(--shl-teal-dark); color: #fff; }
+
+/* ---------- Buttons ---------- */
+body.page .blocks .button {
+    border-radius: 999px;
+    padding: 0.7em 1.5em;
+    background: var(--shl-teal);
+    letter-spacing: 0.04em;
+    transition: background-color 0.15s ease;
+}
+body.page .blocks .button:hover,
+body.page .blocks .button:focus { background: var(--shl-teal-dark); }
+body.page .blocks .button.hollow {
+    border: 1px solid var(--shl-teal);
+    background: transparent;
+    color: var(--shl-teal);
+}
+body.page .blocks .button.hollow:hover { background: var(--shl-teal); color: #fff; }
+body.page .blocks .button.disabled { background: #b9b2a8; }
+
+/* ---------- Maps: a centred square with a plain, sharp-cornered frame (user's choice: "方方正正") ---------- */
+body.page .block-mappingMapQuery .mapping-map {
+    width: min(100%, 600px) !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    border: 1px solid var(--shl-line);
+    border-radius: 0;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(60, 45, 30, 0.10);
+}
+
+/* ---------- "You might also like" on item pages (shl-reco.js; item pages have no body.page class) ---------- */
+.shl-reco {
+    margin: 3rem 0 2rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--shl-line);
+}
+.shl-reco-title {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 0 0 1.1rem;
+    font-family: var(--shl-brush-zh);
+    font-weight: normal;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    color: var(--shl-teal-dark);
+}
+.shl-reco-title::before { content: ""; flex: 0 0 1.8rem; height: 2px; background: var(--shl-brick); }
+.shl-reco-title [lang|="ko"] { font-family: var(--shl-brush-ko); }
+.shl-reco-title [lang|="en"] { font-family: var(--shl-display-en); font-style: italic; }
+.shl-reco-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 1rem;
+}
+.shl-reco-card {
+    display: flex;
+    gap: 0.85rem;
+    align-items: flex-start;
+    padding: 0.8rem;
+    border: 1px solid var(--shl-line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--shl-ink);
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.shl-reco-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--shl-teal);
+    box-shadow: 0 8px 20px rgba(60, 45, 30, 0.12);
+    color: var(--shl-ink);
+}
+.shl-reco-thumb {
+    flex: 0 0 4.2rem;
+    height: 4.2rem;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--shl-paper);
+}
+.shl-reco-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.shl-reco-noimg {  /* no photo: the first character of the name, like a seal */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--shl-line);
+    font-family: var(--shl-brush-zh);
+    font-size: 2rem;
+    color: var(--shl-brick);
+}
+.shl-reco-body { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.shl-reco-name { font-family: var(--shl-serif-zh); font-weight: 700; font-size: 1rem; line-height: 1.4; }
+.shl-reco-reason {
+    align-self: flex-start;
+    padding: 0.05rem 0.55rem;
+    border-radius: 999px;
+    background: var(--shl-teal-soft);
+    color: var(--shl-teal-dark);
+    font-family: var(--shl-serif-zh);
+    font-size: 0.78rem;
+    line-height: 1.6;
+}
+.shl-reco-reason [lang|="ko"] { font-family: var(--shl-serif-ko); }
+.shl-reco-reason [lang|="en"] { font-family: var(--shl-serif-en); }
+.shl-reco-note { margin: 0.9rem 0 0; font-size: 0.8rem; color: var(--shl-muted); }
+/* Wide screens: recommendations as a right-hand column, cards one under another, staying in view while the
+   page scrolls (shl-reco.js wraps the page content in .shl-item-main and adds .shl-has-reco). */
+@media (min-width: 1000px) {
+    #content.shl-has-reco {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 20rem;
+        column-gap: 2.5rem;
+        align-items: start;
+    }
+    #content.shl-has-reco > .shl-item-main { min-width: 0; }
+    #content.shl-has-reco > .shl-reco {
+        position: sticky;
+        top: 1rem;
+        max-height: calc(100vh - 2rem);
+        overflow-y: auto;
+        margin: 0.5rem 0 2rem;
+        padding: 1.1rem 1rem 1rem;
+        border: 1px solid var(--shl-line);
+        border-top: 3px solid var(--shl-teal);
+        border-radius: 8px;
+        background: var(--shl-paper);
+    }
+    #content.shl-has-reco .shl-reco-title { font-size: 1.45rem; margin-bottom: 0.8rem; }
+    #content.shl-has-reco .shl-reco-title::before { flex-basis: 1.2rem; }
+    #content.shl-has-reco .shl-reco-grid { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+    #content.shl-has-reco .shl-reco-card { padding: 0.6rem; }
+    #content.shl-has-reco .shl-reco-card:hover { transform: none; }
+    #content.shl-has-reco .shl-reco-thumb { flex-basis: 3.4rem; height: 3.4rem; }
+    #content.shl-has-reco .shl-reco-noimg { font-size: 1.6rem; }
+    #content.shl-has-reco .shl-reco-name { font-size: 0.95rem; }
+}
+
+/* ---------- Map callouts (shl-map-callouts.js): boxes around the map with arrows to buildings ---------- */
+body.page .shl-mapframe {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+}
+body.page .shl-mapframe .shl-map-cell { order: 0; }
+body.page .shl-mapframe .shl-callout-col { order: 1; display: grid; gap: 0.8rem; }
+body.page .shl-mapframe.is-wide {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 600px) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.5rem, 3vw, 3rem);
+}
+body.page .shl-mapframe.is-wide .shl-col-left { order: 0; justify-items: end; }
+body.page .shl-mapframe.is-wide .shl-map-cell { order: 1; }
+body.page .shl-mapframe.is-wide .shl-col-right { order: 2; justify-items: start; }
+body.page .shl-mapframe.is-wide .shl-callout-col { gap: 1.6rem; }
+body.page .shl-callouts { display: grid; gap: 0.8rem; margin-top: 1rem; }
+body.page .shl-callouts.shl-callouts-ready { display: none; }
+
+body.page .shl-callout {
+    position: relative;
+    max-width: 17rem;
+    padding: 0.75rem 1rem 0.75rem 2.6rem;
+    border: 1px solid var(--shl-line);
+    border-left: 3px solid var(--shl-brick);
+    background: var(--shl-paper);
+    box-shadow: 0 2px 8px rgba(60, 45, 30, 0.08);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+body.page .shl-mapframe.is-wide .shl-col-left .shl-callout {
+    border-left: 1px solid var(--shl-line);
+    border-right: 3px solid var(--shl-brick);
+}
+body.page .shl-callout:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(60, 45, 30, 0.15);
+}
+body.page .shl-callout.is-offmap { opacity: 0.5; }
+body.page .shl-callout a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+body.page .shl-callout strong {
+    display: block;
+    font-family: var(--shl-serif-zh);
+    font-size: 1.02rem;
+    color: var(--shl-ink);
+}
+body.page .shl-callout .shl-callout-note {
+    display: block;
+    margin-top: 0.2rem;
+    font-family: var(--shl-serif-zh);
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: var(--shl-muted);
+}
+body.page .shl-callout [lang|="ko"] { font-family: var(--shl-serif-ko); }
+body.page .shl-callout [lang|="en"] { font-family: var(--shl-serif-en); }
+body.page .shl-callout-num,
+body.page .shl-pin span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--shl-brick);
+    color: #fff;
+    font-family: var(--shl-display-en);
+    font-size: 0.8rem;
+    font-weight: 700;
+    line-height: 1;
+}
+body.page .shl-callout-num {
+    position: absolute;
+    left: 0.7rem;
+    top: 0.85rem;
+}
+body.page .shl-pin span {
+    border: 2px solid #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+body.page .shl-callout-lines {
+    position: absolute;
+    left: 0;
+    top: 0;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 1001;  /* above Leaflet's panes and controls */
+}
+body.page .shl-callout-line {
+    fill: none;
+    stroke: var(--shl-brick);
+    stroke-width: 1.5;
+    opacity: 0.7;
+    transition: stroke-width 0.15s ease, opacity 0.15s ease;
+}
+body.page .shl-callout-line.is-hot { stroke-width: 2.6; opacity: 1; }
+body.page .shl-arrow-tip { fill: var(--shl-brick); }
+
+/* List mode: every building of a theme is listed, so entries are compact and lines stay faint until hovered */
+body.page .shl-mapframe.is-list .shl-callout-col { gap: 0.4rem; }
+body.page .shl-mapframe.is-list.is-wide .shl-callout-col { gap: 0.4rem; align-self: stretch; align-content: center; }
+body.page .shl-mapframe.is-list .shl-callout {
+    max-width: 15.5rem;
+    width: 100%;
+    padding: 0.38rem 0.7rem 0.38rem 2.2rem;
+    box-shadow: none;
+}
+body.page .shl-mapframe.is-list .shl-callout strong { font-size: 0.9rem; line-height: 1.4; }
+body.page .shl-mapframe.is-list .shl-callout .shl-callout-note { margin-top: 0; font-size: 0.76rem; line-height: 1.4; }
+body.page .shl-mapframe.is-list .shl-callout-num {
+    left: 0.55rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 19px;
+    height: 19px;
+    font-size: 0.7rem;
+}
+body.page .shl-mapframe.is-list .shl-callout:hover,
+body.page .shl-mapframe.is-list .shl-callout.is-hot {
+    transform: none;
+    background: #fff;
+    border-color: var(--shl-brick);
+    box-shadow: 0 3px 10px rgba(60, 45, 30, 0.15);
+}
+body.page .shl-mapframe.is-list .shl-callout-line { stroke-width: 1; opacity: 0.22; }
+body.page .shl-mapframe.is-list .shl-callout-line.is-hot { stroke-width: 2.4; opacity: 1; }
+/* Hide Mapping's own markers and cluster bubbles on theme maps; the numbered pins replace them */
+body.page .shl-mapframe.is-list .leaflet-marker-icon:not(.shl-pin),
+body.page .shl-mapframe.is-list .leaflet-marker-shadow {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+body.page .shl-pin { cursor: pointer; }
+body.page .shl-pin.is-hot span {
+    transform: scale(1.35);
+    background: var(--shl-teal);
+}
+body.page .shl-pin span { transition: transform 0.15s ease, background-color 0.15s ease; }
+
+/* ---------- Theme tabs above the map (shl-map-callouts.js) ---------- */
+body.page .shl-tab-host { position: relative; }
+body.page .block.shl-tab-hidden {
+    position: absolute !important;
+    left: -300vw;
+    top: 0;
+    width: 100%;
+    visibility: hidden;
+    pointer-events: none;
+}
+body.page .shl-tabs { margin: 0.4rem 0 1.4rem; }
+body.page .shl-tab-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+    margin-bottom: 1rem;
+}
+body.page .shl-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 1.05rem;
+    border: 1px solid var(--shl-teal);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--shl-teal-dark);
+    font-family: var(--shl-serif-zh);
+    font-size: 0.98rem;
+    text-decoration: none;
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+body.page .shl-tab [lang|="ko"] { font-family: var(--shl-serif-ko); }
+body.page .shl-tab [lang|="en"] { font-family: var(--shl-serif-en); }
+body.page .shl-tab:hover,
+body.page .shl-tab:focus-visible {
+    background: var(--shl-teal-soft);
+    outline: none;
+}
+body.page .shl-tab.is-active {
+    background: var(--shl-teal);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 122, 120, 0.25);
+}
+body.page .shl-tab-count {
+    min-width: 1.6em;
+    padding: 0.05em 0.45em;
+    border-radius: 999px;
+    background: rgba(0, 122, 120, 0.12);
+    font-family: var(--shl-display-en);
+    font-size: 0.78rem;
+    text-align: center;
+}
+body.page .shl-tab.is-active .shl-tab-count { background: rgba(255, 255, 255, 0.25); }
+body.page .shl-tab-special { border-color: var(--shl-night-2); color: var(--shl-night-2); }
+body.page .shl-tab-special.is-active { background: var(--shl-night-2); box-shadow: 0 4px 12px rgba(28, 42, 58, 0.3); }
+body.page .shl-tab-panel { display: none; }
+body.page .shl-tab-panel.is-active,
+body.page .shl-tabs:not(.is-ready) .shl-tab-list + .shl-tab-panel { display: block; }
+body.page .shl-tab-panel {
+    max-width: 46em;
+    margin: 0 auto;
+    text-align: center;
+    font-family: var(--shl-serif-zh);
+    line-height: 1.9;
+    color: #4a433c;
+}
+body.page .shl-tab-panel [lang|="ko"] { font-family: var(--shl-serif-ko); }
+body.page .shl-tab-panel [lang|="en"] { font-family: var(--shl-serif-en); font-style: italic; }
+body.page .shl-tab-panel p { margin-bottom: 0.4rem; }
+body.page .shl-tab-panel a { color: var(--shl-brick); }
+
+/* ---------- Photo carousel (shl-carousel.js) ---------- */
+body.page .shl-carousel { max-width: 1040px; margin: 1.2rem auto 2rem; outline: none; }
+body.page .shl-carousel:not(.is-ready) .shl-slide + .shl-slide { display: none; }
+body.page .shl-stage {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--shl-night);
+    box-shadow: 0 14px 40px rgba(28, 42, 58, 0.28);
+}
+body.page .shl-carousel.is-ready .shl-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.8s ease, visibility 0.8s;
+}
+body.page .shl-carousel.is-ready .shl-slide.is-active { opacity: 1; visibility: visible; }
+body.page .shl-slide-img { display: block; width: 100%; height: 100%; }
+body.page .shl-slide-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: scale(1.0);
+    transition: transform 6s ease;
+}
+body.page .shl-slide.is-active .shl-slide-img img { transform: scale(1.04); }  /* slow "Ken Burns" drift */
+body.page .shl-slide-cap {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 3.5rem 2rem 1.2rem;
+    background: linear-gradient(to top, rgba(20, 28, 38, 0.92), rgba(20, 28, 38, 0));
+    color: #f3eee4;
+}
+body.page .shl-slide-cap p { margin: 0; }
+body.page .shl-slide-name {
+    font-family: var(--shl-brush-zh);
+    font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+    line-height: 1.2;
+    color: #fff;
+}
+body.page .shl-slide-name [lang|="ko"] { font-family: var(--shl-brush-ko); }
+body.page .shl-slide-name [lang|="en"] { font-family: var(--shl-display-en); font-style: italic; }
+body.page .shl-slide-meta {
+    margin-top: 0.3rem !important;
+    font-family: var(--shl-serif-zh);
+    font-size: 0.95rem;
+    color: #d9d3c7;
+}
+body.page .shl-slide-meta a { color: var(--shl-gold); margin-left: 0.6rem; }
+body.page .shl-slide-credit {
+    margin-top: 0.35rem !important;
+    font-size: 0.72rem;
+    color: rgba(243, 238, 228, 0.7);
+}
+body.page .shl-nav {
+    position: absolute;
+    top: 45%;
+    z-index: 2;
+    width: 2.8rem;
+    height: 2.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    background: rgba(20, 28, 38, 0.45);
+    color: #fff;
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+body.page .shl-nav:hover, body.page .shl-nav:focus-visible { background: var(--shl-brick); outline: none; }
+body.page .shl-prev { left: 1rem; }
+body.page .shl-next { right: 1rem; }
+body.page .shl-counter {
+    position: absolute;
+    top: 1rem;
+    right: 1.2rem;
+    z-index: 2;
+    padding: 0.15rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(20, 28, 38, 0.55);
+    color: #fff;
+    font-family: var(--shl-display-en);
+    font-size: 0.85rem;
+}
+body.page .shl-thumbs {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.8rem;
+    padding-bottom: 0.4rem;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+body.page .shl-thumb {
+    flex: 0 0 auto;
+    width: 88px;
+    height: 60px;
+    padding: 0;
+    border: 2px solid transparent;
+    background: var(--shl-line);
+    opacity: 0.6;
+    cursor: pointer;
+    transition: opacity 0.15s ease, border-color 0.15s ease;
+}
+body.page .shl-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+body.page .shl-thumb:hover { opacity: 0.9; }
+body.page .shl-thumb.is-active { opacity: 1; border-color: var(--shl-brick); }
+@media (prefers-reduced-motion: reduce) {
+    body.page .shl-carousel.is-ready .shl-slide,
+    body.page .shl-slide-img img { transition: none; }
+    body.page .shl-slide.is-active .shl-slide-img img { transform: none; }
+}
+
+/* ---------- Special feature: shared pieces ---------- */
+:root {
+    --shl-night: #1c2a3a;
+    --shl-night-2: #2c4258;
+    --shl-gold: #d8b46a;
+}
+body.page .shl-eyebrow {
+    margin: 0 0 0.6rem;
+    font-family: var(--shl-display-en);
+    font-size: 0.85rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--shl-gold);
+}
+body.page .shl-eyebrow[lang|="zh"],
+body.page .shl-eyebrow[lang|="ko"] { font-family: var(--shl-serif-zh); letter-spacing: 0.4em; }
+
+/* Banner on the map page that leads to the special feature */
+body.page .shl-feature {
+    position: relative;
+    margin: 2.4rem 0 1rem;
+    padding: 2rem 2.2rem;
+    border-radius: 12px;
+    overflow: hidden;
+    background: linear-gradient(120deg, var(--shl-night) 0%, var(--shl-night-2) 100%);
+    color: #e9e4da;
+    box-shadow: 0 10px 30px rgba(28, 42, 58, 0.25);
+}
+body.page .shl-feature::after {  /* a faint seal-like square, top right */
+    content: "";
+    position: absolute;
+    top: 1.4rem;
+    right: 1.6rem;
+    width: 3.2rem;
+    height: 3.2rem;
+    border: 2px solid rgba(216, 180, 106, 0.55);
+    border-radius: 4px;
+    transform: rotate(8deg);
+}
+body.page .shl-feature .shl-feature-title {
+    margin: 0 0 0.6rem;
+    font-family: var(--shl-brush-zh);
+    font-weight: normal;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    color: #fff;
+}
+body.page .shl-feature .shl-feature-title[lang|="ko"] { font-family: var(--shl-brush-ko); }
+body.page .shl-feature .shl-feature-title[lang|="en"] { font-family: var(--shl-display-en); font-style: italic; }
+body.page .shl-feature p:not(.shl-eyebrow) {
+    max-width: 44em;
+    font-family: var(--shl-serif-zh);
+    line-height: 1.85;
+    color: #d9d3c7;
+}
+body.page .shl-feature [lang|="ko"]:not(.shl-eyebrow):not(.shl-feature-title) { font-family: var(--shl-serif-ko); }
+body.page .shl-feature [lang|="en"]:not(.shl-eyebrow):not(.shl-feature-title) { font-family: var(--shl-serif-en); }
+body.page .blocks .shl-feature .button {
+    margin: 0.6rem 0 0;
+    background: var(--shl-gold);
+    color: var(--shl-night);
+    font-weight: 600;
+}
+body.page .blocks .shl-feature .button:hover { background: #e6c888; }
+
+/* Map page: special-feature entry cards side by side */
+body.page .shl-feature-pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));   /* min(): no overflow on phones */
+    gap: 1.6rem;
+    margin: 2.4rem 0 1rem;
+}
+body.page .shl-feature-pair .shl-feature {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+body.page .shl-feature-pair .shl-feature > p:last-child { margin-top: auto; padding-top: 0.6rem; }
+body.page .shl-feature-pair .shl-feature-title { font-size: clamp(1.7rem, 2.8vw, 2.3rem); }
+
+/* Special-features overview: stacked feature cards */
+body.page .shl-feature-list { display: grid; gap: 1.6rem; margin-top: 1rem; }
+body.page .shl-feature-card { margin: 0; }
+
+/* Navigation dropdown (特别专题 ▾): readable sub-menu on the teal bar */
+/* Each feature: its name, then a small line with its years and what it is, and a colour bar in the feature's
+   own colour (武康路 gold, 淞沪会战 brick, 临时政府 Korean blue). The labels are Chinese only, like the rest of
+   the navigation. Matched by page slug, so the order (setup_specials_index.SPECIALS) can change freely. */
+#main-nav .dropdown.menu .is-dropdown-submenu {
+    min-width: 17rem;
+    padding: 0.4rem 0;
+    border: 0;
+    border-top: 3px solid var(--shl-teal, #007a78);
+    border-radius: 0 0 8px 8px;
+    background: #fff;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+#main-nav .dropdown.menu .is-dropdown-submenu li + li { border-top: 1px solid #efe9de; }
+#main-nav .dropdown.menu .is-dropdown-submenu a {
+    display: flex !important;           /* the theme makes menu links a row; stack name and note instead */
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+    padding: 0.7rem 1.2rem 0.7rem 1.45rem;
+    color: var(--shl-ink, #2b2622);
+    font-family: var(--shl-serif-zh), serif;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.35;
+    white-space: nowrap;
+    transition: background 0.15s ease, padding-left 0.15s ease;
+}
+#main-nav .dropdown.menu .is-dropdown-submenu a::before {  /* colour bar */
+    content: "";
+    position: absolute;
+    left: 0.7rem;
+    top: 0.8rem;
+    bottom: 0.8rem;
+    width: 3px;
+    border-radius: 2px;
+    background: var(--shl-teal, #007a78);
+}
+#main-nav .dropdown.menu .is-dropdown-submenu a::after {  /* years · what it is */
+    /* Foundation positions menu ::after absolutely (its arrow); put ours back in the flow */
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    width: auto !important;
+    height: auto !important;
+    border: 0 !important;
+    display: block;
+    margin-top: 0.15rem;
+    font-family: var(--shl-serif-zh), serif;
+    font-weight: normal;
+    font-size: 0.76rem;
+    letter-spacing: 0.04em;
+    color: #8a7f72;
+}
+#main-nav .dropdown.menu .is-dropdown-submenu a[href$="/page/wukang"]::before { background: #c9a45c; }
+#main-nav .dropdown.menu .is-dropdown-submenu a[href$="/page/wukang"]::after { content: "1862—1946 · 梧桐下的门牌长卷"; }
+#main-nav .dropdown.menu .is-dropdown-submenu a[href$="/page/songhu"]::before { background: var(--shl-brick, #a0412d); }
+#main-nav .dropdown.menu .is-dropdown-submenu a[href$="/page/songhu"]::after { content: "1937 · 上海的三个月鏖战"; }
+#main-nav .dropdown.menu .is-dropdown-submenu a[href$="/page/korea-special"]::before { background: #0047a0; }
+#main-nav .dropdown.menu .is-dropdown-submenu a[href$="/page/korea-special"]::after { content: "1919—1932 · 弄堂里的独立运动"; }
+#main-nav .dropdown.menu .is-dropdown-submenu .active > a,
+#main-nav .dropdown.menu .is-dropdown-submenu a.active,
+#main-nav .dropdown.menu .is-dropdown-submenu a:hover,
+#main-nav .dropdown.menu .is-dropdown-submenu a:focus {
+    padding-left: 1.7rem;
+    background: #f6f1e6;
+    color: var(--shl-teal-dark, #005a58);
+}
+
+/* ---------- Special feature page (slug korea-special) ---------- */
+body.page.korea-special .shl-special-hero {
+    position: relative;
+    margin: 1rem 0 2.2rem;
+    padding: clamp(2.4rem, 6vw, 4.4rem) clamp(1.6rem, 5vw, 3.6rem);
+    border-radius: 14px;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 85% 20%, rgba(216, 180, 106, 0.18), transparent 45%),
+        linear-gradient(135deg, var(--shl-night) 0%, var(--shl-night-2) 100%);
+    color: #fff;
+    box-shadow: 0 14px 40px rgba(28, 42, 58, 0.3);
+}
+body.page.korea-special .shl-special-hero .shl-hero-title {
+    margin: 0.2rem 0 0.8rem;
+    font-family: var(--shl-brush-zh);
+    font-weight: normal;
+    font-size: clamp(3rem, 8vw, 5.2rem);
+    line-height: 1.1;
+    letter-spacing: 0.08em;
+    color: #fff;
+}
+body.page.korea-special .shl-special-hero .shl-hero-title[lang|="ko"] {
+    font-family: var(--shl-brush-ko);
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    letter-spacing: 0.02em;
+}
+body.page.korea-special .shl-special-hero .shl-hero-title[lang|="en"] {
+    font-family: var(--shl-display-en);
+    font-style: italic;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    letter-spacing: 0;
+}
+body.page.korea-special .shl-special-hero .shl-hero-sub {
+    margin: 0;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(216, 180, 106, 0.45);
+    display: inline-block;
+    font-family: var(--shl-serif-zh);
+    font-size: 1.05rem;
+    letter-spacing: 0.12em;
+    color: #d9d3c7;
+}
+body.page.korea-special .shl-special-hero .shl-hero-sub[lang|="ko"] { font-family: var(--shl-serif-ko); letter-spacing: 0.04em; }
+body.page.korea-special .shl-special-hero .shl-hero-sub[lang|="en"] { font-family: var(--shl-serif-en); font-style: italic; letter-spacing: 0.02em; }
+body.page.korea-special h3.shl-section,
+body.page.korea-guide h3.shl-section { color: var(--shl-night-2); }
+
+/* ---------- Korean Provisional Government feature: hanji paper + Taegukgi red and blue ---------- */
+:root {
+    --kr-red: #cd2e3a;
+    --kr-blue: #0047a0;
+    --kr-ink: #1a1a1a;
+    --kr-hanji: #f6f1e6;
+}
+body.page.korea-special .shl-special-hero.shl-hero-korea {
+    position: relative;
+    overflow: hidden;
+    margin: 1rem 0 2.2rem;
+    padding: clamp(2.6rem, 5vw, 4rem) clamp(1.8rem, 5vw, 4rem);
+    border: 1px solid #e2d8c3;
+    border-top: 5px solid var(--kr-red);
+    border-bottom: 5px solid var(--kr-blue);
+    border-radius: 4px;
+    color: var(--kr-ink);
+    background:  /* hanji: warm paper with fibres */
+        repeating-linear-gradient(115deg, rgba(150, 120, 80, 0.035) 0 1px, transparent 1px 9px),
+        repeating-linear-gradient(25deg, rgba(150, 120, 80, 0.03) 0 1px, transparent 1px 13px),
+        radial-gradient(circle at 30% 20%, #fffdf8 0%, var(--kr-hanji) 60%, #efe6d4 100%);
+    box-shadow: 0 12px 34px rgba(60, 45, 25, 0.14);
+}
+body.page .shl-hero-korea .shl-taegeuk {  /* large, faint taegeuk behind the photo */
+    position: absolute;
+    right: 8%;
+    top: 50%;
+    width: clamp(16rem, 34vw, 26rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    transform: translateY(-50%) rotate(-33.7deg);
+    background: linear-gradient(to bottom, var(--kr-red) 50%, var(--kr-blue) 50%);
+    opacity: 0.13;
+    pointer-events: none;
+}
+body.page .shl-hero-korea .shl-taegeuk::before,
+body.page .shl-hero-korea .shl-taegeuk::after {
+    content: "";
+    position: absolute;
+    top: 25%;
+    width: 50%;
+    height: 50%;
+    border-radius: 50%;
+}
+body.page .shl-hero-korea .shl-taegeuk::before { left: 0; background: var(--kr-red); }
+body.page .shl-hero-korea .shl-taegeuk::after { right: 0; background: var(--kr-blue); }
+body.page .shl-hero-korea .shl-trigram {
+    position: absolute;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    line-height: 1;
+    color: var(--kr-ink);
+    opacity: 0.55;
+    pointer-events: none;
+}
+body.page .shl-hero-korea .shl-trigram-tl { top: 1rem; left: 1.2rem; transform: rotate(-33.7deg); }
+body.page .shl-hero-korea .shl-trigram-tr { top: 1rem; right: 1.2rem; transform: rotate(33.7deg); }
+body.page .shl-hero-korea .shl-trigram-bl { bottom: 1rem; left: 1.2rem; transform: rotate(33.7deg); }
+body.page .shl-hero-korea .shl-trigram-br { bottom: 1rem; right: 1.2rem; transform: rotate(-33.7deg); }
+body.page .shl-hero-korea .shl-hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: center;
+}
+@media (max-width: 52em) {
+    body.page .shl-hero-korea .shl-hero-grid { grid-template-columns: 1fr; }
+}
+body.page.korea-special .shl-hero-korea .shl-eyebrow { color: var(--kr-red); }
+body.page.korea-special .shl-special-hero.shl-hero-korea .shl-hero-title {
+    margin: 0.3rem 0 1rem;
+    font-family: var(--shl-brush-zh);
+    font-weight: normal;
+    font-size: clamp(2.4rem, 5.4vw, 3.9rem);
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    color: var(--kr-ink);
+}
+body.page.korea-special .shl-special-hero.shl-hero-korea .shl-hero-title[lang|="ko"] {
+    font-family: var(--shl-brush-ko);
+    font-size: clamp(2.6rem, 5.8vw, 4.2rem);
+    letter-spacing: 0;
+}
+body.page.korea-special .shl-special-hero.shl-hero-korea .shl-hero-title[lang|="en"] {
+    font-family: var(--shl-display-en);
+    font-style: italic;
+    font-size: clamp(1.9rem, 4vw, 2.9rem);
+    letter-spacing: 0;
+}
+body.page .shl-hero-korea .shl-keydates { display: flex; margin: 1.4rem 0 0.4rem; }
+body.page .shl-hero-korea .shl-keydate { padding: 0 1.3rem; border-left: 1px solid rgba(0, 71, 160, 0.25); }
+body.page .shl-hero-korea .shl-keydate:first-child { padding-left: 0; border-left: 0; }
+body.page .shl-hero-korea .shl-keydate p { margin: 0; }
+body.page .shl-hero-korea .shl-keydate-num {
+    font-family: var(--shl-display-en);
+    font-weight: 700;
+    font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+    line-height: 1.1;
+    color: var(--kr-blue);
+}
+body.page .shl-hero-korea .shl-keydate:nth-child(3) .shl-keydate-num { color: var(--kr-red); }
+body.page .shl-hero-korea .shl-keydate-label {
+    margin-top: 0.2rem !important;
+    font-family: var(--shl-serif-zh);
+    font-size: 0.85rem;
+    color: #5a5148;
+}
+body.page .shl-hero-korea .shl-keydate-label [lang|="ko"] { font-family: var(--shl-serif-ko); }
+body.page .shl-hero-korea .shl-keydate-label [lang|="en"] { font-family: var(--shl-serif-en); }
+body.page.korea-special .shl-hero-korea .shl-hero-actions { margin: 1.6rem 0 0; }
+body.page.korea-special .blocks .shl-hero-korea .shl-hero-btn { background: var(--kr-blue); color: #fff; }
+body.page.korea-special .blocks .shl-hero-korea .shl-hero-btn:hover,
+body.page.korea-special .blocks .shl-hero-korea .shl-hero-btn:focus { background: var(--kr-red); color: #fff; }
+body.page .shl-hero-korea .shl-hero-visual {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    justify-self: center;
+    max-width: 31rem;
+}
+body.page .shl-hero-korea .shl-hanja {  /* vertical red title, like a seal down the side */
+    flex: 0 0 auto;
+    margin: 0.4rem 0 0;
+    padding: 0.6rem 0.35rem;
+    border: 2px solid var(--kr-red);
+    writing-mode: vertical-rl;
+    font-family: var(--shl-serif-zh);
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.3em;
+    color: var(--kr-red);
+    background: rgba(255, 253, 248, 0.7);
+}
+body.page .shl-hero-korea .shl-hero-photo {
+    display: block;
+    flex: 1 1 auto;
+    padding: 9px 9px 30px;
+    background: #fff;
+    box-shadow: 0 14px 30px rgba(40, 30, 20, 0.25);
+    transform: rotate(-1.8deg);
+    transition: transform 0.3s ease;
+}
+body.page .shl-hero-korea .shl-hero-photo:hover { transform: rotate(0deg) scale(1.02); }
+body.page .shl-hero-korea .shl-hero-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    filter: sepia(0.25) contrast(1.03);
+}
+body.page .shl-hero-korea .shl-hero-credit {
+    position: absolute;
+    right: 0;
+    bottom: -1.6rem;
+    margin: 0;
+    font-size: 0.68rem;
+    color: #7a7066;
+}
+/* The rest of the Korea pages picks up the same red and blue */
+body.page.korea-special h3.shl-section,
+body.page.korea-guide h3.shl-section { color: var(--kr-blue); }
+body.page.korea-special h3.shl-section::before,
+body.page.korea-guide h3.shl-section::before { background: var(--kr-red); }
+body.page.korea-special .shl-timeline li::before { border-color: var(--kr-blue); }
+body.page.korea-special .shl-timeline li:nth-child(even)::before { border-color: var(--kr-red); }
+body.page.korea-special .shl-timeline li:last-child::before { background: var(--kr-red); border-color: var(--kr-red); }
+body.page.korea-special .shl-timeline .shl-year { color: var(--kr-blue); }
+body.page.korea-special .card.shl-card .card-divider,
+body.page.korea-guide .card.shl-card .card-divider { background: #e8eef7; color: var(--kr-blue); }
+body.page.korea-special .card.shl-card .shl-meta { color: var(--kr-red); }
+body.page.korea-special .callout.shl-note,
+body.page.korea-guide .callout.shl-note { border-left-color: var(--kr-blue); }
+body.page.korea-special .callout.shl-note strong,
+body.page.korea-guide .callout.shl-note strong { color: var(--kr-red); }
+body.page.korea-guide .shl-stop { border-left-color: var(--kr-blue); }
+body.page.korea-guide .shl-stop-no { background: var(--kr-blue); color: #fff; }
+body.page.korea-guide .shl-stop-tip { color: var(--kr-red); }
+
+/* Overview / map-page banner cards: each special keeps its own look */
+body.page .shl-feature.shl-feature-korea {
+    color: var(--kr-ink);
+    border-top: 4px solid var(--kr-red);
+    border-bottom: 4px solid var(--kr-blue);
+    background:
+        repeating-linear-gradient(115deg, rgba(150, 120, 80, 0.035) 0 1px, transparent 1px 9px),
+        radial-gradient(circle at 30% 20%, #fffdf8 0%, var(--kr-hanji) 70%, #efe6d4 100%);
+    box-shadow: 0 10px 28px rgba(60, 45, 25, 0.14);
+}
+body.page .shl-feature.shl-feature-korea::after {  /* mini taegeuk instead of the gold square */
+    border: 0;
+    border-radius: 50%;
+    background: linear-gradient(to bottom, var(--kr-red) 50%, var(--kr-blue) 50%);
+    opacity: 0.55;
+    transform: rotate(-33.7deg);
+}
+body.page .shl-feature.shl-feature-korea .shl-eyebrow { color: var(--kr-red); }
+body.page .shl-feature.shl-feature-korea .shl-feature-title { color: var(--kr-ink); }
+body.page .shl-feature.shl-feature-korea p:not(.shl-eyebrow) { color: #4a433c; }
+body.page .blocks .shl-feature.shl-feature-korea .button { background: var(--kr-blue); color: #fff; }
+body.page .blocks .shl-feature.shl-feature-korea .button:hover { background: var(--kr-red); }
+body.page .shl-feature.shl-feature-songhu {
+    border-left: 6px solid var(--shl-brick);
+    background: linear-gradient(120deg, #141312 0%, #1f1b18 55%, #2a211c 100%);
+}
+
+/* ---------- Wukang Road feature: old-Shanghai Art Deco (1930s) ---------- */
+:root {
+    --deco-ink: #0f241f;        /* lacquer green-black */
+    --deco-ink-2: #1b3a32;
+    --deco-gold: #c9a45c;       /* antique gold */
+    --deco-gold-2: #e3c98c;
+    --deco-ivory: #f4ead3;
+    --deco-paper: #ece0c2;      /* old map paper */
+    --deco-wine: #7a1f24;
+    --deco-serif: "SHL Serif ZH", "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    --deco-latin: "SHL Deco EN", "Poiret One", "Didot", "Bodoni 72", serif;
+}
+body.page.wukang { background: #f7f1e3; }
+
+/* Hero: lacquer green with a gold sunburst and stepped corners */
+body.page .shl-special-hero.shl-hero-wukang {
+    position: relative;
+    overflow: hidden;
+    margin: 1rem 0 2.2rem;
+    padding: clamp(2rem, 4vw, 3rem) clamp(2.6rem, 5vw, 3.8rem) clamp(2.6rem, 4.6vw, 3.6rem);   /* smaller since 2026-12-13 */
+    border: 1px solid var(--deco-gold);
+    outline: 6px double var(--deco-gold);
+    outline-offset: -14px;
+    color: var(--deco-ivory);
+    background:
+        radial-gradient(circle at 78% 110%, rgba(201, 164, 92, 0.28), transparent 55%),
+        linear-gradient(160deg, var(--deco-ink) 0%, var(--deco-ink-2) 100%);
+    box-shadow: 0 18px 40px rgba(15, 36, 31, 0.35);
+}
+body.page .shl-hero-wukang .shl-sunburst {  /* Art Deco rays rising from the bottom right */
+    position: absolute;
+    right: -12%;
+    bottom: -55%;
+    width: 75%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: repeating-conic-gradient(from 0deg, rgba(201, 164, 92, 0.16) 0deg 4deg, transparent 4deg 12deg);
+    -webkit-mask: radial-gradient(circle, transparent 0 18%, #000 19% 70%, transparent 71%);
+            mask: radial-gradient(circle, transparent 0 18%, #000 19% 70%, transparent 71%);
+    pointer-events: none;
+}
+body.page .shl-hero-wukang .shl-deco-corner {  /* stepped gold corners */
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    border: 2px solid var(--deco-gold);
+    pointer-events: none;
+}
+body.page .shl-hero-wukang .shl-deco-corner::after {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border: 2px solid var(--deco-gold);
+}
+body.page .shl-hero-wukang .shl-deco-tl { top: 26px; left: 26px; border-right: 0; border-bottom: 0; }
+body.page .shl-hero-wukang .shl-deco-tl::after { top: 8px; left: 8px; border-right: 0; border-bottom: 0; }
+body.page .shl-hero-wukang .shl-deco-tr { top: 26px; right: 26px; border-left: 0; border-bottom: 0; }
+body.page .shl-hero-wukang .shl-deco-tr::after { top: 8px; right: 8px; border-left: 0; border-bottom: 0; }
+body.page .shl-hero-wukang .shl-deco-bl { bottom: 26px; left: 26px; border-right: 0; border-top: 0; }
+body.page .shl-hero-wukang .shl-deco-bl::after { bottom: 8px; left: 8px; border-right: 0; border-top: 0; }
+body.page .shl-hero-wukang .shl-deco-br { bottom: 26px; right: 26px; border-left: 0; border-top: 0; }
+body.page .shl-hero-wukang .shl-deco-br::after { bottom: 8px; right: 8px; border-left: 0; border-top: 0; }
+body.page .shl-hero-wukang .shl-hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: center;
+}
+@media (max-width: 52em) { body.page .shl-hero-wukang .shl-hero-grid { grid-template-columns: 1fr; } }
+body.page .shl-hero-wukang .shl-eyebrow {
+    color: var(--deco-gold);
+    font-family: var(--deco-latin);
+    letter-spacing: 0.4em;
+}
+body.page .shl-hero-wukang .shl-eyebrow[lang|="zh"],
+body.page .shl-hero-wukang .shl-eyebrow[lang|="ko"] { font-family: var(--deco-serif); letter-spacing: 0.45em; }
+body.page .shl-hero-wukang .shl-hero-title {
+    margin: 0.4rem 0 0.9rem;
+    font-family: var(--deco-serif);
+    font-weight: 700;
+    font-size: clamp(2rem, 4.2vw, 3rem);   /* "一条路，一百年" fits on one line */
+    line-height: 1.2;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    color: var(--deco-gold-2);
+    text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+body.page .shl-hero-wukang .shl-hero-title[lang|="ko"] { font-family: var(--shl-serif-ko); letter-spacing: 0.04em; }
+body.page .shl-hero-wukang .shl-hero-title[lang|="en"] {
+    font-family: var(--deco-latin);
+    font-weight: normal;
+    font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+    letter-spacing: 0.04em;
+    white-space: normal;
+}
+body.page .shl-hero-wukang .shl-hero-sub {
+    margin: 0;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(201, 164, 92, 0.5);
+    font-family: var(--deco-serif);
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: #d9cfb6;
+}
+body.page .shl-hero-wukang .shl-hero-sub[lang|="ko"] { font-family: var(--shl-serif-ko); }
+body.page .shl-hero-wukang .shl-hero-sub[lang|="en"] { font-family: var(--shl-serif-en); font-style: italic; }
+body.page .shl-hero-wukang .shl-keydates { display: flex; margin: 1.1rem 0 0; }
+body.page .shl-hero-wukang .shl-keydate { padding: 0 1.4rem; border-left: 1px solid rgba(201, 164, 92, 0.4); }
+body.page .shl-hero-wukang .shl-keydate:first-child { padding-left: 0; border-left: 0; }
+body.page .shl-hero-wukang .shl-keydate p { margin: 0; }
+body.page .shl-hero-wukang .shl-keydate-num {
+    font-family: var(--deco-latin);
+    font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+    line-height: 1.1;
+    color: var(--deco-gold-2);
+}
+body.page .shl-hero-wukang .shl-keydate-label { margin-top: 0.2rem !important; font-family: var(--deco-serif); font-size: 0.85rem; color: #bfb49a; letter-spacing: 0.08em; }
+body.page .shl-hero-wukang .shl-keydate-label [lang|="ko"] { font-family: var(--shl-serif-ko); }
+body.page .shl-hero-wukang .shl-keydate-label [lang|="en"] { font-family: var(--shl-serif-en); letter-spacing: 0; }
+
+/* Brass plaque with the old road name */
+body.page .shl-deco-plaque {
+    justify-self: center;
+    position: relative;
+    padding: 1.1rem 2.3rem 1rem;
+    text-align: center;
+    color: var(--deco-ink);
+    background: linear-gradient(160deg, #e8cf92 0%, #c9a45c 45%, #a98544 100%);
+    clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%,
+                       14px 100%, 0 calc(100% - 14px), 0 14px);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45);
+}
+body.page .shl-deco-plaque::before {  /* engraved inner frame */
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid rgba(15, 36, 31, 0.55);
+    clip-path: inherit;
+    pointer-events: none;
+}
+body.page .shl-deco-plaque p { margin: 0; }
+body.page .shl-deco-plaque-top { font-family: var(--deco-serif); font-size: 0.85rem; letter-spacing: 0.4em; }
+body.page .shl-deco-plaque-zh {
+    margin: 0.35rem 0 !important;
+    font-family: var(--deco-serif);
+    font-weight: 700;
+    font-size: clamp(1.9rem, 3.6vw, 2.5rem);
+    letter-spacing: 0.3em;
+    padding-left: 0.3em;
+    line-height: 1.15;
+}
+body.page .shl-deco-plaque-en {
+    padding-top: 0.45rem;
+    border-top: 2px solid rgba(15, 36, 31, 0.7);
+    font-family: var(--deco-latin);
+    font-size: 1rem;
+    letter-spacing: 0.3em;
+}
+body.page .shl-deco-plaque-bottom { margin-top: 0.4rem !important; font-family: var(--deco-latin); font-size: 0.72rem; letter-spacing: 0.35em; opacity: 0.8; }
+
+/* Section titles: centred between gold rules with a diamond */
+body.page.wukang h3.shl-section {
+    justify-content: center;
+    margin: 3rem 0 1.2rem;
+    font-family: var(--deco-serif);
+    font-weight: 700;
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    letter-spacing: 0.25em;
+    color: var(--deco-ink);
+}
+body.page.wukang h3.shl-section[lang|="ko"] { font-family: var(--shl-serif-ko); letter-spacing: 0.08em; }
+body.page.wukang h3.shl-section[lang|="en"] { font-family: var(--deco-latin); font-style: normal; letter-spacing: 0.12em; }
+body.page.wukang h3.shl-section::before,
+body.page.wukang h3.shl-section::after {
+    content: "";
+    flex: 0 1 7rem;
+    height: 7px;
+    background:
+        linear-gradient(var(--deco-gold), var(--deco-gold)) 0 0 / 100% 1px no-repeat,
+        linear-gradient(var(--deco-gold), var(--deco-gold)) 0 100% / 100% 1px no-repeat;
+}
+body.page.wukang .shl-street-hint { text-align: center; color: #6b5f48; font-family: var(--deco-serif); }
+
+/* Filter chips: black with gold edges */
+body.page.wukang .shl-filters { justify-content: center; }
+body.page.wukang .shl-filter-label { font-family: var(--deco-serif); color: var(--deco-ink); letter-spacing: 0.15em; }
+body.page.wukang .shl-chip {
+    border: 1px solid var(--deco-gold);
+    border-radius: 0;
+    background: var(--deco-ink);
+    color: var(--deco-gold-2);
+    font-family: var(--deco-serif);
+    letter-spacing: 0.05em;
+    clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 50%, calc(100% - 6px) 100%, 6px 100%, 0 50%);
+    padding: 0.32rem 1.1rem;
+}
+body.page.wukang .shl-chip:hover { background: var(--deco-ink-2); }
+body.page.wukang .shl-chip.is-active { background: var(--deco-gold); color: var(--deco-ink); }
+body.page .shl-chip { display: inline-flex; align-items: center; gap: 0.35rem; text-decoration: none; }
+body.page .shl-chip [lang|="ko"] { font-family: var(--shl-serif-ko); }
+body.page .shl-chip [lang|="en"] { font-family: var(--shl-serif-en); }
+body.page .shl-chip-n { font-family: var(--deco-latin); font-size: 0.8rem; opacity: 0.8; }
+body.page .shl-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0.5rem 0; }
+body.page .shl-filter-label { margin: 0 0.5rem 0 0; font-weight: 700; font-size: 0.9rem; }
+
+/* The street on an old map: paper, double-lined road, Deco plates */
+body.page .shl-street { position: relative; margin: 1.2rem 0 2.8rem; }
+body.page .shl-street-end { margin: 0.3rem 0; font-family: var(--deco-serif); font-size: 0.85rem; letter-spacing: 0.15em; color: var(--deco-wine); }
+body.page .shl-street-end [lang|="ko"] { font-family: var(--shl-serif-ko); }
+body.page .shl-street-end [lang|="en"] { font-family: var(--deco-latin); }
+body.page .shl-end-s { text-align: right; }
+body.page .shl-street-scroll {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    height: 24rem;
+    padding: 0.8rem 2rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: var(--deco-gold) var(--deco-paper);
+    border: 1px solid #c8b68c;
+    outline: 4px double #c8b68c;
+    outline-offset: 4px;
+    background:  /* aged map paper with a faint survey grid */
+        linear-gradient(rgba(120, 95, 50, 0.07) 1px, transparent 1px) 0 0 / 40px 40px,
+        linear-gradient(90deg, rgba(120, 95, 50, 0.07) 1px, transparent 1px) 0 0 / 40px 40px,
+        radial-gradient(ellipse at 30% 40%, #f3e9cf 0%, var(--deco-paper) 70%, #e0cfa6 100%);
+}
+body.page .shl-street-road { display: none; }
+body.page .shl-street-col {
+    position: relative;
+    flex: 0 0 9.5rem;
+    margin-right: -3rem;
+    display: flex;
+    scroll-snap-align: start;
+}
+body.page .shl-street-col:last-child { margin-right: 0; }
+body.page .shl-street-col::before {  /* the road, drawn like an old survey map: double ink lines */
+    content: "";
+    position: absolute;
+    left: -1.5rem;
+    right: -1.5rem;
+    top: calc(50% - 1.2rem);
+    height: 2.4rem;
+    border-top: 2px solid #3d3326;
+    border-bottom: 2px solid #3d3326;
+    background: linear-gradient(90deg, rgba(61, 51, 38, 0.5) 50%, transparent 50%) 0 50% / 18px 1px repeat-x;
+    z-index: 0;
+    pointer-events: none;
+}
+body.page .shl-side-odd { align-items: flex-start; }
+body.page .shl-side-even { align-items: flex-end; }
+body.page .shl-side-junction { align-items: center; }
+body.page .shl-street-col > .shl-plate { position: relative; z-index: 1; }
+body.page .shl-side-junction > .shl-plate { z-index: 2; }
+body.page .shl-plate {
+    width: 12rem;
+    padding: 0.75rem 0.8rem 0.7rem;
+    border: 1px solid var(--deco-gold);
+    outline: 1px solid rgba(201, 164, 92, 0.6);
+    outline-offset: -5px;
+    background: var(--deco-ivory);
+    clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%,
+                       10px 100%, 0 calc(100% - 10px), 0 10px);
+    box-shadow: 0 4px 12px rgba(60, 45, 20, 0.18);
+    text-align: center;
+    transition: transform 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+}
+body.page .shl-side-junction .shl-plate { background: #efe3c3; border-style: dashed; }
+body.page .shl-plate:hover { transform: translateY(-3px) scale(1.03); z-index: 3; }
+body.page .shl-plate p { margin: 0; }
+body.page .shl-plate-no {  /* black lozenge with gold number */
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.25rem 1.1rem 0.3rem;
+    background: var(--deco-ink);
+    color: var(--deco-gold-2);
+    clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%);
+}
+body.page .shl-plate-road { font-family: var(--deco-serif); font-size: 0.66rem; letter-spacing: 0.35em; color: #bfae82; }
+body.page .shl-plate-num { font-family: var(--deco-latin); font-size: 1.55rem; line-height: 1.05; }
+body.page .shl-plate-other { font-size: 0.74rem; letter-spacing: 0.08em; color: var(--deco-gold-2); padding: 0.25rem 0; }
+body.page .shl-side-junction .shl-plate-no { background: var(--deco-wine); }
+body.page .shl-plate-name { margin-top: 0.5rem !important; font-family: var(--deco-serif); font-weight: 700; font-size: 1rem; line-height: 1.35; }
+body.page .shl-plate-name a { color: var(--deco-ink); text-decoration: none; }
+body.page .shl-plate-name a:hover { color: var(--deco-wine); }
+body.page .shl-plate-meta {
+    margin-top: 0.3rem !important;
+    padding-top: 0.3rem;
+    border-top: 1px solid rgba(201, 164, 92, 0.55);
+    font-family: var(--deco-serif);
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
+    color: #6b5f48;
+}
+body.page .shl-plate.is-dim { opacity: 0.2; filter: grayscale(1); }
+body.page .shl-plate.is-lit { box-shadow: 0 0 0 3px var(--deco-gold), 0 10px 22px rgba(60, 45, 20, 0.3); }
+
+/* ---- Walking map (shl-walk.js) ---- */
+body.page .shl-walk:not(.is-ready) {  /* no-JS fallback: a simple list of stops */
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 2.6rem;
+}
+body.page .shl-walk:not(.is-ready) .shl-walk-stop { padding: 0.8rem; border: 1px solid var(--deco-gold); background: var(--deco-ivory); }
+body.page .shl-walk.is-ready { margin: 1rem 0 2.8rem; }
+body.page .shl-walk-frame { position: relative; }
+body.page .shl-walk-stage {
+    position: relative;
+    height: 25rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border: 1px solid #c8b68c;
+    outline: 4px double #c8b68c;
+    outline-offset: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--deco-gold) var(--deco-paper);
+    background:
+        linear-gradient(rgba(120, 95, 50, 0.07) 1px, transparent 1px) 0 0 / 40px 40px,
+        linear-gradient(90deg, rgba(120, 95, 50, 0.07) 1px, transparent 1px) 0 0 / 40px 40px,
+        radial-gradient(ellipse at 30% 40%, #f3e9cf 0%, var(--deco-paper) 70%, #e0cfa6 100%);
+    outline-color: #c8b68c;
+}
+body.page .shl-walk-stage:focus-visible { outline-color: var(--deco-gold); }
+body.page .shl-walk-track { position: relative; height: 100%; }
+body.page .shl-walk-road {  /* the street, as on an old survey map */
+    position: absolute;
+    left: 40px;
+    right: 40px;
+    top: calc(50% - 22px);
+    height: 44px;
+    border-top: 2px solid #3d3326;
+    border-bottom: 2px solid #3d3326;
+    background:
+        linear-gradient(90deg, rgba(61, 51, 38, 0.55) 50%, transparent 50%) 0 50% / 20px 1px repeat-x,
+        rgba(255, 250, 235, 0.55);
+}
+body.page .shl-walk-roadname {
+    position: absolute;
+    left: 50%;
+    top: calc(50% + 28px);
+    transform: translateX(-50%);
+    font-family: var(--deco-latin);
+    font-size: 0.8rem;
+    letter-spacing: 0.6em;
+    color: rgba(61, 51, 38, 0.45);
+    white-space: nowrap;
+    pointer-events: none;
+}
+body.page .shl-walk-endname {
+    position: absolute;
+    top: calc(50% - 12px);
+    font-family: var(--deco-serif);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: var(--deco-wine);
+    writing-mode: vertical-rl;
+    transform: translateY(-50%);
+}
+body.page .shl-walk-end-north { left: 8px; }
+body.page .shl-walk-end-south { right: 8px; }
+body.page .shl-walk-cross {  /* a side street crossing the road */
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 28px;
+    border-left: 2px solid #3d3326;
+    border-right: 2px solid #3d3326;
+    background: rgba(255, 250, 235, 0.55);
+    pointer-events: none;
+}
+body.page .shl-walk-cross span {
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    writing-mode: vertical-rl;
+    font-family: var(--deco-serif);
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    color: var(--deco-wine);
+    background: rgba(243, 233, 207, 0.9);
+    padding: 4px 1px;
+}
+body.page .shl-walk-pin {  /* compact house plate standing beside the road */
+    position: absolute;
+    width: 112px;
+    padding: 6px 6px 7px;
+    border: 1px solid var(--deco-gold);
+    background: var(--deco-ivory);
+    box-shadow: 0 3px 8px rgba(60, 45, 20, 0.16);
+    cursor: pointer;
+    text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease, filter 0.25s ease;
+}
+body.page .shl-walk-pin-odd { top: 24px; }
+body.page .shl-walk-pin-even { bottom: 24px; }
+body.page .shl-walk-pin-junction { top: 24px; border-style: dashed; background: #efe3c3; }
+body.page .shl-walk-pin::after {  /* a little post down to the road */
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: 1px;
+    height: 64px;
+    background: rgba(61, 51, 38, 0.35);
+}
+body.page .shl-walk-data { display: none; }
+body.page .shl-walk-pin-odd::after,
+body.page .shl-walk-pin-junction::after { top: 100%; }
+body.page .shl-walk-pin-even::after { bottom: 100%; }
+body.page .shl-walk-pin-no {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2px 12px 3px;
+    background: var(--deco-ink);
+    color: var(--deco-gold-2);
+    clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 9px 100%, 0 50%);
+}
+body.page .shl-walk-pin-junction .shl-walk-pin-no { background: var(--deco-wine); }
+body.page .shl-walk-pin-no .shl-plate-road { font-size: 0.55rem; letter-spacing: 0.3em; }
+body.page .shl-walk-pin-no .shl-plate-num { font-size: 1.15rem; }
+body.page .shl-walk-pin-no .shl-plate-other { font-size: 0.62rem; padding: 2px 0; }
+body.page .shl-walk-pin-name {
+    display: block;
+    margin-top: 4px;
+    font-family: var(--deco-serif);
+    font-weight: 700;
+    font-size: 0.8rem;
+    line-height: 1.3;
+    color: var(--deco-ink);
+}
+body.page .shl-walk-pin:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(60, 45, 20, 0.25); }
+body.page .shl-walk-pin.is-here {
+    z-index: 3;
+    transform: scale(1.12);
+    border-color: var(--deco-wine);
+    box-shadow: 0 0 0 3px var(--deco-gold), 0 10px 22px rgba(60, 45, 20, 0.35);
+}
+body.page .shl-walk-pin.is-dim { opacity: 0.25; filter: grayscale(1); }
+
+/* The walker */
+body.page .shl-walker {
+    position: absolute;
+    left: 0;
+    top: calc(50% - 50px);
+    width: 40px;
+    height: 64px;
+    z-index: 4;
+    transition-property: transform;
+    transition-timing-function: linear;
+    pointer-events: none;
+}
+body.page .shl-walker svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.2)); }
+body.page .shl-walker.is-left svg { transform: scaleX(-1); }
+body.page .shl-walker-leg { transform-origin: 20px 41px; }
+body.page .shl-walker.is-walking .shl-walker-leg-f { animation: shl-step 0.5s ease-in-out infinite alternate; }
+body.page .shl-walker.is-walking .shl-walker-leg-b { animation: shl-step 0.5s ease-in-out infinite alternate-reverse; }
+body.page .shl-walker.is-walking svg { animation: shl-bob 0.25s ease-in-out infinite alternate; }
+body.page .shl-walker-arm { transform-origin: 27px 24px; }
+body.page .shl-walker.is-walking .shl-walker-arm { animation: shl-swing 0.5s ease-in-out infinite alternate; }
+@keyframes shl-step { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+@keyframes shl-bob { from { transform: translateY(0); } to { transform: translateY(-2px); } }
+@keyframes shl-swing { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+body.page .shl-walker.is-left.is-walking svg { animation: none; }
+
+/* Info card for the current house */
+body.page .shl-walk-card {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 5;
+    width: min(19rem, 42%);
+    max-height: calc(100% - 28px);
+    overflow-y: auto;
+    padding: 1rem 1.1rem 0.9rem;
+    border: 1px solid var(--deco-gold);
+    outline: 1px solid rgba(201, 164, 92, 0.6);
+    outline-offset: -6px;
+    background: rgba(15, 36, 31, 0.94);
+    color: var(--deco-ivory);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+body.page .shl-walk-card.is-shown { opacity: 1; transform: none; }
+body.page .shl-walk-card p { margin: 0; font-family: var(--deco-serif); }
+body.page .shl-walk-card .shl-plate-no {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    color: var(--deco-gold-2);
+}
+body.page .shl-walk-card .shl-plate-road { font-size: 0.75rem; letter-spacing: 0.3em; color: var(--deco-gold); }
+body.page .shl-walk-card .shl-plate-num { font-family: var(--deco-latin); font-size: 2rem; line-height: 1; }
+body.page .shl-walk-card .shl-plate-other { font-size: 0.85rem; color: var(--deco-gold-2); }
+body.page .shl-walk-card .shl-plate-name { margin: 0.35rem 0 0.25rem !important; font-size: 1.35rem; font-weight: 700; }
+body.page .shl-walk-card .shl-plate-name a { color: #fff; text-decoration: none; }
+body.page .shl-walk-card .shl-plate-meta { font-size: 0.85rem; color: #cfc4a6; padding-bottom: 0.45rem; border-bottom: 1px solid rgba(201, 164, 92, 0.45); }
+body.page .shl-walk-card .shl-plate-arch,
+body.page .shl-walk-card .shl-plate-people { margin-top: 0.45rem !important; font-size: 0.85rem; line-height: 1.6; color: #e9dfc6; }
+body.page .shl-walk-card .shl-plate-arch [lang],
+body.page .shl-walk-card .shl-plate-people [lang] { color: var(--deco-gold); }
+body.page .shl-walk-card .shl-plate-street { display: none; }
+body.page .shl-walk-card .shl-plate-link { margin-top: 0.7rem !important; }
+body.page .shl-walk-card .shl-plate-link a { color: var(--deco-gold-2); border-bottom: 1px dashed var(--deco-gold); text-decoration: none; }
+body.page .shl-walk-card [lang|="ko"] { font-family: var(--shl-serif-ko); }
+body.page .shl-walk-card [lang|="en"] { font-family: var(--shl-serif-en); }
+@media (max-width: 40em) {
+    body.page .shl-walk-card { position: static; width: auto; max-height: none; margin-top: 1rem; opacity: 1; transform: none; }
+}
+
+/* Controls */
+body.page .shl-walk-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem 0.8rem;
+    margin-top: 1.4rem;
+}
+body.page .shl-walk-btn {
+    padding: 0.5rem 1.2rem;
+    border: 1px solid var(--deco-gold);
+    background: var(--deco-ink);
+    color: var(--deco-gold-2);
+    font-family: var(--deco-serif);
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+body.page .shl-walk-btn:hover, body.page .shl-walk-btn:focus-visible { background: var(--deco-ink-2); outline: none; }
+body.page .shl-walk-play { padding: 0.6rem 1.8rem; background: var(--deco-gold); color: var(--deco-ink); font-weight: 700; }
+body.page .shl-walk-play:hover { background: var(--deco-gold-2); }
+body.page .shl-walk-play.is-on { background: var(--deco-wine); color: var(--deco-ivory); }
+body.page .shl-walk-btn [lang|="ko"] { font-family: var(--shl-serif-ko); }
+body.page .shl-walk-btn [lang|="en"] { font-family: var(--shl-serif-en); }
+body.page .shl-walk-progress { display: inline-flex; align-items: center; gap: 0.6rem; margin-left: 0.6rem; }
+body.page .shl-walk-bar { position: relative; width: 10rem; height: 4px; background: rgba(201, 164, 92, 0.3); }
+body.page .shl-walk-fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--deco-gold); transition: width 0.4s ease; }
+body.page .shl-walk-count { font-family: var(--deco-latin); font-size: 1rem; color: var(--deco-ink); min-width: 3.5rem; }
+@media (prefers-reduced-motion: reduce) {
+    body.page .shl-walker, body.page .shl-walker * { animation: none !important; transition: none !important; }
+}
+
+/* Residents: an old street directory, in columns, names joined by diamonds */
+body.page .shl-namewall {
+    display: block;
+    column-count: 4;
+    column-gap: 2rem;
+    column-rule: 1px solid rgba(201, 164, 92, 0.6);
+    margin: 0.8rem 0 2.6rem;
+    padding: 1.4rem 1.6rem;
+    border-top: 3px double var(--deco-ink);
+    border-bottom: 3px double var(--deco-ink);
+    background: #fbf6ea;
+}
+@media (max-width: 64em) { body.page .shl-namewall { column-count: 3; } }
+@media (max-width: 40em) { body.page .shl-namewall { column-count: 2; } }
+body.page .shl-name {
+    display: block;
+    padding: 0.18rem 0;
+    border: 0;
+    background: none;
+    break-inside: avoid;
+    font-family: var(--deco-serif);
+    font-size: 0.95rem;
+    color: var(--deco-ink);
+    text-decoration: none;
+}
+body.page .shl-name::before { content: "◆"; margin-right: 0.5rem; font-size: 0.6rem; color: var(--deco-gold); vertical-align: 0.15em; }
+body.page .shl-name:hover { color: var(--deco-wine); background: none; }
+
+/* Residents as an old Shanghai newspaper page: "武康路人物誌" */
+body.page .shl-gazette {
+    position: relative;
+    margin: 1rem 0 2.8rem;
+    padding: 1.6rem 1.8rem 1.2rem;
+    color: #2a2620;
+    background:
+        radial-gradient(ellipse at 15% 10%, rgba(120, 90, 40, 0.10), transparent 55%),
+        radial-gradient(ellipse at 90% 85%, rgba(120, 90, 40, 0.12), transparent 50%),
+        repeating-linear-gradient(0deg, rgba(60, 45, 20, 0.025) 0 1px, transparent 1px 3px),
+        #efe6cf;
+    border: 1px solid #b9a77c;
+    box-shadow: 0 1px 0 #fff inset, 0 10px 28px -14px rgba(40, 30, 10, 0.45);
+}
+body.page .shl-gz-masthead { text-align: center; border-bottom: 4px double #2a2620; padding-bottom: 0.5rem; margin-bottom: 1.1rem; }
+body.page .shl-gz-ears {
+    display: flex; justify-content: space-between; margin: 0 !important;
+    font-family: var(--deco-serif); font-size: 0.78rem; letter-spacing: 0.3em; color: #5a5040;
+}
+body.page .shl-gz-ears > span { border: 1px solid #5a5040; padding: 0.15rem 0.6rem; }
+body.page .shl-gz-title {
+    margin: 0.2rem 0 0.3rem !important;
+    font-family: var(--deco-serif); font-weight: 700;
+    font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.1; letter-spacing: 0.5em; text-indent: 0.5em;
+    color: #1d1a15;
+}
+body.page .shl-gz-dateline {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem 1rem;
+    margin: 0 !important; padding: 0.3rem 0;
+    border-top: 1px solid #2a2620; border-bottom: 1px solid #2a2620;
+    font-family: var(--deco-serif); font-size: 0.8rem; letter-spacing: 0.12em; color: #3d362b;
+}
+body.page .shl-gz-columns { column-count: 3; column-gap: 1.8rem; column-rule: 1px solid #8f7f5c; }
+@media (max-width: 64em) { body.page .shl-gz-columns { column-count: 2; } }
+@media (max-width: 40em) { body.page .shl-gz-columns { column-count: 1; } }
+body.page .shl-gz-section {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin: 0 0 0.6rem !important; padding: 0.25rem 0.5rem;
+    background: #1d1a15; color: #efe6cf;
+    font-family: var(--deco-serif); font-weight: 700; font-size: 1rem; letter-spacing: 0.25em;
+    break-after: avoid; break-inside: avoid;
+}
+body.page .shl-gz-entry + .shl-gz-section { margin-top: 1rem !important; }
+body.page .shl-gz-n { font-size: 0.78rem; letter-spacing: 0.05em; font-weight: 400; color: var(--deco-gold-2); }
+body.page .shl-gz-entry {
+    break-inside: avoid;
+    padding: 0 0 0.75rem; margin: 0 0 0.75rem;
+    border-bottom: 1px dotted #8f7f5c;
+}
+body.page .shl-gz-entry p { margin: 0 !important; }
+body.page .shl-gz-name { font-family: var(--deco-serif); font-weight: 700; font-size: 1.35rem; line-height: 1.3; }
+body.page .shl-gz-name a { color: #1d1a15; border: 0; background: none; text-decoration: none; }
+body.page .shl-gz-name a:hover { color: var(--deco-wine); }
+body.page .shl-gz-name a::before { content: "【"; color: var(--deco-wine); font-weight: 400; }
+body.page .shl-gz-name a::after { content: "】"; color: var(--deco-wine); font-weight: 400; }
+body.page .shl-gz-role { font-family: var(--deco-serif); font-size: 0.85rem; color: var(--deco-wine); letter-spacing: 0.05em; margin-bottom: 0.2rem !important; }
+body.page .shl-gz-addr { font-family: var(--deco-serif); font-size: 0.8rem; color: #5a5040; margin-top: 0.15rem !important; }
+body.page .shl-gz-addr a { color: #5a5040; border-bottom: 1px solid rgba(90, 80, 64, 0.4); text-decoration: none; background: none; }
+body.page .shl-gz-addr a:hover { color: var(--deco-wine); }
+body.page .shl-gz-quote {
+    font-family: var(--deco-serif); font-size: 0.92rem; line-height: 1.7; color: #2a2620; text-align: justify;
+}
+body.page .shl-gz-quote::before { content: "「"; color: #8f7f5c; }
+body.page .shl-gz-quote::after { content: "」"; color: #8f7f5c; }
+body.page .shl-gz-foot {
+    margin: 0.4rem 0 0 !important; padding-top: 0.4rem; border-top: 4px double #2a2620;
+    font-family: var(--deco-serif); font-size: 0.75rem; color: #5a5040; text-align: center; letter-spacing: 0.05em;
+}
+
+/* Residents grouped by identity: directory panels, each headed by an ink band with a gold count */
+body.page .shl-people-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 1.4rem;
+    margin: 0.8rem 0 2.6rem;
+}
+body.page .shl-people-group { display: flex; flex-direction: column; border: 1px solid var(--deco-gold); background: #fbf6ea; }
+body.page .shl-pg-head {
+    display: flex; justify-content: space-between; align-items: center;
+    margin: 0; padding: 0.55rem 1rem;
+    background: var(--deco-ink); color: var(--deco-gold);
+    font-family: var(--deco-serif); font-size: 1rem; letter-spacing: 0.12em;
+    border-bottom: 3px double var(--deco-gold);
+}
+body.page .shl-pg-n {
+    min-width: 2rem; padding: 0 0.45rem; text-align: center;
+    border: 1px solid var(--deco-gold); font-family: var(--deco-display, var(--deco-serif)); font-size: 0.85rem;
+}
+body.page .shl-people-group .shl-namewall {
+    column-count: 2; margin: 0; padding: 0.9rem 1rem; border: 0; flex: 1; background: none;
+}
+body.page .shl-pg-unknown, body.page .shl-pg-foreign { grid-column: 1 / -1; }
+body.page .shl-pg-unknown .shl-namewall, body.page .shl-pg-foreign .shl-namewall { column-count: 5; }
+@media (max-width: 64em) {
+    body.page .shl-pg-unknown .shl-namewall, body.page .shl-pg-foreign .shl-namewall { column-count: 3; }
+}
+@media (max-width: 40em) {
+    body.page .shl-pg-unknown .shl-namewall, body.page .shl-pg-foreign .shl-namewall { column-count: 2; }
+}
+body.page .shl-pg-unknown { border-style: dashed; background: transparent; }
+body.page .shl-pg-unknown .shl-pg-head { background: transparent; color: var(--deco-ink); border-bottom-style: solid; border-bottom-width: 1px; }
+body.page .shl-pg-unknown .shl-pg-n { border-color: var(--deco-ink); }
+body.page .shl-pg-unknown .shl-name { color: #6b6255; }
+
+/* Architects: Deco calling cards */
+body.page .shl-architects { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.2rem; margin: 0.8rem 0 2.6rem; }
+body.page .shl-architect {
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--deco-gold);
+    outline: 1px solid rgba(201, 164, 92, 0.5);
+    outline-offset: -6px;
+    background: var(--deco-ivory);
+    text-align: center;
+}
+body.page .shl-architect p { margin: 0; font-family: var(--deco-serif); line-height: 1.75; }
+body.page .shl-architect-name {
+    margin-bottom: 0.35rem !important;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--deco-gold);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--deco-wine);
+}
+body.page .shl-architect a { color: var(--deco-ink); }
+body.page.wukang .callout.shl-note {
+    border: 1px solid var(--deco-gold);
+    border-left: 4px solid var(--deco-gold);
+    border-radius: 0;
+    background: #fbf6ea;
+}
+body.page.wukang .callout.shl-note strong { color: var(--deco-wine); font-family: var(--deco-serif); font-weight: 700; font-size: 1.15em; }
+body.page.wukang .block-mappingMapQuery .mapping-map { border: 1px solid var(--deco-gold); outline: 4px double var(--deco-gold); outline-offset: 4px; }
+
+/* Feature cards (overview + map page) */
+body.page .shl-feature.shl-feature-wukang {
+    color: var(--deco-ivory);
+    border: 1px solid var(--deco-gold);
+    outline: 4px double var(--deco-gold);
+    outline-offset: -10px;
+    border-radius: 0;
+    background:
+        repeating-conic-gradient(from 0deg at 100% 100%, rgba(201, 164, 92, 0.12) 0deg 3deg, transparent 3deg 9deg),
+        linear-gradient(160deg, var(--deco-ink) 0%, var(--deco-ink-2) 100%);
+    box-shadow: 0 12px 30px rgba(15, 36, 31, 0.3);
+}
+body.page .shl-feature.shl-feature-wukang::after { border: 2px solid var(--deco-gold); border-radius: 0; background: none; transform: rotate(45deg); opacity: 0.8; }
+body.page .shl-feature.shl-feature-wukang .shl-eyebrow { color: var(--deco-gold); }
+body.page .shl-feature.shl-feature-wukang .shl-feature-title { color: var(--deco-gold-2); font-family: var(--deco-serif); font-weight: 700; letter-spacing: 0.06em; }
+body.page .shl-feature.shl-feature-wukang .shl-feature-title[lang|="en"] { font-family: var(--deco-latin); font-weight: normal; }
+body.page .shl-feature.shl-feature-wukang p:not(.shl-eyebrow) { color: #d9cfb6; }
+body.page .blocks .shl-feature.shl-feature-wukang .button { background: var(--deco-gold); color: var(--deco-ink); border-radius: 0; }
+body.page .blocks .shl-feature.shl-feature-wukang .button:hover { background: var(--deco-gold-2); }
+
+/* Battle of Shanghai feature: charcoal and brick instead of ink blue */
+body.page .shl-special-hero.shl-hero-war {
+    position: relative;
+    overflow: hidden;
+    margin: 1rem 0 2.2rem;
+    padding: clamp(2.4rem, 5vw, 3.8rem) clamp(1.6rem, 5vw, 3.6rem);
+    border-left: 6px solid var(--shl-brick);
+    border-radius: 4px 14px 14px 4px;
+    color: #fff;
+    background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 6px),
+        linear-gradient(120deg, #141312 0%, #1f1b18 55%, #2a211c 100%);
+    box-shadow: 0 14px 40px rgba(20, 19, 18, 0.4);
+}
+body.page .shl-hero-war .shl-hero-year {  /* huge outlined year behind everything */
+    position: absolute;
+    right: -1.5rem;
+    bottom: -3.5rem;
+    margin: 0;
+    font-family: var(--shl-display-en);
+    font-weight: 700;
+    font-size: clamp(9rem, 22vw, 17rem);
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(216, 180, 106, 0.22);
+    letter-spacing: -0.02em;
+    pointer-events: none;
+    user-select: none;
+}
+body.page .shl-hero-war .shl-hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: center;
+}
+@media (max-width: 52em) {
+    body.page .shl-hero-war .shl-hero-grid { grid-template-columns: 1fr; }
+}
+body.page .shl-hero-war .shl-keydates {
+    display: flex;
+    gap: 0;
+    margin: 1.6rem 0 0.4rem;
+}
+body.page .shl-hero-war .shl-keydate {
+    padding: 0 1.3rem;
+    border-left: 1px solid rgba(216, 180, 106, 0.35);
+}
+body.page .shl-hero-war .shl-keydate:first-child { padding-left: 0; border-left: 0; }
+body.page .shl-hero-war .shl-keydate p { margin: 0; }
+body.page .shl-hero-war .shl-keydate-num {
+    font-family: var(--shl-display-en);
+    font-weight: 700;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    line-height: 1.1;
+    color: var(--shl-gold);
+}
+body.page .shl-hero-war .shl-keydate-label {
+    margin-top: 0.2rem !important;
+    font-family: var(--shl-serif-zh);
+    font-size: 0.85rem;
+    color: #cfc5b8;
+    letter-spacing: 0.06em;
+}
+body.page .shl-hero-war .shl-keydate-label [lang|="ko"] { font-family: var(--shl-serif-ko); }
+body.page .shl-hero-war .shl-keydate-label [lang|="en"] { font-family: var(--shl-serif-en); letter-spacing: 0; }
+body.page .shl-hero-war .shl-hero-visual { justify-self: center; max-width: 30rem; width: 100%; }
+body.page .shl-hero-war .shl-hero-photo {
+    display: block;
+    padding: 10px 10px 34px;
+    background: #f4efe4;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+    transform: rotate(2.2deg);
+    transition: transform 0.3s ease;
+}
+body.page .shl-hero-war .shl-hero-photo:hover { transform: rotate(0deg) scale(1.02); }
+body.page .shl-hero-war .shl-hero-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    filter: sepia(0.55) contrast(1.08) brightness(0.92);
+}
+body.page .shl-hero-war .shl-hero-credit {
+    margin: 0.9rem 0 0;
+    font-size: 0.7rem;
+    line-height: 1.5;
+    color: rgba(243, 238, 228, 0.6);
+    text-align: right;
+}
+body.page .shl-hero-war .shl-hero-title {
+    margin: 0.2rem 0 0.8rem;
+    font-family: var(--shl-brush-zh);
+    font-weight: normal;
+    font-size: clamp(3rem, 8vw, 5.2rem);
+    line-height: 1.1;
+    letter-spacing: 0.08em;
+    color: #fff;
+}
+body.page .shl-hero-war .shl-hero-title[lang|="ko"] { font-family: var(--shl-brush-ko); font-size: clamp(2.6rem, 6vw, 4.2rem); }
+body.page .shl-hero-war .shl-hero-title[lang|="en"] { font-family: var(--shl-display-en); font-style: italic; font-size: clamp(2.2rem, 5vw, 3.4rem); letter-spacing: 0; }
+body.page .shl-hero-war .shl-hero-sub {
+    display: inline-block;
+    margin: 0;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(216, 180, 106, 0.45);
+    font-family: var(--shl-serif-zh);
+    font-size: 1.05rem;
+    letter-spacing: 0.12em;
+    color: #ddd3c7;
+}
+body.page .shl-hero-war .shl-hero-sub[lang|="ko"] { font-family: var(--shl-serif-ko); letter-spacing: 0.04em; }
+body.page .shl-hero-war .shl-hero-sub[lang|="en"] { font-family: var(--shl-serif-en); font-style: italic; letter-spacing: 0.02em; }
+body.page .shl-hero-war .shl-hero-actions { margin: 1.6rem 0 0; }
+body.page.songhu h3.shl-section,
+body.page.songhu-guide h3.shl-section { color: #5a2a1f; }
+body.page .shl-group-label {
+    margin: 1.4rem 0 0.7rem;
+    padding-left: 0.6rem;
+    border-left: 3px solid var(--shl-brick);
+    font-family: var(--shl-serif-zh);
+    font-weight: 700;
+    color: var(--shl-brick);
+    letter-spacing: 0.08em;
+}
+body.page .shl-group-label [lang|="ko"] { font-family: var(--shl-serif-ko); }
+body.page .shl-group-label [lang|="en"] { font-family: var(--shl-serif-en); }
+/* Site files as 1937 dossiers (Battle of Shanghai feature) */
+body.page .shl-dossiers {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 2.2rem 1.8rem;
+    margin: 1.4rem 0 2.6rem;
+    padding: 0.6rem 0.4rem;
+}
+body.page .shl-dossier {
+    position: relative;
+    padding: 1.9rem 1.4rem 1.2rem;
+    border: 1px solid #c9b38a;
+    border-radius: 2px 7px 3px 6px;
+    background:
+        repeating-linear-gradient(0deg, transparent 0 27px, rgba(120, 90, 50, 0.07) 27px 28px),
+        radial-gradient(circle at 15% 10%, rgba(255, 255, 255, 0.55), transparent 55%),
+        linear-gradient(160deg, #efe1bf 0%, #e6d3a8 100%);
+    box-shadow: 0 2px 0 #d8c39a, 0 8px 18px rgba(70, 50, 25, 0.18);
+    color: #3b2e22;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+body.page .shl-dossier::before {  /* folder tab */
+    content: "";
+    position: absolute;
+    top: -0.9rem;
+    left: 1.2rem;
+    width: 5.5rem;
+    height: 0.9rem;
+    border: 1px solid #c9b38a;
+    border-bottom: 0;
+    border-radius: 6px 6px 0 0;
+    background: #e9d8b1;
+}
+body.page .shl-dossier::after {  /* faint coffee ring */
+    content: "";
+    position: absolute;
+    right: 1.4rem;
+    bottom: 1rem;
+    width: 3.4rem;
+    height: 3.4rem;
+    border: 3px solid rgba(110, 70, 30, 0.08);
+    border-radius: 50%;
+    pointer-events: none;
+}
+body.page .shl-tilt-0 { transform: rotate(-1.3deg); }
+body.page .shl-tilt-1 { transform: rotate(0.9deg); }
+body.page .shl-tilt-2 { transform: rotate(-0.5deg); }
+body.page .shl-tilt-3 { transform: rotate(1.5deg); }
+body.page .shl-dossier:hover,
+body.page .shl-dossier:focus-within {
+    z-index: 2;
+    transform: rotate(0deg) translateY(-6px) scale(1.03);
+    box-shadow: 0 2px 0 #d8c39a, 0 18px 34px rgba(70, 50, 25, 0.3);
+}
+body.page .shl-dossier p { margin: 0; }
+body.page .shl-dossier-no {
+    font-family: "Courier Prime", "Courier New", Courier, monospace;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    color: #6b5537;
+}
+body.page .shl-dossier-stamp {
+    position: absolute;
+    top: 0.9rem;
+    right: 1rem;
+    padding: 0.15rem 0.6rem;
+    border: 2px solid #a0412d;
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 2px rgba(239, 225, 191, 1), inset 0 0 0 3px #a0412d;
+    color: #a0412d;
+    font-family: var(--shl-serif-zh);
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+    transform: rotate(-10deg);
+    opacity: 0.82;
+}
+body.page .shl-dossier-stamp [lang|="en"] { font-family: "Courier New", monospace; letter-spacing: 0.12em; font-size: 0.75rem; }
+body.page .shl-dossier-refugee .shl-dossier-stamp { color: #2f5d62; border-color: #2f5d62; box-shadow: inset 0 0 0 2px #efe1bf, inset 0 0 0 3px #2f5d62; }
+body.page .shl-dossier-support .shl-dossier-stamp { color: #6a5a2c; border-color: #6a5a2c; box-shadow: inset 0 0 0 2px #efe1bf, inset 0 0 0 3px #6a5a2c; }
+body.page .shl-dossier-memorial .shl-dossier-stamp { color: #3d3d3d; border-color: #3d3d3d; box-shadow: inset 0 0 0 2px #efe1bf, inset 0 0 0 3px #3d3d3d; }
+body.page .shl-dossier-name { margin: 0.9rem 0 0.5rem !important; }
+body.page .shl-dossier-name strong {
+    font-family: var(--shl-brush-zh);
+    font-weight: normal;
+    font-size: 1.55rem;
+    line-height: 1.25;
+    color: #2b211a;
+}
+body.page .shl-dossier-name [lang|="ko"] { font-family: var(--shl-brush-ko); font-size: 1.1em; }
+body.page .shl-dossier-name [lang|="en"] { font-family: var(--shl-display-en); font-style: italic; font-size: 0.85em; }
+body.page .shl-dossier-text {
+    font-family: var(--shl-serif-zh);
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: #4a3a2a;
+}
+body.page .shl-dossier-text[lang|="ko"] { font-family: var(--shl-serif-ko); }
+body.page .shl-dossier-text[lang|="en"] { font-family: var(--shl-serif-en); }
+body.page .shl-dossier-link { margin-top: 0.9rem !important; }
+body.page .shl-dossier-link a {
+    font-family: var(--shl-serif-zh);
+    font-size: 0.9rem;
+    color: #7a2f20;
+    text-decoration: none;
+    border-bottom: 1px dashed #7a2f20;
+}
+body.page .shl-dossier-link a:hover { color: #a0412d; border-bottom-style: solid; }
+body.page .shl-dossier-photo {  /* old photo clipped to the file */
+    float: right;
+    position: relative;
+    width: 96px;
+    margin: 0.8rem 0 0.4rem 0.8rem;
+    padding: 5px 5px 14px;
+    background: #fbf7ee;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+    transform: rotate(3deg);
+}
+body.page .shl-dossier-photo img { display: block; width: 100%; height: 72px; object-fit: cover; filter: sepia(0.35) contrast(1.05); }
+body.page .shl-dossier-photo::before {  /* paper clip */
+    content: "";
+    position: absolute;
+    top: -9px;
+    left: 38%;
+    width: 14px;
+    height: 26px;
+    border: 2px solid #8a8a8a;
+    border-radius: 7px;
+}
+@media (prefers-reduced-motion: reduce) {
+    body.page .shl-dossier { transition: none; }
+}
+
+body.page .shl-route-how { color: var(--shl-muted); font-family: var(--shl-serif-zh); margin-bottom: 0.8rem; }
+body.page .shl-route-how[lang|="ko"] { font-family: var(--shl-serif-ko); }
+body.page .shl-route-how[lang|="en"] { font-family: var(--shl-serif-en); }
+body.page .shl-stop-name a { color: inherit; text-decoration: none; }
+body.page .shl-stop-name a:hover { color: var(--shl-brick); }
+body.page.korea-special .shl-hero-actions { margin: 1.6rem 0 0; }
+body.page .blocks .shl-hero-btn {
+    margin: 0;
+    padding: 0.8em 1.8em;
+    border: 0;
+    background: var(--shl-gold);
+    color: var(--shl-night);
+    font-weight: 700;
+    font-size: 1.02rem;
+    letter-spacing: 0.08em;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+body.page .blocks .shl-hero-btn:hover,
+body.page .blocks .shl-hero-btn:focus { background: #e6c888; color: var(--shl-night); transform: translateY(-2px); }
+
+/* Visiting guide (special feature): stops joined by transit legs */
+body.page .shl-route { list-style: none; margin: 0 0 1rem; padding: 0; max-width: 46rem; }
+body.page .shl-stop {
+    display: flex;
+    gap: 1rem;
+    padding: 1.1rem 1.3rem;
+    border: 1px solid var(--shl-line);
+    border-left: 4px solid var(--shl-night-2);
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(60, 45, 30, 0.06);
+}
+body.page .shl-stop-no {
+    flex: 0 0 2.2rem;
+    height: 2.2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--shl-night-2);
+    color: var(--shl-gold);
+    font-family: var(--shl-display-en);
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+body.page .shl-stop-body p { margin: 0 0 0.3rem; font-family: var(--shl-serif-zh); line-height: 1.65; }
+body.page .shl-stop-body [lang|="ko"] { font-family: var(--shl-serif-ko); }
+body.page .shl-stop-body [lang|="en"] { font-family: var(--shl-serif-en); }
+body.page .shl-stop-name strong { font-size: 1.15rem; color: var(--shl-ink); }
+body.page .shl-stop-addr { color: var(--shl-muted); font-size: 0.92rem; }
+body.page .shl-metro { display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; }
+body.page .shl-stop-tip { margin-top: 0.4rem !important; color: var(--shl-brick); font-size: 0.9rem; }
+body.page .shl-leg {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 0;
+    padding: 0.55rem 0 0.55rem 1.6rem;
+    border-left: 2px dashed var(--shl-line);
+    margin-left: 2.35rem;
+    font-family: var(--shl-serif-zh);
+    font-size: 0.9rem;
+    color: var(--shl-muted);
+}
+body.page .shl-leg p { margin: 0; }
+body.page .shl-leg [lang|="ko"] { font-family: var(--shl-serif-ko); }
+body.page .shl-leg [lang|="en"] { font-family: var(--shl-serif-en); }
+body.page .shl-leg-arrow { color: var(--shl-brick); font-size: 1.2rem; }
+/* Official sites box on the visiting guide */
+body.page .callout.shl-links ul { margin: 0.5rem 0 0.4rem 1.1rem; }
+body.page .callout.shl-links li { margin-bottom: 0.35rem; line-height: 1.7; }
+body.page .callout.shl-links li strong {
+    display: inline;
+    margin: 0;
+    font-family: var(--shl-serif-zh);
+    font-size: 1em;
+    color: var(--shl-ink);
+}
+body.page .callout.shl-links a { color: var(--shl-teal-dark); text-decoration: underline; text-underline-offset: 3px; }
+body.page .callout.shl-links .shl-links-note { font-size: 0.82rem; color: var(--shl-muted); }
+
+/* Shanghai Metro line colours */
+body.page .shl-line {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.6rem;
+    height: 1.6rem;
+    padding: 0 0.3rem;
+    border-radius: 4px;
+    color: #fff;
+    font-family: var(--shl-display-en);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+body.page .shl-line-1 { background: #e4002b; }
+body.page .shl-line-3 { background: #ffd100; color: #333; }
+body.page .shl-line-8 { background: #00a3e0; }
+body.page .shl-line-10 { background: #c1a7e2; color: #333; }
+body.page .shl-line-12 { background: #007b5f; }
+body.page .shl-line-13 { background: #e999c0; color: #333; }
+body.page .shl-line-14 { background: #626020; }
+
+/* Timeline */
+body.page .shl-timeline {
+    position: relative;
+    margin: 0 0 1rem 0.6rem;
+    padding: 0 0 0 2rem;
+    list-style: none;
+    border-left: 2px solid var(--shl-line);
+}
+body.page .shl-timeline li {
+    position: relative;
+    margin: 0 0 1.6rem;
+    font-family: var(--shl-serif-zh);
+    line-height: 1.8;
+    color: #4a433c;
+}
+body.page .shl-timeline li::before {  /* the dot on the line */
+    content: "";
+    position: absolute;
+    left: calc(-2rem - 8px);
+    top: 0.45rem;
+    width: 14px;
+    height: 14px;
+    border: 3px solid var(--shl-brick);
+    border-radius: 50%;
+    background: #fff;
+}
+body.page .shl-timeline li:last-child::before { background: var(--shl-brick); }
+body.page .shl-timeline p { margin: 0; }
+body.page .shl-timeline [lang|="ko"] { font-family: var(--shl-serif-ko); }
+body.page .shl-timeline [lang|="en"] { font-family: var(--shl-serif-en); }
+body.page .shl-timeline .shl-year {
+    font-family: var(--shl-display-en);
+    font-style: italic;
+    font-weight: 700;
+    font-size: 1.35rem;
+    color: var(--shl-brick);
+}
+body.page .shl-supp-tag {
+    display: inline-block;
+    margin-left: 0.6rem;
+    padding: 0.1rem 0.55rem;
+    border: 1px solid var(--shl-muted);
+    border-radius: 999px;
+    font-family: var(--shl-serif-zh);
+    font-style: normal;
+    font-weight: normal;
+    font-size: 0.72rem;
+    vertical-align: middle;
+    color: var(--shl-muted);
+}
+body.page .shl-timeline-note {
+    margin: -0.4rem 0 1.4rem 0.6rem;
+    font-size: 0.82rem;
+    color: var(--shl-muted);
+}
+body.page .shl-timeline a {
+    font-size: 0.9rem;
+    color: var(--shl-teal);
+}
+
+/* Item pages: "Export PDF" button (js/shl-print.js); its print-only header/footer stay hidden on screen */
+.shl-print-head, .shl-print-foot { display: none !important; }
+body.item.show .resource-title { position: relative; }
+.shl-pdf-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0.2rem 0 0.8rem 1rem;
+    vertical-align: middle;
+    padding: 0.4rem 0.95rem;
+    border: 1px solid #7a1f24;
+    border-radius: 2px;
+    background: #fff;
+    color: #7a1f24;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+.shl-pdf-btn:hover, .shl-pdf-btn:focus-visible { background: #7a1f24; color: #fff; outline: none; }
+.shl-pdf-btn .fa-file-pdf { font-size: 1.05em; }
+a.shl-pdf-btn { text-decoration: none; }
+/* Property names in the reader's language (shl-print.js wraps each <dt> as original + translation) */
+.shl-dt-orig, .shl-print-credit { display: none !important; }
+
+/* ---------- Item pages on screen (shl-item.js) ---------- */
+body.item.show .resource-title h2 { font-family: var(--shl-serif-zh); font-weight: 700; }
+body.item.show .resource-title .label { display: none; }   /* Omeka's English "Item" */
+body.item.show .resource-title .label.shl-kind-badge {
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0.2rem 0 0.8rem;
+    padding: 0.2rem 0.7rem;
+    border-radius: 999px;
+    font-family: var(--shl-serif-zh);
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: #fff;
+    background: var(--shl-teal);
+}
+body.item.show .resource-title .label.shl-kind-badge.is-event { background: var(--shl-brick); }
+.shl-map-jump {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    margin: 0.2rem 0 0.8rem 0.8rem; vertical-align: middle;
+    font-size: 0.9rem; color: var(--shl-teal-dark);
+}
+/* Foundation leaves a 4/12 column for a sidebar this site doesn't have; use the width for reading instead. */
+body.item.show .main-with-sidebar.cell { width: 100%; max-width: 48rem; }
+body.item.show dl.item-sets { display: none; }              /* internal grouping, means nothing to readers */
+body.item.show #linked-resources-container { display: none; }  /* replaced by the 历史事件 timeline */
+body.item.show #mapping-map { height: 420px !important; min-height: 0; }   /* Mapping's own CSS: min-height 700px */
+body.item.show #content dl .property > dt { font-family: var(--shl-serif-zh); color: var(--shl-brick); letter-spacing: 0.04em; }
+
+.shl-item-timeline { margin: 2rem 0; padding-top: 1.2rem; border-top: 1px solid var(--shl-line); }
+.shl-item-h { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.8rem; font-family: var(--shl-serif-zh); font-size: 1.25rem; color: var(--shl-teal-dark); }
+.shl-item-count { padding: 0 0.55rem; border-radius: 999px; background: var(--shl-teal-soft); font-size: 0.8rem; line-height: 1.7; }
+.shl-item-tl { list-style: none; margin: 0; padding: 0 0 0 0.9rem; border-left: 2px solid var(--shl-teal-soft); }
+.shl-item-tl li { position: relative; margin: 0; }
+.shl-item-tl li::before {
+    content: ""; position: absolute; left: -1.24rem; top: 0.72rem;
+    width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #fff; border: 2px solid var(--shl-teal);
+}
+.shl-item-tl li > a, .shl-item-tl li.is-current {
+    display: grid; grid-template-columns: 5.6rem 1fr; gap: 0.6rem;
+    padding: 0.4rem 0.5rem; border-radius: 4px; color: var(--shl-ink); line-height: 1.6;
+}
+.shl-item-tl li > a:hover { background: var(--shl-paper); color: var(--shl-teal-dark); }
+.shl-item-tl li.is-current { background: var(--shl-teal-soft); font-weight: 700; }
+.shl-item-tl li.is-current::before { background: var(--shl-teal); }
+.shl-tl-date { font-family: var(--shl-display-en), Georgia, serif; font-variant-numeric: lining-nums; color: var(--shl-teal-dark); white-space: nowrap; }
+.shl-tl-text { font-family: var(--shl-serif-zh); }
+.shl-tl-now { margin: 0.8rem 0 0; font-size: 0.92rem; color: #5a5148; }
+.shl-tl-now > span { margin-right: 0.5rem; padding: 0.05rem 0.5rem; border-radius: 3px; background: var(--shl-paper); border: 1px solid var(--shl-line); font-size: 0.78rem; }
+
+.shl-ev-context {
+    margin: 0 0 1.6rem; padding: 1rem 1.1rem;
+    border: 1px solid var(--shl-line); border-left: 4px solid var(--shl-brick); border-radius: 0 8px 8px 0;
+    background: var(--shl-paper);
+}
+.shl-ev-at { margin: 0 0 0.5rem; font-size: 0.82rem; letter-spacing: 0.08em; color: var(--shl-muted); }
+.shl-ev-building { display: flex; align-items: center; gap: 0.8rem; color: var(--shl-ink); }
+.shl-ev-building img, .shl-ev-seal { flex: 0 0 3.4rem; width: 3.4rem; height: 3.4rem; border-radius: 6px; object-fit: cover; }
+.shl-ev-seal { display: flex; align-items: center; justify-content: center; border: 1px solid var(--shl-line); background: #fff; font-family: var(--shl-brush-zh); font-size: 1.6rem; color: var(--shl-brick); }
+.shl-ev-bname { font-family: var(--shl-serif-zh); font-weight: 700; font-size: 1.15rem; }
+.shl-ev-go { margin-left: auto; font-size: 0.85rem; color: var(--shl-teal-dark); white-space: nowrap; }
+.shl-ev-building:hover .shl-ev-bname { color: var(--shl-teal-dark); }
+.shl-ev-sib-h { margin: 1rem 0 0.4rem; font-family: var(--shl-serif-zh); font-weight: 700; color: var(--shl-teal-dark); }
+.shl-ev-all { display: inline-block; margin-top: 0.4rem; font-size: 0.88rem; color: var(--shl-teal-dark); }
+@media (max-width: 640px) {
+    .shl-item-tl li > a, .shl-item-tl li.is-current { grid-template-columns: 1fr; gap: 0; }
+    .shl-ev-go { display: none; }
+}
+
+/* ---------- Header search box (view/common/search-form.phtml) ---------- */
+#search-form input#fulltext-search { min-width: min(30rem, 70vw); }
+
+/* ---------- Footer (view/common/shl-footer.phtml) ---------- */
+footer { padding: 0 !important; background: none; }
+.shl-footer {
+    margin-top: 3rem;
+    padding: 2.2rem clamp(1rem, 5vw, 4rem) 1.2rem;
+    background: #133b3a;
+    color: #d6e0dc;
+    font-family: var(--shl-serif-zh);
+    font-size: 0.9rem;
+    line-height: 1.75;
+}
+.shl-footer [lang|="ko"] { font-family: var(--shl-serif-ko); }
+.shl-footer [lang|="en"] { font-family: var(--shl-serif-en); }
+.shl-footer-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 2rem; max-width: 75rem; margin: 0 auto; }
+@media (max-width: 760px) { .shl-footer-grid { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; } }
+.shl-footer p { margin: 0 0 0.4rem; }
+.shl-footer-name { font-family: var(--shl-brush-zh); font-size: 1.5rem; color: #e6c888; }
+.shl-footer-name [lang|="ko"] { font-family: var(--shl-brush-ko); }
+.shl-footer-name [lang|="en"] { font-family: var(--shl-display-en); font-style: italic; }
+.shl-footer-h { font-weight: 700; color: #e6c888; letter-spacing: 0.08em; }
+.shl-footer a { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.25); }
+.shl-footer a:hover { border-bottom-color: #e6c888; color: #e6c888; }
+.shl-footer-links { list-style: none; margin: 0; padding: 0; }
+.shl-footer-links li { margin: 0 0 0.25rem; }
+.shl-footer-links ul { display: none; }
+.shl-footer-base { max-width: 75rem; margin: 1.6rem auto 0 !important; padding-top: 0.9rem; border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: 0.78rem; color: #93aaa4; }
+
+/* ---------- 资料库 (item browse page, view/omeka/site/item/browse.phtml) ---------- */
+.shl-archive-page #content { color: var(--shl-ink); }
+.shl-archive-head { margin: 0.5rem 0 1.6rem; }
+.shl-archive-title {
+    display: flex; align-items: center; gap: 0.9rem;
+    margin: 0 0 0.4rem;
+    font-family: var(--shl-serif-zh); font-weight: 700; letter-spacing: 0.12em;  /* serif: the brush face's 料 reads like 科 */
+    font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.2; color: var(--shl-ink);
+}
+.shl-archive-title::after { content: ""; flex: 0 0 2.4rem; height: 4px; background: var(--shl-brick); margin-top: 0.4em; }
+.shl-archive-title [lang|="ko"] { font-family: var(--shl-serif-ko); letter-spacing: 0.04em; }
+.shl-archive-title [lang|="en"] { font-family: var(--shl-display-en); font-style: italic; font-size: 0.8em; }
+.shl-archive-sub { margin: 0 0 1.3rem; color: var(--shl-muted); font-family: var(--shl-serif-zh); font-size: 1.05rem; }
+.shl-archive-sub [lang|="ko"] { font-family: var(--shl-serif-ko); }
+.shl-archive-sub [lang|="en"] { font-family: var(--shl-serif-en); font-style: italic; }
+
+.shl-archive-search { display: flex; gap: 0.6rem; max-width: 46rem; margin: 0 0 1.1rem; }
+.shl-archive-field {
+    flex: 1; display: flex; align-items: center; gap: 0.6rem;
+    padding: 0 0.9rem; border: 1px solid var(--shl-line); border-radius: 999px; background: #fff;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.shl-archive-field:focus-within { border-color: var(--shl-teal); box-shadow: 0 0 0 3px var(--shl-teal-soft); }
+.shl-archive-field .fa { color: var(--shl-muted); }
+.shl-archive-field input[type="search"] {
+    flex: 1; height: 2.7rem; margin: 0; padding: 0; border: 0; box-shadow: none; background: transparent; font-size: 1rem;
+}
+.shl-archive-field input[type="search"]:focus { border: 0; box-shadow: none; }
+.shl-archive-go {
+    padding: 0 1.4rem; border: 0; border-radius: 999px; background: var(--shl-teal); color: #fff;
+    font-size: 0.95rem; letter-spacing: 0.08em; cursor: pointer;
+}
+.shl-archive-go:hover, .shl-archive-go:focus-visible { background: var(--shl-teal-dark); }
+
+.shl-archive-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem;
+    padding-bottom: 0.9rem; border-bottom: 1px solid var(--shl-line);
+}
+.shl-archive-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.shl-archive-tab {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.35rem 0.95rem; border: 1px solid var(--shl-line); border-radius: 999px;
+    background: #fff; color: var(--shl-ink); font-size: 0.95rem; text-decoration: none;
+}
+.shl-archive-tab:hover { border-color: var(--shl-teal); color: var(--shl-teal-dark); }
+.shl-archive-tab.is-active { background: var(--shl-teal-dark); border-color: var(--shl-teal-dark); color: #fff; }
+.shl-archive-n {
+    min-width: 1.6rem; padding: 0 0.4rem; border-radius: 999px;
+    background: var(--shl-teal-soft); color: var(--shl-teal-dark); font-size: 0.78rem; text-align: center;
+}
+.shl-archive-tab.is-active .shl-archive-n { background: rgba(255, 255, 255, 0.2); color: #fff; }
+
+.shl-archive-sort { position: relative; font-size: 0.92rem; }
+.shl-archive-sort summary {
+    list-style: none; cursor: pointer; padding: 0.35rem 0.9rem;
+    border: 1px solid var(--shl-line); border-radius: 6px; background: #fff; color: var(--shl-ink);
+}
+.shl-archive-sort summary::-webkit-details-marker { display: none; }
+.shl-archive-sort summary::after { content: " ▾"; color: var(--shl-muted); }
+.shl-archive-sort ul {
+    position: absolute; right: 0; z-index: 20; min-width: 14rem; margin: 0.3rem 0 0; padding: 0.3rem 0;
+    list-style: none; border: 1px solid var(--shl-line); border-radius: 6px; background: #fff;
+    box-shadow: 0 10px 24px rgba(60, 45, 30, 0.14);
+}
+.shl-archive-sort li a { display: block; padding: 0.4rem 1rem; color: var(--shl-ink); text-decoration: none; }
+.shl-archive-sort li a:hover { background: var(--shl-paper); }
+.shl-archive-sort li a.is-active { color: var(--shl-brick); font-weight: 700; }
+
+.shl-archive-status { margin: 0.9rem 0 0; color: var(--shl-muted); }
+.shl-archive-status a { margin-left: 0.8rem; }
+.shl-archive-empty { padding: 3rem 0; text-align: center; color: var(--shl-muted); font-size: 1.05rem; }
+
+.shl-archive-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 1.1rem;
+    margin: 0 0 2rem; padding: 0; list-style: none;
+}
+.shl-archive-grid > li { display: flex; }
+.shl-archive-card {
+    flex: 1; display: flex; gap: 0.95rem; align-items: flex-start; padding: 0.95rem;
+    border: 1px solid var(--shl-line); border-radius: 8px; background: #fff;
+    color: var(--shl-ink); text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.shl-archive-card:hover, .shl-archive-card:focus-visible {
+    transform: translateY(-2px); border-color: var(--shl-teal);
+    box-shadow: 0 8px 20px rgba(60, 45, 30, 0.12); color: var(--shl-ink);
+}
+.shl-archive-thumb {
+    flex: 0 0 5.2rem; height: 5.2rem; border-radius: 6px; overflow: hidden; background: var(--shl-paper);
+}
+.shl-archive-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.shl-archive-seal {
+    display: flex; align-items: center; justify-content: center; border: 1px solid var(--shl-line);
+    font-family: var(--shl-brush-zh); font-size: 2.4rem; color: var(--shl-brick);
+}
+.shl-archive-card.is-event .shl-archive-seal { background: #f3efe6; color: var(--shl-teal-dark); }
+.shl-archive-body { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.shl-archive-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.shl-archive-kind, .shl-archive-tag {
+    padding: 0.02rem 0.5rem; border-radius: 3px; font-size: 0.74rem; line-height: 1.6;
+}
+.shl-archive-kind { background: var(--shl-brick); color: #fff; }
+.shl-archive-card.is-event .shl-archive-kind { background: var(--shl-teal-dark); }
+.shl-archive-tag { background: var(--shl-paper); color: var(--shl-muted); border: 1px solid var(--shl-line); }
+.shl-archive-name {
+    margin: 0.1rem 0 0; font-family: var(--shl-serif-zh); font-weight: 700;
+    font-size: 1.08rem; line-height: 1.4; color: var(--shl-ink);
+}
+.shl-archive-card:hover .shl-archive-name { color: var(--shl-teal-dark); }
+.shl-archive-meta { margin: 0; font-size: 0.82rem; color: var(--shl-brick); }
+.shl-archive-excerpt {
+    margin: 0.1rem 0 0; font-size: 0.86rem; line-height: 1.65; color: var(--shl-muted);
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+.shl-archive-pages { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.4rem; margin: 0 0 2.5rem; }
+.shl-archive-pg {
+    min-width: 2.3rem; padding: 0.35rem 0.7rem; border: 1px solid var(--shl-line); border-radius: 6px;
+    background: #fff; color: var(--shl-ink); text-align: center; text-decoration: none; font-size: 0.92rem;
+}
+a.shl-archive-pg:hover { border-color: var(--shl-teal); color: var(--shl-teal-dark); }
+.shl-archive-pg.is-current { background: var(--shl-teal-dark); border-color: var(--shl-teal-dark); color: #fff; }
+.shl-archive-gap { color: var(--shl-muted); padding: 0 0.2rem; }
+
+@media (max-width: 40em) {
+    .shl-archive-search { flex-direction: column; }
+    .shl-archive-go { height: 2.6rem; }
+    .shl-archive-grid { grid-template-columns: 1fr; }
+}
+
+/* Card names and excerpts come from 736 records: use the system serif rather than the page-text subset,
+   so a name never mixes two typefaces. */
+.shl-archive-name { font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", serif; }
+/* (the archive header is a div: the theme colours every link inside <header> white) */
+
+/* ---------- Filter chips and filter panel on the archive ---------- */
+.shl-archive-search { align-items: center; flex-wrap: wrap; }
+.shl-archive-search .shl-archive-go { height: 2.75rem; }
+.shl-archive-status { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.shl-archive-total { margin-right: 0.3rem; color: var(--shl-ink); font-weight: 600; }
+.shl-archive-chip {
+    display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.15rem 0.7rem;
+    border: 1px solid var(--shl-brick); border-radius: 999px; background: #fff;
+    color: var(--shl-brick); font-size: 0.85rem; text-decoration: none;
+}
+.shl-archive-chip:hover { background: var(--shl-brick); color: #fff; }
+.shl-archive-status a.shl-archive-clear { margin-left: 0.4rem; font-size: 0.85rem; color: var(--shl-muted); }
+.shl-archive-form { margin: 0 0 1.2rem; }
+.shl-filter-panel {
+    margin: 0; padding: 0.2rem 1.4rem 1.1rem; border: 1px solid var(--shl-line); border-top: 3px solid var(--shl-teal-dark);
+    border-radius: 0 0 10px 10px; background: #fff; box-shadow: 0 6px 18px rgba(60, 45, 30, 0.06);
+}
+.shl-filter-legend {
+    float: left; width: 100%; margin: 0; padding: 0.85rem 0 0.5rem;
+    font-size: 0.8rem; letter-spacing: 0.04em; color: var(--shl-muted); background: transparent;
+}
+.shl-filter-row {
+    clear: both; display: grid; grid-template-columns: 6.8rem minmax(0, 1fr); gap: 1rem; align-items: start;
+    padding: 0.75rem 0; border-top: 1px solid #f1ebe1;
+}
+.shl-filter-label {
+    position: relative; padding: 0.3rem 0 0 0.75rem;
+    font-family: var(--shl-serif-zh); font-weight: 700; font-size: 0.9rem; color: var(--shl-ink);
+}
+.shl-filter-label::before { content: ""; position: absolute; left: 0; top: 0.5rem; width: 3px; height: 0.95rem; background: var(--shl-brick); }
+.shl-filter-label [lang|="ko"] { font-family: var(--shl-serif-ko); }
+.shl-filter-label [lang|="en"] { font-family: var(--shl-serif-en); }
+.shl-filter-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
+
+/* Checkbox options: a small tag with its own tick box; the whole tag lights up when ticked. */
+.shl-check { position: relative; display: inline-flex; margin: 0; cursor: pointer; }
+.shl-check input[type="checkbox"] { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.shl-check > span {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    padding: 0.28rem 0.75rem 0.28rem 0.55rem; border: 1px solid var(--shl-line); border-radius: 6px;
+    background: #fdfbf7; color: var(--shl-ink); font-size: 0.86rem; line-height: 1.45; white-space: nowrap;
+    transition: border-color 0.12s ease, background-color 0.12s ease, color 0.12s ease;
+}
+.shl-check > span::before {
+    content: ""; flex: 0 0 auto; width: 0.95rem; height: 0.95rem; border: 1.5px solid #c9bfae; border-radius: 3px;
+    background: #fff center / 0.7rem no-repeat;
+}
+.shl-check:hover > span { border-color: var(--shl-teal); color: var(--shl-teal-dark); }
+.shl-check input:focus-visible + span { box-shadow: 0 0 0 3px var(--shl-teal-soft); }
+.shl-check input:checked + span { border-color: var(--shl-teal-dark); background: var(--shl-teal-soft); color: var(--shl-teal-dark); font-weight: 600; }
+.shl-check input:checked + span::before {
+    border-color: var(--shl-teal-dark); background-color: var(--shl-teal-dark);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 10'%3E%3Cpath d='M1 5l3.2 3L11 1.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.shl-check > span > [lang] { display: inline; }
+
+.shl-filter-person { display: inline-flex; align-items: center; gap: 0.5rem; margin: 0 0.4rem 0 0; font-size: 0.86rem; color: var(--shl-ink); }
+.shl-filter-person input[type="search"] {
+    width: 13rem; height: 2.05rem; margin: 0; padding: 0 0.8rem; border: 1px solid var(--shl-line);
+    border-radius: 6px; box-shadow: none; font-size: 0.86rem; background: #fdfbf7;
+}
+.shl-filter-person input[type="search"]:focus { border-color: var(--shl-teal); background: #fff; box-shadow: 0 0 0 3px var(--shl-teal-soft); }
+.shl-filter-actions {
+    display: flex; align-items: center; justify-content: flex-end; gap: 1.2rem;
+    padding-top: 1rem; border-top: 1px solid #f1ebe1;
+}
+.shl-filter-actions .shl-archive-go { height: 2.5rem; padding: 0 2rem; }
+.shl-filter-reset { color: var(--shl-muted); font-size: 0.9rem; }
+@media (max-width: 40em) {
+    .shl-filter-panel { padding: 0.2rem 0.9rem 1rem; }
+    .shl-filter-row { grid-template-columns: 1fr; gap: 0.45rem; }
+    .shl-filter-actions { justify-content: flex-start; }
+}/* Why a card matched the keyword (browse.phtml $why) */
+.shl-archive-card mark { padding: 0 0.1em; border-radius: 2px; background: #f6e3a8; color: inherit; }
+.shl-why { margin: 0.15rem 0 0; font-size: 0.84rem; line-height: 1.65; color: var(--shl-ink); }
+.shl-why-k {
+    display: inline-block; margin-right: 0.4rem; padding: 0 0.4rem; border-radius: 3px;
+    background: var(--shl-teal-soft); color: var(--shl-teal-dark); font-size: 0.74rem; line-height: 1.6; vertical-align: 0.05em;
+}
+.shl-why-k.is-weak { background: #f1ece3; color: var(--shl-muted); }
+.shl-archive-note {
+    margin: 0 0 1rem; padding: 0.7rem 1rem; border-left: 3px solid #d9a441; border-radius: 0 6px 6px 0;
+    background: #fbf5e6; color: #6b5420; font-size: 0.9rem;
+}
+
+/* Count after a category option (建筑类型 / 事件类别) */
+.shl-check-n { font-style: normal; font-size: .78em; opacity: .6; margin-left: .3em; }
+.shl-check input:checked + span .shl-check-n { opacity: .85; }
+
+/* Year range after the 历史时期 options */
+.shl-year-range { display: inline-flex; align-items: center; gap: .4rem; margin-left: .4rem; font-size: .88rem; color: #5b5f5c; }
+.shl-year-range input[type=number] { width: 5.2rem; height: 2rem; margin: 0; padding: 0 .5rem; border: 1px solid #d6d2c4; border-radius: 4px; font-size: .88rem; box-shadow: none; }
+.shl-year-range input[type=number]:focus { border-color: #0f7470; }
+
+/* 建筑及其历史: one building per row, its events beside it */
+.shl-archive-grid.is-list { grid-template-columns: 1fr; gap: 0.9rem; }
+.shl-archive-grid.is-list > li {
+    display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    border: 1px solid var(--shl-line); border-radius: 8px; background: #fff; overflow: hidden;
+}
+.shl-archive-grid.is-list > li:hover { border-color: var(--shl-teal); box-shadow: 0 8px 20px rgba(60, 45, 30, 0.10); }
+.shl-archive-grid.is-list .shl-archive-card { border: 0; border-radius: 0; }
+.shl-archive-grid.is-list .shl-archive-card:hover { transform: none; box-shadow: none; }
+.shl-timeline {
+    padding: 0.85rem 1rem 0.85rem 1.1rem; border-left: 1px dashed var(--shl-line); background: #fbf9f4;
+    display: flex; flex-direction: column; gap: 0.35rem; min-width: 0;
+}
+.shl-timeline-head { margin: 0; font-size: 0.8rem; font-weight: 700; color: var(--shl-teal-dark); letter-spacing: 0.04em; }
+.shl-timeline-head.is-empty { font-weight: 400; color: var(--shl-muted); }
+.shl-timeline-hits { margin-left: 0.5rem; padding: 0 0.4rem; border-radius: 3px; background: #f6e3a8; color: var(--shl-ink); font-weight: 400; }
+.shl-timeline-list { list-style: none; margin: 0; padding: 0 0 0 0.2rem; border-left: 2px solid #e2dccd; }
+.shl-timeline-list li { position: relative; margin: 0; padding: 0.12rem 0 0.12rem 0.85rem; }
+.shl-timeline-list li::before {
+    content: ""; position: absolute; left: -0.36rem; top: 0.62rem; width: 0.55rem; height: 0.55rem;
+    border-radius: 50%; background: #fff; border: 2px solid #c9c0aa;
+}
+.shl-timeline-list li.is-hit::before { background: var(--shl-brick); border-color: var(--shl-brick); }
+.shl-timeline-list a { display: flex; gap: 0.6rem; color: var(--shl-ink); text-decoration: none; font-size: 0.86rem; line-height: 1.55; }
+.shl-timeline-list a:hover .shl-timeline-text { color: var(--shl-teal-dark); text-decoration: underline; }
+.shl-timeline-date { flex: 0 0 3.6rem; color: var(--shl-brick); font-variant-numeric: tabular-nums; }
+.shl-timeline-text { min-width: 0; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.shl-timeline-list mark { padding: 0 0.1em; border-radius: 2px; background: #f6e3a8; color: inherit; }
+.shl-timeline-now { margin: 0.15rem 0 0; font-size: 0.84rem; color: var(--shl-muted); }
+.shl-timeline-now span {
+    display: inline-block; margin-right: 0.45rem; padding: 0 0.4rem; border-radius: 3px; font-size: 0.74rem;
+    background: var(--shl-teal); color: #fff;
+}
+.shl-timeline-more { align-self: flex-start; font-size: 0.82rem; color: var(--shl-teal-dark); }
+.shl-timeline-foot { margin-top: auto; padding-top: 0.3rem; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; flex-wrap: wrap; }
+.shl-timeline-pdf {
+    margin-left: auto; display: inline-flex; align-items: center; gap: 0.35rem;
+    padding: 0.28rem 0.7rem; border: 1px solid #7a1f24; border-radius: 3px;
+    font-size: 0.8rem; color: #7a1f24; background: #fff; white-space: nowrap;
+}
+.shl-timeline-pdf:hover, .shl-timeline-pdf:focus { background: #7a1f24; color: #fff; }
+
+/* 建筑档案 page (?dossier=<id>; print layout in shl-print.css) */
+.shl-dossier { max-width: 52rem; margin: 1.5rem auto 3rem; padding: 2.2rem 2.6rem; background: #fff; border: 1px solid var(--shl-line); }
+.shl-dossier-tools { display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; margin: -0.6rem 0 1.6rem; padding-bottom: 1rem; border-bottom: 1px dashed var(--shl-line); font-size: 0.85rem; color: #666; }
+.shl-dossier-tools a { margin-left: auto; color: var(--shl-teal-dark); }
+.shl-dossier-print {
+    display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 1.1rem; border: 0; border-radius: 999px;
+    background: var(--shl-teal-dark); color: #fff; font-size: 0.92rem; font-weight: 700; cursor: pointer; line-height: 1.2;
+}
+.shl-dossier-print:hover, .shl-dossier-print:focus { background: #7a1f24; }
+.shl-dossier-kicker { font-size: 0.8rem; letter-spacing: 0.3em; color: #7a1f24; }
+.shl-dossier-title { margin: 0.3rem 0 1.2rem; padding-bottom: 0.7rem; border-bottom: 2px solid #1a1a1a; font-size: 1.9rem; line-height: 1.3; }
+.shl-dossier-top.has-photo { display: grid; grid-template-columns: 1fr 15rem; gap: 1.5rem; align-items: start; }
+.shl-dossier-facts { display: grid; grid-template-columns: 6.5rem 1fr; margin: 0; }
+.shl-dossier-facts dt, .shl-dossier-facts dd { margin: 0; padding: 0.4rem 0; border-bottom: 1px solid #e6e1d6; }
+.shl-dossier-facts dt { font-size: 0.82rem; font-weight: 700; color: #7a1f24; }
+.shl-dossier-photo { width: 100%; height: auto; border: 1px solid #ccc; }
+.shl-dossier-h { margin: 1.8rem 0 0.7rem; padding-left: 0.6rem; border-left: 4px solid #7a1f24; font-size: 1.1rem; }
+.shl-dossier-desc p { margin: 0 0 0.6rem; line-height: 1.85; text-align: justify; }
+.shl-dossier-events { list-style: none; margin: 0; padding: 0; }
+.shl-dossier-events li { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid #eee; }
+.shl-dossier-date { font-weight: 700; color: var(--shl-teal-dark); font-variant-numeric: tabular-nums; }
+.shl-dossier-ev p { margin: 0; line-height: 1.75; }
+.shl-dossier-ev-d { margin-top: 0.3rem !important; font-size: 0.88rem; color: #555; }
+.shl-dossier-notes { margin: 0; padding-left: 1.2rem; line-height: 1.8; }
+.shl-dossier-none { color: #777; }
+.shl-dossier-foot { margin-top: 2rem; padding-top: 0.7rem; border-top: 2px solid #1a1a1a; font-size: 0.78rem; color: #666; }
+.shl-dossier-foot p { margin: 0 0 0.2rem; word-break: break-all; }
+@media (max-width: 640px) {
+    .shl-dossier { padding: 1.2rem; }
+    .shl-dossier-top.has-photo { grid-template-columns: 1fr; }
+    .shl-dossier-events li { grid-template-columns: 1fr; gap: 0.2rem; }
+}
+@media (max-width: 760px) {
+    .shl-archive-grid.is-list > li { grid-template-columns: 1fr; }
+    .shl-timeline { border-left: 0; border-top: 1px dashed var(--shl-line); }
+}
+
+/* Collapsible filter panel (筛选条件) and "更多条件" */
+.shl-filter-wrap { margin-top: 0.9rem; }
+.shl-filter-toggle {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.55rem 0.9rem;
+    border: 1px solid var(--shl-line); border-top: 3px solid var(--shl-teal); border-radius: 8px; background: #fff;
+    cursor: pointer; list-style: none; font-weight: 700; color: var(--shl-teal-dark); user-select: none;
+}
+.shl-filter-toggle::-webkit-details-marker { display: none; }
+.shl-filter-toggle::after { content: "▾"; margin-left: auto; color: var(--shl-muted); transition: transform .15s; }
+.shl-filter-wrap[open] > .shl-filter-toggle::after { transform: rotate(180deg); }
+.shl-filter-wrap[open] > .shl-filter-toggle { border-radius: 8px 8px 0 0; border-bottom-color: transparent; }
+.shl-filter-count { min-width: 1.4rem; padding: 0 0.4rem; border-radius: 999px; background: var(--shl-brick); color: #fff; font-size: 0.78rem; text-align: center; }
+.shl-filter-hint { font-weight: 400; font-size: 0.8rem; color: var(--shl-muted); }
+.shl-filter-wrap > .shl-filter-panel { margin-top: 0; border-top: 0; border-radius: 0 0 8px 8px; }
+.shl-filter-more { margin: 0.2rem 0 0; }
+.shl-filter-more > summary {
+    cursor: pointer; padding: 0.55rem 0; font-size: 0.86rem; color: var(--shl-teal-dark); list-style: none;
+}
+.shl-filter-more > summary::-webkit-details-marker { display: none; }
+.shl-filter-more > summary::before { content: "＋ "; }
+.shl-filter-more[open] > summary::before { content: "－ "; }
+.shl-check.is-zero span { opacity: 0.45; }
+
+/* Notes above the results, empty-result help */
+.shl-archive-hint { margin: 0 0 1rem; padding: 0.55rem 0.9rem; border-left: 3px solid var(--shl-teal); background: #f1f6f5; font-size: 0.88rem; color: var(--shl-ink); }
+.shl-archive-empty p { margin: 0 0 0.6rem; }
+.shl-drop-hints { margin: 0.4rem 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+.shl-drop-hints a { color: var(--shl-teal-dark); }
+
+/* Search suggestions (asset/js/shl-archive-suggest.js) */
+.shl-archive-field, .shl-filter-person { position: relative; }
+.shl-suggest {
+    position: absolute; z-index: 30; top: calc(100% + 4px); left: 0; right: 0; min-width: 16rem;
+    margin: 0; padding: 0.3rem 0; list-style: none; background: #fff;
+    border: 1px solid var(--shl-line); border-radius: 8px; box-shadow: 0 10px 24px rgba(60, 45, 30, 0.16);
+    font-size: 0.9rem; text-align: left;
+}
+.shl-suggest[hidden] { display: none; }
+.shl-suggest li { display: flex; align-items: center; gap: 0.6rem; padding: 0.42rem 0.85rem; cursor: pointer; color: var(--shl-ink); }
+.shl-suggest li.is-active, .shl-suggest li:hover { background: #eef5f4; }
+.shl-suggest-kind {
+    flex: 0 0 auto; padding: 0 0.4rem; border-radius: 3px; font-size: 0.72rem; line-height: 1.6;
+    background: var(--shl-paper); color: var(--shl-muted); border: 1px solid var(--shl-line);
+}
+.shl-suggest-kind.is-person { background: #f6ece6; color: var(--shl-brick); border-color: #ead7cc; }
+.shl-suggest-kind.is-alias { background: #eaf3f1; color: var(--shl-teal-dark); border-color: #cfe3df; }
+.shl-suggest-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shl-suggest-alias, .shl-suggest-n { flex: 0 0 auto; font-size: 0.8rem; color: var(--shl-muted); }
+.shl-suggest mark { padding: 0; background: #f6e3a8; color: inherit; }
+.shl-suggest-kind.is-term { background: #f3f0e6; color: #7a6a3a; border-color: #e4dcc4; }
+
+/* ---------- Smaller special-feature heroes (2026-12-13), in line with the 武康路 hero ---------- */
+body.page.korea-special .shl-special-hero.shl-hero-korea {
+    padding: clamp(1.8rem, 3.6vw, 2.8rem) clamp(1.8rem, 4.5vw, 3.2rem);
+}
+body.page.korea-special .shl-special-hero.shl-hero-korea .shl-hero-title { font-size: clamp(2rem, 4vw, 2.9rem); margin-bottom: 0.7rem; }
+body.page.korea-special .shl-special-hero.shl-hero-korea .shl-hero-title[lang|="ko"] { font-size: clamp(2rem, 4.2vw, 3rem); }
+body.page.korea-special .shl-special-hero.shl-hero-korea .shl-hero-title[lang|="en"] { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+body.page.korea-special .shl-special-hero.shl-hero-korea .shl-hero-sub { font-size: 0.95rem; }
+body.page .shl-hero-korea .shl-taegeuk { width: clamp(12rem, 24vw, 18rem); }
+body.page .shl-hero-korea .shl-trigram { font-size: clamp(1.2rem, 2.2vw, 1.8rem); }
+body.page .shl-hero-korea .shl-keydates { margin: 1rem 0 0.3rem; }
+body.page .shl-hero-korea .shl-keydate-num { font-size: clamp(1.25rem, 2.2vw, 1.6rem); }
+body.page.korea-special .shl-hero-korea .shl-hero-actions { margin-top: 1.1rem; }
+body.page .shl-hero-korea .shl-hero-visual { max-width: 23rem; }
+body.page .shl-hero-korea .shl-hanja { font-size: 0.95rem; }
+
+body.page .shl-special-hero.shl-hero-war {
+    padding: clamp(1.8rem, 3.6vw, 2.8rem) clamp(1.8rem, 4.5vw, 3.2rem);
+}
+body.page .shl-hero-war .shl-hero-year { font-size: clamp(6.5rem, 15vw, 11.5rem); bottom: -2.4rem; }
+body.page .shl-hero-war .shl-hero-title { font-size: clamp(2.2rem, 4.6vw, 3.3rem); margin-bottom: 0.7rem; }
+body.page .shl-hero-war .shl-hero-title[lang|="ko"] { font-size: clamp(2rem, 4.2vw, 3rem); }
+body.page .shl-hero-war .shl-hero-title[lang|="en"] { font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
+body.page .shl-hero-war .shl-hero-sub { font-size: 0.95rem; }
+body.page .shl-hero-war .shl-keydates { margin: 1rem 0 0.3rem; }
+body.page .shl-hero-war .shl-keydate-num { font-size: clamp(1.3rem, 2.3vw, 1.7rem); }
+body.page .shl-hero-war .shl-hero-actions { margin-top: 1.1rem; }
+body.page .shl-hero-war .shl-hero-visual { max-width: 19rem; }

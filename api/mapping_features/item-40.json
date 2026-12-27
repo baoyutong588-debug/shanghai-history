@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/262", "@type": "o-module-mapping:Feature", "o:id": 262, "o:item": {"@id": "http://localhost:8080/api/items/40", "o:id": 40}, "o:media": null, "o:label": "北平研究院旧址", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.4342656, 31.2074106]}]

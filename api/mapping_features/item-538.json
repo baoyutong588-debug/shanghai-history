@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/385", "@type": "o-module-mapping:Feature", "o:id": 385, "o:item": {"@id": "http://localhost:8080/api/items/538", "o:id": 538}, "o:media": null, "o:label": "爱棠新村", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.4348827, 31.201919]}]

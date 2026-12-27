@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/364", "@type": "o-module-mapping:Feature", "o:id": 364, "o:item": {"@id": "http://localhost:8080/api/items/517", "o:id": 517}, "o:media": null, "o:label": "同济大学机电厂", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.5023932, 31.2859176]}]

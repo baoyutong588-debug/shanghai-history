@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/276", "@type": "o-module-mapping:Feature", "o:id": 276, "o:item": {"@id": "http://localhost:8080/api/items/77", "o:id": 77}, "o:media": null, "o:label": "全国总工会印刷所遗址", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.4701638, 31.2392366]}]

@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/348", "@type": "o-module-mapping:Feature", "o:id": 348, "o:item": {"@id": "http://localhost:8080/api/items/501", "o:id": 501}, "o:media": null, "o:label": "侯胡氏贞节牌坊", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.288351, 31.205655]}]

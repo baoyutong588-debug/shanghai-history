@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/277", "@type": "o-module-mapping:Feature", "o:id": 277, "o:item": {"@id": "http://localhost:8080/api/items/80", "o:id": 80}, "o:media": null, "o:label": "中共杨树浦部委机关遗址", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.509973, 31.2614728]}]

@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/306", "@type": "o-module-mapping:Feature", "o:id": 306, "o:item": {"@id": "http://localhost:8080/api/items/142", "o:id": 142}, "o:media": null, "o:label": "上海印刷工会", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.4704234, 31.239419]}]

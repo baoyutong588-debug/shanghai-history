@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/421", "@type": "o-module-mapping:Feature", "o:id": 421, "o:item": {"@id": "http://localhost:8080/api/items/357", "o:id": 357}, "o:media": null, "o:label": "美杜公寓", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.435139, 31.2086093]}]

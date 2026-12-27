@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/499", "@type": "o-module-mapping:Feature", "o:id": 499, "o:item": {"@id": "http://localhost:8080/api/items/593", "o:id": 593}, "o:media": null, "o:label": "上海橡胶厂旧址", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.3653272, 31.2747466]}]

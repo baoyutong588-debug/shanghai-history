@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/360", "@type": "o-module-mapping:Feature", "o:id": 360, "o:item": {"@id": "http://localhost:8080/api/items/513", "o:id": 513}, "o:media": null, "o:label": "长发集团", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.4222105, 31.2046449]}]

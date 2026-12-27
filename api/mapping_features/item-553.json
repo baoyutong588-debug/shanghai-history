@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/466", "@type": "o-module-mapping:Feature", "o:id": 466, "o:item": {"@id": "http://localhost:8080/api/items/553", "o:id": 553}, "o:media": null, "o:label": "山后汉、晋遗址", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.130354, 31.0397816]}]

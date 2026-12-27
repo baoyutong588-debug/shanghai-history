@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/317", "@type": "o-module-mapping:Feature", "o:id": 317, "o:item": {"@id": "http://localhost:8080/api/items/467", "o:id": 467}, "o:media": null, "o:label": "迎龙桥", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.3096471, 30.7544878]}]

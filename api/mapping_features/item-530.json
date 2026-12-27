@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/377", "@type": "o-module-mapping:Feature", "o:id": 377, "o:item": {"@id": "http://localhost:8080/api/items/530", "o:id": 530}, "o:media": null, "o:label": "沁园村", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.4501769, 31.2350971]}]

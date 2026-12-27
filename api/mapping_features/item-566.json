@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/479", "@type": "o-module-mapping:Feature", "o:id": 479, "o:item": {"@id": "http://localhost:8080/api/items/566", "o:id": 566}, "o:media": null, "o:label": "上海电机厂旧址", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.405041, 31.0034796]}]

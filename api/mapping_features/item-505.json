@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/352", "@type": "o-module-mapping:Feature", "o:id": 352, "o:item": {"@id": "http://localhost:8080/api/items/505", "o:id": 505}, "o:media": null, "o:label": "周玉甲住宅", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.3956874, 31.6362115]}]

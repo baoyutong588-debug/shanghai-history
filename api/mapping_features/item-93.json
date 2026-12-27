@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/283", "@type": "o-module-mapping:Feature", "o:id": 283, "o:item": {"@id": "http://localhost:8080/api/items/93", "o:id": 93}, "o:media": null, "o:label": "第一国际难民收容所旧址", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.466818, 31.2144878]}]

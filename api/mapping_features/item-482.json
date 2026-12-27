@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/331", "@type": "o-module-mapping:Feature", "o:id": 331, "o:item": {"@id": "http://localhost:8080/api/items/482", "o:id": 482}, "o:media": null, "o:label": "黄渡吴氏住宅", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.208464, 31.266353]}]

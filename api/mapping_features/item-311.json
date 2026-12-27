@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/412", "@type": "o-module-mapping:Feature", "o:id": 412, "o:item": {"@id": "http://localhost:8080/api/items/311", "o:id": 311}, "o:media": null, "o:label": "朱作同旧居", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.4358435, 31.2145342]}]

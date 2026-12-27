@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/562", "@type": "o-module-mapping:Feature", "o:id": 562, "o:item": {"@id": "http://localhost:8080/api/items/728", "o:id": 728}, "o:media": null, "o:label": "罗店红十字纪念碑", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.3345968, 31.4121264]}]

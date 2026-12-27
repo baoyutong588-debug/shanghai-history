@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/410", "@type": "o-module-mapping:Feature", "o:id": 410, "o:item": {"@id": "http://localhost:8080/api/items/305", "o:id": 305}, "o:media": null, "o:label": "张乐平故居", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.438861, 31.2141328]}]

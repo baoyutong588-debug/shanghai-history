@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/295", "@type": "o-module-mapping:Feature", "o:id": 295, "o:item": {"@id": "http://localhost:8080/api/items/120", "o:id": 120}, "o:media": null, "o:label": "董健吾旧居", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.4684877, 31.2250244]}]

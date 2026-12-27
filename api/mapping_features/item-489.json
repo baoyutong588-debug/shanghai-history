@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/337", "@type": "o-module-mapping:Feature", "o:id": 337, "o:item": {"@id": "http://localhost:8080/api/items/489", "o:id": 489}, "o:media": null, "o:label": "清心女子中学旧址", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.4915061, 31.2148345]}]

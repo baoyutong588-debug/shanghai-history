@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/324", "@type": "o-module-mapping:Feature", "o:id": 324, "o:item": {"@id": "http://localhost:8080/api/items/475", "o:id": 475}, "o:media": null, "o:label": "顾观光故居", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.2441511, 30.7778798]}]

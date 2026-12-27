@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/486", "@type": "o-module-mapping:Feature", "o:id": 486, "o:item": {"@id": "http://localhost:8080/api/items/575", "o:id": 575}, "o:media": null, "o:label": "航头储家楼", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.5850794, 31.0542046]}]

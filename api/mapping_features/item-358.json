@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/422", "@type": "o-module-mapping:Feature", "o:id": 422, "o:item": {"@id": "http://localhost:8080/api/items/358", "o:id": 358}, "o:media": null, "o:label": "莫觞清旧居", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.428314, 31.2086811]}]

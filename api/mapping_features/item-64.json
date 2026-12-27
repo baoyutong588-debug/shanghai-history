@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/270", "@type": "o-module-mapping:Feature", "o:id": 270, "o:item": {"@id": "http://localhost:8080/api/items/64", "o:id": 64}, "o:media": null, "o:label": "工余义务夜校", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.5317075, 31.2644526]}]

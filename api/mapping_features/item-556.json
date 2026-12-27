@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/469", "@type": "o-module-mapping:Feature", "o:id": 469, "o:item": {"@id": "http://localhost:8080/api/items/556", "o:id": 556}, "o:media": null, "o:label": "长春桥", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.5919871, 30.9947993]}]

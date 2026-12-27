@@ -1,0 +1,137 @@
+/* Print / "Save as PDF" layout for item pages (button: js/shl-print.js).
+   Loaded with media="print": the theme's other stylesheets are screen-only, so this file carries everything the
+   printout needs, including the language rule from lang-toggle.css and the self-hosted fonts. */
+@import url("shl-fonts.css");
+
+@page { size: A4; margin: 16mm 15mm 18mm; }
+
+/* Only the current language (same rule as lang-toggle.css) */
+html.show-zh body [lang|="ko"], html.show-zh body [lang|="en"],
+html.show-ko body [lang|="zh"], html.show-ko body [lang|="en"],
+html.show-en body [lang|="zh"], html.show-en body [lang|="ko"],
+.shl-orig-hidden { display: none !important; }
+
+/* Everything that only makes sense on screen */
+#offCanvas, #offcanvas-nav, .top-bar, .title-bar, #dropdown-bar, nav, header, footer, #search-container,
+.lang-switch, .shl-pdf-btn, #mapping-section, #linked-resources-container, .shl-reco,
+dl.item-sets, dl.media-list, .resource-title .label, script, noscript, .sidebar, .sidebar-right, .skip-link,
+#skipnav, .shl-dt-orig {
+    display: none !important;
+}
+
+html, body { background: #fff !important; }
+body {
+    margin: 0;
+    color: #1a1a1a;
+    font-family: "SHL Serif ZH", "SHL Serif KO", "Noto Serif SC", "Songti SC", "STSong", "SimSun",
+                 "Nanum Myeongjo", "Batang", Georgia, serif;
+    font-size: 10.5pt;
+    line-height: 1.6;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+a { color: inherit !important; text-decoration: none !important; }
+a[href]::after { content: none !important; }
+.grid-x, .cell, .stack, .main-with-sidebar, #content { display: block !important; width: auto !important;
+    margin: 0 !important; padding: 0 !important; max-width: none !important; float: none !important; }
+
+/* Header: site name + "Building Record" */
+.shl-print-head {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 3mm;
+    margin-bottom: 5mm;
+    border-bottom: 1.2pt solid #1a1a1a;
+}
+.shl-print-head p { margin: 0; }
+.shl-print-site { font-size: 10pt; letter-spacing: 0.15em; color: #555; }
+.shl-print-kind { font-size: 9pt; letter-spacing: 0.3em; color: #7a1f24; border: 0.8pt solid #7a1f24; padding: 0.5mm 2.5mm; }
+
+/* Title */
+.resource-title { margin: 0 0 5mm !important; }
+.resource-title h2 {
+    margin: 0 !important;
+    font-size: 22pt;
+    line-height: 1.25;
+    font-weight: 700;
+    color: #111;
+}
+
+/* Photo */
+.media-embeds { margin: 0 0 5mm; text-align: center; break-inside: avoid; }
+.media-embeds .media-render { display: inline-block; margin: 0 0 2mm; }
+.media-embeds img { max-width: 100%; max-height: 95mm; width: auto; height: auto; border: 0.5pt solid #bbb; }
+.media-embeds .media-render + .media-render { display: none; }
+.shl-print-credit { display: block !important; margin: 0; font-size: 8pt; color: #666; text-align: center; }
+
+/* The library URI: the link text alone means nothing on paper, so print the address after it */
+.shl-prop-identifier a.uri-value-link::after {
+    content: "　" attr(href) !important;
+    font-size: 8pt;
+    color: #666;
+    word-break: break-all;
+}
+
+/* Properties as a two-column record table */
+dl { margin: 0; }
+dl .property {
+    display: grid;
+    grid-template-columns: 32mm 1fr;
+    column-gap: 4mm;
+    padding: 1.6mm 0;
+    border-bottom: 0.4pt solid #ccc;
+    break-inside: avoid;
+}
+dl .property:first-child { border-top: 0.8pt solid #1a1a1a; }
+dl .property dt {
+    grid-column: 1;
+    font-size: 8.5pt;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #7a1f24;
+    padding-top: 0.6mm;
+}
+dl .property dd { grid-column: 2; margin: 0 0 0.8mm; }
+dl .property dd:last-child { margin-bottom: 0; }
+.value-annotation, .language { display: none !important; }
+/* Related people: one flowing line, names separated by "、" */
+dl .property.shl-prop-inline { display: block; padding-left: 36mm; position: relative; }
+dl .property.shl-prop-inline dt { position: absolute; left: 0; top: 1.6mm; }
+dl .property.shl-prop-inline dd { display: inline; margin: 0; }
+dl .property.shl-prop-inline dd + dd::before { content: "、"; }
+/* Links to other items: small thumbnail beside the name */
+dl .property dd a.resource-link img { width: 12mm; height: 12mm; object-fit: cover; vertical-align: middle; margin-right: 2.5mm; }
+
+/* Footer: source, address of the page, date */
+.shl-print-foot {
+    display: block !important;
+    margin-top: 6mm;
+    padding-top: 2.5mm;
+    border-top: 1.2pt solid #1a1a1a;
+    font-size: 8pt;
+    color: #555;
+    break-inside: avoid;
+}
+.shl-print-foot p { margin: 0 0 0.6mm; word-break: break-all; }
+
+/* 建筑档案 (archive card "下载 PDF" -> browse?dossier=<id>, view/common/shl-dossier.php): building + all events */
+.shl-dossier-page .shl-dossier-tools, .shl-dossier-page .breadcrumbs, .shl-dossier-page #main > h2:first-child { display: none !important; }
+.shl-dossier { display: block; }
+.shl-dossier-kicker { font-size: 9pt; letter-spacing: 0.3em; color: #7a1f24; }
+.shl-dossier-title { margin: 1mm 0 5mm; padding-bottom: 3mm; border-bottom: 1.2pt solid #1a1a1a; font-size: 22pt; line-height: 1.25; }
+.shl-dossier-top.has-photo { display: grid; grid-template-columns: 1fr 58mm; column-gap: 6mm; align-items: start; }
+.shl-dossier-facts { display: grid; grid-template-columns: 26mm 1fr; border-top: 0.8pt solid #1a1a1a; }
+.shl-dossier-facts dt, .shl-dossier-facts dd { margin: 0; padding: 1.4mm 0; border-bottom: 0.4pt solid #ccc; }
+.shl-dossier-facts dt { font-size: 8.5pt; font-weight: 700; letter-spacing: 0.05em; color: #7a1f24; }
+.shl-dossier-photo { width: 100%; height: auto; max-height: 75mm; object-fit: cover; border: 0.5pt solid #bbb; }
+.shl-dossier-h { margin: 6mm 0 2.5mm; padding-left: 2mm; border-left: 2.5pt solid #7a1f24; font-size: 12.5pt; break-after: avoid; }
+.shl-dossier-desc p { margin: 0 0 2mm; text-align: justify; }
+.shl-dossier-events { list-style: none; margin: 0; padding: 0; }
+.shl-dossier-events li { display: grid; grid-template-columns: 30mm 1fr; column-gap: 4mm; padding: 1.8mm 0; border-bottom: 0.4pt solid #ccc; break-inside: avoid; }
+.shl-dossier-date { font-weight: 700; font-size: 9.5pt; color: #0f4c4a; }
+.shl-dossier-ev p { margin: 0; }
+.shl-dossier-ev-d { margin-top: 1mm !important; font-size: 9pt; color: #444; }
+.shl-dossier-notes { margin: 0; padding-left: 5mm; }
+.shl-dossier-foot { margin-top: 6mm; padding-top: 2.5mm; border-top: 1.2pt solid #1a1a1a; font-size: 8pt; color: #555; break-inside: avoid; }
+.shl-dossier-foot p { margin: 0 0 0.6mm; word-break: break-all; }

@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/346", "@type": "o-module-mapping:Feature", "o:id": 346, "o:item": {"@id": "http://localhost:8080/api/items/499", "o:id": 499}, "o:media": null, "o:label": "继昌堂", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.2114777, 31.4323888]}]

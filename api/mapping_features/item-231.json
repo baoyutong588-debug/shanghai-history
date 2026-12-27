@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/465", "@type": "o-module-mapping:Feature", "o:id": 465, "o:item": {"@id": "http://localhost:8080/api/items/231", "o:id": 231}, "o:media": null, "o:label": "陆凤翔旧居", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.0503754, 31.1079196]}]

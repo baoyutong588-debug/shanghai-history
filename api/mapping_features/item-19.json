@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/254", "@type": "o-module-mapping:Feature", "o:id": 254, "o:item": {"@id": "http://localhost:8080/api/items/19", "o:id": 19}, "o:media": null, "o:label": "胡信义商号住宅", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.5000964, 31.0971361]}]

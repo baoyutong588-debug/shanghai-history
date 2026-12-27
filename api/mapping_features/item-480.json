@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/329", "@type": "o-module-mapping:Feature", "o:id": 329, "o:item": {"@id": "http://localhost:8080/api/items/480", "o:id": 480}, "o:media": null, "o:label": "跑马厅遗址", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.4705289, 31.2292756]}]

@@ -1,0 +1,172 @@
+.mapping-block, #mapping-map {
+  position: relative;
+  z-index: 0;
+}
+
+#mapping-map {
+  min-height: 700px;
+  margin: 1rem 0;
+}
+
+#mapping-map + .pagination  {
+  margin: 1rem auto;
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+.leaflet-control-geosearch form input {
+  border: 0 !important;
+}
+
+.leaflet-popup-content-wrapper {
+  overflow: hidden;
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+  right: 4px;
+  top: 6px;
+  line-height: 18px;
+  font-weight: bold;
+}
+
+.leaflet-container .resource-link img {
+  display: block;
+  height: auto;
+  margin: 0 0 .5rem;
+}
+
+.group-filters {
+  margin-bottom: .5rem;
+}
+
+.group-filter {
+  display: inline-flex;
+  margin-bottom: .5rem;
+  border: 1px solid #e3e3e3;
+  border-radius: 2px;
+}
+
+.group-filter > * {
+  display: inline-block;
+  padding: .25rem .5rem;
+}
+
+.group-filter-label {
+  background-color: #e3e3e3;
+}
+
+.group-value {
+  font-size: 1.125rem;
+  display: block;
+  margin-bottom: 14px;
+}
+
+.group-type {
+  padding: 8px 21px;
+  background: #e3e3e3;
+  display: block;
+  margin: -14px -25px 14px -21px;
+  font-weight: bold;
+}
+
+.mapping-show-group-item-features {
+  font-size: 14px;
+  padding: 5px 7px;
+  min-height: 0;
+  line-height: 1;
+}
+
+.geojson-properties {
+  overflow-y: auto;
+  max-height: 200px;
+}
+
+.mapping-control-group-select {
+  padding: 0;
+}
+
+/* appearance: none gives CSS control over height and padding — native select
+   rendering ignores these properties. !important is required throughout because
+   Omeka themes override select and button styles globally using !important. */
+.mapping-control-group-select select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  background-color: #fff !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23555555' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 8px center !important;
+  background-size: 10px 6px !important;
+  border: 2px solid rgba(0,0,0,0.2) !important;
+  border-radius: 4px !important;
+  color: #333 !important;
+  cursor: pointer;
+  font-size: 14px !important;
+  height: auto !important;
+  line-height: 1.5 !important;
+  margin: 0 !important;
+  padding: 4px 24px 4px 8px !important;
+  width: auto !important;
+}
+
+.mapping-control-group-item-features {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mapping-control-group-item-features button {
+  background-color: #fff !important;
+  border: 2px solid rgba(0,0,0,0.2) !important;
+  border-radius: 4px !important;
+  color: #333 !important;
+  cursor: pointer;
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+  margin: 0 !important;
+  padding: 4px 8px !important;
+}
+
+.mapping-control-group-item-features button:hover,
+.mapping-control-group-item-features button:focus-visible {
+  background-color: #e0e0e0 !important;
+}
+
+.mapping-control-group-item-filters {
+  background: #fff;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  padding: 4px 8px;
+  display: flex;
+  align-items: center;
+}
+
+.mapping-control-group-item-filters .filter {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(0, 0, 0, 0.15) !important;
+  margin: 0 !important;
+  overflow: hidden;
+}
+
+.mapping-control-group-item-filters .filter-label {
+  background: rgba(0, 0, 0, 0.07) !important;
+  border: none !important;
+  border-right: 1px solid rgba(0, 0, 0, 0.15) !important;
+  color: #555 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1.5 !important;
+  margin: 0 !important;
+  padding: 2px 6px !important;
+}
+
+.mapping-control-group-item-filters .filter-value {
+  background: none !important;
+  border: none !important;
+  color: #333 !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+  margin: 0 !important;
+  padding: 2px 6px !important;
+}

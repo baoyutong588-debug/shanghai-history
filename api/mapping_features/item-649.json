@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/551", "@type": "o-module-mapping:Feature", "o:id": 551, "o:item": {"@id": "http://localhost:8080/api/items/649", "o:id": 649}, "o:media": null, "o:label": "复旦大学相辉堂", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.4945278, 31.2986019]}]

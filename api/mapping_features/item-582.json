@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/490", "@type": "o-module-mapping:Feature", "o:id": 490, "o:item": {"@id": "http://localhost:8080/api/items/582", "o:id": 582}, "o:media": null, "o:label": "宝云寺经幢", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.3162947, 30.8909122]}]

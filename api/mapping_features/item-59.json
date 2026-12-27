@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/267", "@type": "o-module-mapping:Feature", "o:id": 267, "o:item": {"@id": "http://localhost:8080/api/items/59", "o:id": 59}, "o:media": null, "o:label": "圣工小学旧址", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.5154996, 31.2568971]}]

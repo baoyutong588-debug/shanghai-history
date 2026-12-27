@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/493", "@type": "o-module-mapping:Feature", "o:id": 493, "o:item": {"@id": "http://localhost:8080/api/items/585", "o:id": 585}, "o:media": null, "o:label": "钱大昕墓", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.1816281, 31.3616272]}]

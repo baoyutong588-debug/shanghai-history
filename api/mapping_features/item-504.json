@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/351", "@type": "o-module-mapping:Feature", "o:id": 351, "o:item": {"@id": "http://localhost:8080/api/items/504", "o:id": 504}, "o:media": null, "o:label": "天恩桥", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.0750045, 31.1562477]}]

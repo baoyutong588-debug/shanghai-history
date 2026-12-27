@@ -1,0 +1,411 @@
+<!DOCTYPE html><html lang="en-US">    <head>
+        <meta charset="utf-8">
+<meta name="viewport" content="width&#x3D;device-width,&#x20;initial-scale&#x3D;1">
+<meta name="description" content="&#x4E0A;&#x6D77;&#x56FE;&#x4E66;&#x9986;&#x5F00;&#x653E;&#x6570;&#x636E;&#x91CC;&#x7684;&#x8001;&#x5EFA;&#x7B51;&#x4E0E;&#x5386;&#x53F2;&#x4E8B;&#x4EF6;&#xFF1A;&#x5EFA;&#x7B51;&#x5730;&#x56FE;&#x3001;&#x8D44;&#x6599;&#x5E93;&#x4E0E;&#x7279;&#x522B;&#x4E13;&#x9898;&#x3002;&#xC911;&#xAD6D;&#xC5B4;&#xB7;&#xD55C;&#xAD6D;&#xC5B4;&#xB7;English.">
+<meta property="og&#x3A;site_name" content="&#x4E0A;&#x6D77;&#x5386;&#x53F2;&#x8D44;&#x6599;&#x20;&#xB7;&#x20;&#xC0C1;&#xD558;&#xC774;&#x20;&#xC5ED;&#xC0AC;&#xC790;&#xB8CC;&#x20;&#xB7;&#x20;Shanghai&#x20;History&#x20;Archive">
+<meta property="og&#x3A;description" content="&#x4E0A;&#x6D77;&#x56FE;&#x4E66;&#x9986;&#x5F00;&#x653E;&#x6570;&#x636E;&#x91CC;&#x7684;&#x8001;&#x5EFA;&#x7B51;&#x4E0E;&#x5386;&#x53F2;&#x4E8B;&#x4EF6;&#x20;&#xB7;&#x20;&#xC0C1;&#xD558;&#xC774;&#xC758;&#x20;&#xC61B;&#x20;&#xAC74;&#xCD95;&#xACFC;&#x20;&#xC5ED;&#xC0AC;&#x20;&#xB7;&#x20;Old&#x20;buildings&#x20;and&#x20;history&#x20;of&#x20;Shanghai">        <title>黄兴故居 · 상하이 역사자료</title>        <link href="../../../../application/asset/css/iconfonts.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../application/asset/css/resource-page-blocks.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../modules/Mapping/asset/vendor/leaflet/dist/leaflet.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../modules/Mapping/asset/vendor/leaflet.markercluster/dist/MarkerCluster.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../modules/Mapping/asset/vendor/leaflet.markercluster/dist/MarkerCluster.Default.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../modules/Mapping/asset/vendor/leaflet.fullscreen/Control.FullScreen.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../modules/Mapping/asset/css/mapping.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../themes/foundation/asset/css/seafoam.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../themes/foundation/asset/css/lang-toggle.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../themes/foundation/asset/css/shl-fonts.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../themes/foundation/asset/css/shl-style.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../themes/foundation/asset/css/shl-print.css" media="print" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../themes/foundation/asset/img/shl-favicon.svg" rel="icon" type="image&#x2F;svg&#x2B;xml">                <script  src="https&#x3A;&#x2F;&#x2F;code.jquery.com&#x2F;jquery-3.7.1.min.js"></script><script src="../../../../static-shim.js"></script>
+<script  src="../../../../themes/foundation/asset/vendor/foundation/foundation.min.js"></script>
+<script  src="../../../../application/asset/js/global.js"></script>
+<script  src="../../../../themes/foundation/asset/js/omeka-foundation.js"></script>
+<script  src="../../../../application/asset/js/linked-resources.js"></script>
+<script  src="../../../../modules/Mapping/asset/vendor/leaflet/dist/leaflet.js"></script>
+<script  src="../../../../modules/Mapping/asset/vendor/leaflet.markercluster/dist/leaflet.markercluster-src.js"></script>
+<script  src="../../../../modules/Mapping/asset/vendor/leaflet.fullscreen/Control.FullScreen.js"></script>
+<script  src="../../../../modules/Mapping/asset/vendor/leaflet-providers/leaflet-providers.js"></script>
+<script  src="../../../../modules/Mapping/asset/js/mapping-basemap.js"></script>
+<script >
+    //<!--
+    MappingBasemap.credentials.CartoDB.apikey = "";
+MappingBasemap.credentials.MapBox.accessToken = "";
+    //-->
+</script>
+<script  src="../../../../modules/Mapping/asset/vendor/Leaflet.Deflate/dist/L.Deflate.js"></script>
+<script  src="../../../../modules/Mapping/asset/js/MappingModule.js"></script>
+<script  src="../../../../modules/Mapping/asset/js/mapping-show.js"></script>
+<script  src="../../../../modules/Mapping/asset/js/control.fit-bounds.js"></script>
+<script  src="../../../../themes/foundation/asset/js/lang-toggle.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-map-callouts.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-carousel.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-filter.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-reco.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-walk.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-print.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-copy.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-item.js"></script>
+<script >
+    //<!--
+    
+Omeka.jsTranslate = function(str) {
+    var jsTranslations = {"Something went wrong":"Something went wrong","Make private":"Make private","Make public":"Make public","Expand":"Expand","Collapse":"Collapse","You have unsaved changes.":"You have unsaved changes.","Restore item set":"Restore item set","Close icon set":"Close icon set","Open icon set":"Open icon set","[Untitled]":"[Untitled]","Failed loading resource template from API":"Failed loading resource template from API","Restore property":"Restore property","There are no available pages.":"There are no available pages.","Please enter a valid language tag":"Please enter a valid language tag","Title":"Title","Description":"Description","Unknown block layout":"Unknown block layout","Required field must be completed":"Required field must be completed","Select a group":"Select a group","Return to groups":"Return to groups"};
+    return (str in jsTranslations) ? jsTranslations[str] : str;
+};
+    //-->
+</script>        <style>
+    .banner {
+        height: auto;
+                background-position: center;
+    }
+</style>    </head>
+
+    <body class="item&#x20;resource&#x20;show&#x20;dropdown-menu">    
+        <div id="offCanvas" class="off-canvas position-left" data-off-canvas>
+            <nav id="offcanvas-nav" aria-label="Main Navigation">
+<ul class="vertical menu accordion-menu" data-accordion-menu data-submenu-toggle="true">
+                                                        <li>
+                <a
+                    class="nav-header"
+                    href="../../page/shanghai-buildings-map/index.html"
+                                        >
+                                                <span class=""></span>
+                                        建筑地图 · 건축 지도 · Architecture Map                </a>
+            </li>
+                                                                <li>
+                <a
+                    class="nav-header"
+                    href="../q-f492423a13/index.html"
+                                        >
+                                                <span class=""></span>
+                                        资料库 · 자료실 · The Archive                </a>
+            </li>
+                                                                                <li class="dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="../../page/specials/index.html">
+                        特别专题 · 특별 기획 · Special Features                    </a>
+                    
+<ul class="menu vertical nested">
+					        
+                      <li>
+                <a
+                    class="nav-header"
+                    href="../../page/wukang/index.html"
+                                        >
+                                                <span class=""></span>
+                                        武康路 · 우캉로 · Wukang Road                </a>
+            </li>
+            				        
+                      <li>
+                <a
+                    class="nav-header"
+                    href="../../page/songhu/index.html"
+                                        >
+                                                <span class=""></span>
+                                        淞沪会战 · 쑹후 전투 · The Battle of Shanghai                </a>
+            </li>
+            				        
+                      <li>
+                <a
+                    class="nav-header"
+                    href="../../page/korea-special/index.html"
+                                        >
+                                                <span class=""></span>
+                                        大韩民国临时政府在上海 · 상하이의 대한민국 임시정부 · The Korean Provisional Government in Shanghai                </a>
+            </li>
+            </ul>
+                </li>
+                                                                            <li>
+                <a
+                    class="nav-header"
+                    href="../../page/gallery/index.html"
+                                        >
+                                                <span class=""></span>
+                                        光影长廊 · 빛의 회랑 · Gallery of Light                </a>
+            </li>
+                                                                <li>
+                <a
+                    class="nav-header"
+                    href="../../page/contact/index.html"
+                                        >
+                                                <span class=""></span>
+                                        联系我们 · 연락처 · Contact Us                </a>
+            </li>
+            </ul>
+</nav>        </div>
+        <div class="off-canvas-content" data-off-canvas-content>
+            <a id="skipnav" href="#content">Skip to main content</a>
+                        <header>
+                                <div class="top-bar" id="dropdown-bar">
+    <div class="top-bar-left">
+        <nav class="title-bar" data-responsive-toggle="responsive-menu" data-hide-for="large" aria-label="Mobile navigation">
+            <button class="menu-toggle" type="button" data-toggle="offCanvas" aria-label="Menu"><i class="fas fa-bars"></i></button>
+        </nav>
+                <h1 class="site-title"><a href="../../index.html"><span class="site-title-label ">상하이 역사자료</span></a></h1>
+    </div>
+    <nav class="top-bar-right" id="responsive-menu" aria-label="Main">
+        <div class="flex-fix">
+            <nav id="main-nav" aria-label="Main Navigation">
+<ul class="dropdown menu" data-dropdown-menu>
+                                                        <li>
+                <a
+                    class="nav-header"
+                    href="../../page/shanghai-buildings-map/index.html"
+                                        >
+                                                <span class=""></span>
+                                        建筑地图 · 건축 지도 · Architecture Map                </a>
+            </li>
+                                                                <li>
+                <a
+                    class="nav-header"
+                    href="../q-f492423a13/index.html"
+                                        >
+                                                <span class=""></span>
+                                        资料库 · 자료실 · The Archive                </a>
+            </li>
+                                                                                <li class="dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="../../page/specials/index.html">
+                        特别专题 · 특별 기획 · Special Features                    </a>
+                    
+<ul class="menu vertical nested">
+					        
+                      <li>
+                <a
+                    class="nav-header"
+                    href="../../page/wukang/index.html"
+                                        >
+                                                <span class=""></span>
+                                        武康路 · 우캉로 · Wukang Road                </a>
+            </li>
+            				        
+                      <li>
+                <a
+                    class="nav-header"
+                    href="../../page/songhu/index.html"
+                                        >
+                                                <span class=""></span>
+                                        淞沪会战 · 쑹후 전투 · The Battle of Shanghai                </a>
+            </li>
+            				        
+                      <li>
+                <a
+                    class="nav-header"
+                    href="../../page/korea-special/index.html"
+                                        >
+                                                <span class=""></span>
+                                        大韩民国临时政府在上海 · 상하이의 대한민국 임시정부 · The Korean Provisional Government in Shanghai                </a>
+            </li>
+            </ul>
+                </li>
+                                                                            <li>
+                <a
+                    class="nav-header"
+                    href="../../page/gallery/index.html"
+                                        >
+                                                <span class=""></span>
+                                        光影长廊 · 빛의 회랑 · Gallery of Light                </a>
+            </li>
+                                                                <li>
+                <a
+                    class="nav-header"
+                    href="../../page/contact/index.html"
+                                        >
+                                                <span class=""></span>
+                                        联系我们 · 연락처 · Contact Us                </a>
+            </li>
+            </ul>
+</nav>        </div>
+    </nav>
+    <button type="button" class="search-toggle closed button" aria-controls="search-form" aria-expanded="false" aria-label="Toggle search form"><i class="fas fa-search"></i></button>
+</div>
+<div id="search-container" class="closed">
+    <form action="../index.html" id="search-form" aria-label="搜索 · 검색 · Search" role="search">
+    <input type="text" id="fulltext-search" name="q" value=""
+        placeholder="&#x641C;&#x7D22;&#x5EFA;&#x7B51;&#x3001;&#x4EBA;&#x7269;&#x3001;&#x5730;&#x70B9;&#x20;&#x2F;&#x20;&#xAC74;&#xCD95;&#xB7;&#xC778;&#xBB3C;&#xB7;&#xC7A5;&#xC18C;&#x20;&#xAC80;&#xC0C9;&#x20;&#x2F;&#x20;Search&#x20;buildings,&#x20;people,&#x20;places" aria-label="搜索 · 검색 · Search">
+    <button id="search-submit" type="submit" aria-label="搜索 · 검색 · Search" title="搜索 · 검색 · Search"><span class="o-icon-search" aria-hidden="true"></span></button>
+</form>
+</div>
+                            </header>
+                        <div id="content" role="main">
+                                
+<div class="resource-title">
+<h2><span class="title">黄兴故居</span></h2><h3 class="label">Item</h3>
+</div>
+
+<div class="stack">
+        
+        
+        
+    <div class="grid-x grid-margin-x">
+        
+                <div class="main-with-sidebar cell medium-8">
+                                        <div class="media-embeds">
+        <div class="media-render file"><a href="../../../../files/original/aa5a5c1cff18382255982bc917e0dda8c9b1b593.jpg" title="黄兴故居（维基共享资源照片）"><img src="../../../../files/large/aa5a5c1cff18382255982bc917e0dda8c9b1b593.jpg" alt=""></a></div>    </div>
+<dl>
+    <div class="property">
+        <dt>
+        Title                </dt>
+                        <dd class="value literal" lang="">
+                        <span class="value-content">黄兴故居</span>
+                                            </dd>
+            </div>
+    <div class="property">
+        <dt>
+        Description                </dt>
+                        <dd class="value literal" lang="">
+                        <span class="value-content">武康路393号，原为中华民国临时政府沪交涉使司衙署，初建于1912年，1915年修建完毕。整个建筑坐北朝南，建筑南部为英国乡村式，半露木结构，陡坡顶，大理石台阶，三层有阳台，覆花架。南向至宝昌路（今淮海中路）为花园。宅北部为1933年增建，外墙立面和室内楼梯栏杆均为典型装饰艺术派风格，带有大量装饰艺术派特征的浮雕和装饰线脚。&lt;br&gt;&lt;br&gt;1914-1916年，近代民主革命家、同盟会创始人几度黄兴寓居此地。1916年，黄兴逝世后，此地曾为世界社、世界学院、中国学典馆、上海国际图书馆使用，后改为世界中小学，现部分由南洋模范中学使用，部分为民宅。</span>
+                                            </dd>
+            </div>
+    <div class="property">
+        <dt>
+        Identifier                </dt>
+                        <dd class="value uri" lang="">
+                        <span class="value-content"><a class="uri-value-link" target="_blank" href="http&#x3A;&#x2F;&#x2F;data.library.sh.cn&#x2F;entity&#x2F;architecture&#x2F;uyqtjpz062tqjvty">上海图书馆建筑URI</a></span>
+                                            </dd>
+            </div>
+    <div class="property">
+        <dt>
+        Source                </dt>
+                        <dd class="value literal" lang="">
+                        <span class="value-content">上海图书馆开放数据平台</span>
+                                            </dd>
+            </div>
+    <div class="property">
+        <dt>
+        Type                </dt>
+                        <dd class="value literal" lang="">
+                        <span class="value-content">武康路建筑</span>
+                                            </dd>
+            </div>
+    <div class="property">
+        <dt>
+        Alternative Title                </dt>
+                        <dd class="value literal" lang="">
+                        <span class="value-content">黄公馆</span>
+                                            </dd>
+            </div>
+    <div class="property">
+        <dt>
+        Date Created                </dt>
+                        <dd class="value literal" lang="">
+                        <span class="value-content">1912</span>
+                                            </dd>
+            </div>
+    <div class="property">
+        <dt>
+        Medium                </dt>
+                        <dd class="value literal" lang="">
+                        <span class="value-content">建筑结构：分南北两幢，建筑面积1749平方米，钢筋混凝土结构</span>
+                                            </dd>
+            </div>
+    <div class="property">
+        <dt>
+        Subject                </dt>
+                        <dd class="value literal" lang="">
+                        <span class="value-content">建筑风格：美国乡村式（南幢）装饰艺术派（北幢）</span>
+                                            </dd>
+                        <dd class="value literal" lang="">
+                        <span class="value-content">名人旧居</span>
+                                            </dd>
+            </div>
+    <div class="property">
+        <dt>
+        Spatial Coverage                </dt>
+                        <dd class="value literal" lang="">
+                        <span class="value-content">武康路393号</span>
+                                            </dd>
+                        <dd class="value uri" lang="">
+                        <span class="value-content"><a class="uri-value-link" target="_blank" href="http&#x3A;&#x2F;&#x2F;data.library.sh.cn&#x2F;entity&#x2F;road&#x2F;24v4webnqbccmflv">武康路</a></span>
+                                            </dd>
+            </div>
+    <div class="property">
+        <dt>
+        Relation                </dt>
+                        <dd class="value uri" lang="">
+                        <span class="value-content"><a class="uri-value-link" target="_blank" href="http&#x3A;&#x2F;&#x2F;data.library.sh.cn&#x2F;entity&#x2F;person&#x2F;aoqdafvug7m7mqzu">吴稚晖；吴稚晖</a></span>
+                                            </dd>
+                        <dd class="value uri" lang="">
+                        <span class="value-content"><a class="uri-value-link" target="_blank" href="http&#x3A;&#x2F;&#x2F;data.library.sh.cn&#x2F;entity&#x2F;person&#x2F;p3jjhbg6ygfwd1by">蔡元培；蔡元培</a></span>
+                                            </dd>
+                        <dd class="value uri" lang="">
+                        <span class="value-content"><a class="uri-value-link" target="_blank" href="http&#x3A;&#x2F;&#x2F;data.library.sh.cn&#x2F;entity&#x2F;person&#x2F;8a8p8s9l3flkw4wi">黄兴</a></span>
+                                            </dd>
+                        <dd class="value uri" lang="">
+                        <span class="value-content"><a class="uri-value-link" target="_blank" href="http&#x3A;&#x2F;&#x2F;data.library.sh.cn&#x2F;entity&#x2F;person&#x2F;pp3fr1l7e7porgvr">李石曾</a></span>
+                                            </dd>
+                        <dd class="value uri" lang="">
+                        <span class="value-content"><a class="uri-value-link" target="_blank" href="http&#x3A;&#x2F;&#x2F;data.library.sh.cn&#x2F;entity&#x2F;person&#x2F;ueqhvdz1ia1teknf">萧伯纳；萧伯纳</a></span>
+                                            </dd>
+            </div>
+</dl>
+<dl class="item-sets">
+    <div class="property">
+        <dt>Item sets</dt>
+                <dd class="value">
+            <a href="../../item-set/12/index.html">上海建筑（上海图书馆开放数据）</a>
+        </dd>
+            </div>
+</dl>
+<dl class="media-list">
+    <div class="property">
+        <dt>Media</dt>
+                <dd class="value"><a class="resource-link" href="../../media/710/index.html"><img src="../../../../files/square/aa5a5c1cff18382255982bc917e0dda8c9b1b593.jpg" alt=""><span class="resource-name">黄兴故居（维基共享资源照片）</span></a></dd>
+            </div>
+</dl>
+<div id="linked-resources-container" data-url="/s/shanghaihistory/index/389/linked-resources"></div>
+<div id="mapping-section" class="section">
+    <div id="mapping-map" style="height:700px;"
+        data-mapping="null"
+        data-disable-clustering="0"
+        data-basemap-provider=""
+        data-features-url="/s/shanghaihistory/mapping/index/get-features"
+        data-feature-popup-content-url="/s/shanghaihistory/mapping/index/get-feature-popup-content"
+        data-items-query="{&quot;id&quot;:389}"
+        data-features-query="[]">
+    </div>
+</div>
+                    </div>
+        
+            </div>
+    
+    <script type="application/ld+json">{"@context":"http:\/\/localhost:8080\/api-context","@id":"http:\/\/localhost:8080\/api\/items\/389","@type":["o:Item","dctype:PhysicalObject"],"o:id":389,"o:is_public":true,"o:owner":{"@id":"http:\/\/localhost:8080\/api\/users\/1","o:id":1},"o:resource_class":{"@id":"http:\/\/localhost:8080\/api\/resource_classes\/32","o:id":32},"o:resource_template":null,"o:thumbnail":null,"o:title":"\u9ec4\u5174\u6545\u5c45","thumbnail_display_urls":{"large":"http:\/\/localhost:8080\/files\/large\/aa5a5c1cff18382255982bc917e0dda8c9b1b593.jpg","medium":"http:\/\/localhost:8080\/files\/medium\/aa5a5c1cff18382255982bc917e0dda8c9b1b593.jpg","square":"http:\/\/localhost:8080\/files\/square\/aa5a5c1cff18382255982bc917e0dda8c9b1b593.jpg"},"o:created":{"@value":"2026-12-06T14:23:37+00:00","@type":"http:\/\/www.w3.org\/2001\/XMLSchema#dateTime"},"o:modified":{"@value":"2026-12-13T10:16:54+00:00","@type":"http:\/\/www.w3.org\/2001\/XMLSchema#dateTime"},"o:primary_media":{"@id":"http:\/\/localhost:8080\/api\/media\/710","o:id":710},"o:media":[{"@id":"http:\/\/localhost:8080\/api\/media\/710","o:id":710}],"o:item_set":[{"@id":"http:\/\/localhost:8080\/api\/item_sets\/12","o:id":12}],"o:site":[{"@id":"http:\/\/localhost:8080\/api\/sites\/1","o:id":1}],"dcterms:title":[{"type":"literal","property_id":1,"property_label":"Title","is_public":true,"@value":"\u9ec4\u5174\u6545\u5c45"}],"dcterms:description":[{"type":"literal","property_id":4,"property_label":"Description","is_public":true,"@value":"\u6b66\u5eb7\u8def393\u53f7\uff0c\u539f\u4e3a\u4e2d\u534e\u6c11\u56fd\u4e34\u65f6\u653f\u5e9c\u6caa\u4ea4\u6d89\u4f7f\u53f8\u8859\u7f72\uff0c\u521d\u5efa\u4e8e1912\u5e74\uff0c1915\u5e74\u4fee\u5efa\u5b8c\u6bd5\u3002\u6574\u4e2a\u5efa\u7b51\u5750\u5317\u671d\u5357\uff0c\u5efa\u7b51\u5357\u90e8\u4e3a\u82f1\u56fd\u4e61\u6751\u5f0f\uff0c\u534a\u9732\u6728\u7ed3\u6784\uff0c\u9661\u5761\u9876\uff0c\u5927\u7406\u77f3\u53f0\u9636\uff0c\u4e09\u5c42\u6709\u9633\u53f0\uff0c\u8986\u82b1\u67b6\u3002\u5357\u5411\u81f3\u5b9d\u660c\u8def\uff08\u4eca\u6dee\u6d77\u4e2d\u8def\uff09\u4e3a\u82b1\u56ed\u3002\u5b85\u5317\u90e8\u4e3a1933\u5e74\u589e\u5efa\uff0c\u5916\u5899\u7acb\u9762\u548c\u5ba4\u5185\u697c\u68af\u680f\u6746\u5747\u4e3a\u5178\u578b\u88c5\u9970\u827a\u672f\u6d3e\u98ce\u683c\uff0c\u5e26\u6709\u5927\u91cf\u88c5\u9970\u827a\u672f\u6d3e\u7279\u5f81\u7684\u6d6e\u96d5\u548c\u88c5\u9970\u7ebf\u811a\u3002<br><br>1914-1916\u5e74\uff0c\u8fd1\u4ee3\u6c11\u4e3b\u9769\u547d\u5bb6\u3001\u540c\u76df\u4f1a\u521b\u59cb\u4eba\u51e0\u5ea6\u9ec4\u5174\u5bd3\u5c45\u6b64\u5730\u30021916\u5e74\uff0c\u9ec4\u5174\u901d\u4e16\u540e\uff0c\u6b64\u5730\u66fe\u4e3a\u4e16\u754c\u793e\u3001\u4e16\u754c\u5b66\u9662\u3001\u4e2d\u56fd\u5b66\u5178\u9986\u3001\u4e0a\u6d77\u56fd\u9645\u56fe\u4e66\u9986\u4f7f\u7528\uff0c\u540e\u6539\u4e3a\u4e16\u754c\u4e2d\u5c0f\u5b66\uff0c\u73b0\u90e8\u5206\u7531\u5357\u6d0b\u6a21\u8303\u4e2d\u5b66\u4f7f\u7528\uff0c\u90e8\u5206\u4e3a\u6c11\u5b85\u3002"}],"dcterms:identifier":[{"type":"uri","property_id":10,"property_label":"Identifier","is_public":true,"@id":"http:\/\/data.library.sh.cn\/entity\/architecture\/uyqtjpz062tqjvty","o:label":"\u4e0a\u6d77\u56fe\u4e66\u9986\u5efa\u7b51URI"}],"dcterms:source":[{"type":"literal","property_id":11,"property_label":"Source","is_public":true,"@value":"\u4e0a\u6d77\u56fe\u4e66\u9986\u5f00\u653e\u6570\u636e\u5e73\u53f0"}],"dcterms:type":[{"type":"literal","property_id":8,"property_label":"Type","is_public":true,"@value":"\u6b66\u5eb7\u8def\u5efa\u7b51"}],"dcterms:alternative":[{"type":"literal","property_id":17,"property_label":"Alternative Title","is_public":true,"@value":"\u9ec4\u516c\u9986"}],"dcterms:created":[{"type":"literal","property_id":20,"property_label":"Date Created","is_public":true,"@value":"1912"}],"dcterms:medium":[{"type":"literal","property_id":26,"property_label":"Medium","is_public":true,"@value":"\u5efa\u7b51\u7ed3\u6784\uff1a\u5206\u5357\u5317\u4e24\u5e62\uff0c\u5efa\u7b51\u9762\u79ef1749\u5e73\u65b9\u7c73\uff0c\u94a2\u7b4b\u6df7\u51dd\u571f\u7ed3\u6784"}],"dcterms:subject":[{"type":"literal","property_id":3,"property_label":"Subject","is_public":true,"@value":"\u5efa\u7b51\u98ce\u683c\uff1a\u7f8e\u56fd\u4e61\u6751\u5f0f\uff08\u5357\u5e62\uff09\u88c5\u9970\u827a\u672f\u6d3e\uff08\u5317\u5e62\uff09"},{"type":"literal","property_id":3,"property_label":"Subject","is_public":true,"@value":"\u540d\u4eba\u65e7\u5c45"}],"dcterms:spatial":[{"type":"literal","property_id":40,"property_label":"Spatial Coverage","is_public":true,"@value":"\u6b66\u5eb7\u8def393\u53f7"},{"type":"uri","property_id":40,"property_label":"Spatial Coverage","is_public":true,"@id":"http:\/\/data.library.sh.cn\/entity\/road\/24v4webnqbccmflv","o:label":"\u6b66\u5eb7\u8def"}],"dcterms:relation":[{"type":"uri","property_id":13,"property_label":"Relation","is_public":true,"@id":"http:\/\/data.library.sh.cn\/entity\/person\/aoqdafvug7m7mqzu","o:label":"\u5434\u7a1a\u6656\uff1b\u5434\u7a1a\u6656"},{"type":"uri","property_id":13,"property_label":"Relation","is_public":true,"@id":"http:\/\/data.library.sh.cn\/entity\/person\/p3jjhbg6ygfwd1by","o:label":"\u8521\u5143\u57f9\uff1b\u8521\u5143\u57f9"},{"type":"uri","property_id":13,"property_label":"Relation","is_public":true,"@id":"http:\/\/data.library.sh.cn\/entity\/person\/8a8p8s9l3flkw4wi","o:label":"\u9ec4\u5174"},{"type":"uri","property_id":13,"property_label":"Relation","is_public":true,"@id":"http:\/\/data.library.sh.cn\/entity\/person\/pp3fr1l7e7porgvr","o:label":"\u674e\u77f3\u66fe"},{"type":"uri","property_id":13,"property_label":"Relation","is_public":true,"@id":"http:\/\/data.library.sh.cn\/entity\/person\/ueqhvdz1ia1teknf","o:label":"\u8427\u4f2f\u7eb3\uff1b\u8427\u4f2f\u7eb3"}],"@reverse":{"dcterms:spatial":[{"@id":"http:\/\/localhost:8080\/api\/resources\/390","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1912\u5e746\u670814\u65e5\uff0c\u9ec4\u5174\u8f9e\u804c\uff0c\u79bb\u5f00\u5357\u4eac\u8d74\u6caa\uff0c\u5bd3\u5c45\u798f\u5f00\u68ee\u8def393\u53f7"},{"@id":"http:\/\/localhost:8080\/api\/resources\/391","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1912\u5e746\u670830\u65e5\uff0c\u5b59\u4e2d\u5c71\u5728\u5357\u65b9\u8003\u5bdf\uff0c\u81ea\u7ca4\u7ecf\u6e2f\u62b5\u6caa\uff0c\u5728\u798f\u5f00\u68ee\u8def393\u53f7\u4e0e\u9ec4\u5174\u89c1"},{"@id":"http:\/\/localhost:8080\/api\/resources\/392","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1913\u5e743\u670825\u65e5\uff0c\u5b8b\u6559\u4ec1\u88ab\u523a\u6848\u53d1\u751f\u540e\uff0c\u9ec4\u5174\u4e8e\u662f\u65e5\uff0c\u4e0e\u5b59\u4e2d\u5c71\u3001\u9648\u5176\u7f8e\u3001\u5c45\u6b63\u3001\u6234"},{"@id":"http:\/\/localhost:8080\/api\/resources\/393","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1916\u5e747\u67086\u65e5\uff0c\u9ec4\u5174\u62b5\u6caa\uff0c\u521d\u5bd3\u5723\u6bcd\u9662\u8def\uff08\u4eca\u745e\u91d1\u4e00\u8def\uff09100\u53f7\uff0c\u7ee7\u5c45\u798f\u5f00\u68ee\u8def3"},{"@id":"http:\/\/localhost:8080\/api\/resources\/394","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1916\u5e7410\u670826\u65e5\uff0c\u9ec4\u5174\u592b\u4eba\u5f90\u5b97\u6c49\u4e8e\u9ec4\u516c\u9986\u4ea7\u4e00\u7537\uff0c\u540d\u4e00\u7403"},{"@id":"http:\/\/localhost:8080\/api\/resources\/395","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1916\u5e7410\u670831\u65e5\uff0c\u9ec4\u5174\u5728\u798f\u5f00\u68ee\u8def393\u53f7\u53bb\u4e16\uff0c\u65f6\u5e7442\u5c81"},{"@id":"http:\/\/localhost:8080\/api\/resources\/396","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1916\u5e7412\u670821\u65e5\u81f322\u65e5\uff0c\u8bbe\u9ec4\u5174\u7075\u5802\u4e8e\u798f\u5f00\u68ee\u8def393\u53f7"},{"@id":"http:\/\/localhost:8080\/api\/resources\/397","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1917\u5e74\uff0c1\u670818\u65e5\uff0c\u9ec4\u5174\u539f\u914d\u5ed6\u6de1\u5982\u4e8e\u9ec4\u516c\u9986\u4ea7\u4e00\u7537\uff0c\u540d\u4e00\u5bf0"},{"@id":"http:\/\/localhost:8080\/api\/resources\/398","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1917\u5e74\uff0c\u5b54\u7965\u7199\u4e70\u4e0b\u798f\u5f00\u68ee\u8def393\u53f7"},{"@id":"http:\/\/localhost:8080\/api\/resources\/399","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1927\u5e749\u670811\u65e5\uff0c\u5b54\u7965\u7199\u5728\u798f\u5f00\u68ee\u8def\u5b85\u8bbe\u5bb4\uff0c\u51fa\u5e2d\u7684\u6709\u6c6a\u7cbe\u536b\u3001\u8c2d\u5ef6\u95ff\u3001\u6731\u57f9\u5fb7\u3001\u987e"},{"@id":"http:\/\/localhost:8080\/api\/resources\/400","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1929\u5e74\uff0c\u4e16\u754c\u793e\u8fc1\u5165\u798f\u5f00\u68ee\u8def393\u53f7"},{"@id":"http:\/\/localhost:8080\/api\/resources\/401","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1929\u5e746\u670823\u65e5\uff0c\u5b8b\u5e86\u9f84\u5055\u5b8b\u972d\u9f84\u8bbf\u798f\u5f00\u68ee\u8def"},{"@id":"http:\/\/localhost:8080\/api\/resources\/402","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1931\u5e74\uff0c\u848b\u4ecb\u77f3\u6c6a\u7cbe\u536b\u518d\u5ea6\u5408\u4f5c"},{"@id":"http:\/\/localhost:8080\/api\/resources\/403","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1932\u5e747\u670815\u65e5\uff0c\u4e66\u753b\u5bb6\u9648\u6811\u4eba\u4e8c\u767e\u4f59\u5e45\u753b\u5728\u798f\u5f00\u68ee\u8def393\u53f7\u5c55\u51fa\uff0c\u5218\u4e9a\u5b50\u3001\u674e\u77f3"},{"@id":"http:\/\/localhost:8080\/api\/resources\/404","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1932\u5e7410\u67085\u65e5\uff0c\u65b0\u534e\u827a\u672f\u4e13\u79d1\u5b66\u6821\u6559\u6388\u4f5c\u54c1\u5728\u798f\u5f00\u68ee\u8def393\u53f7\u5c55\u51fa\uff0c\u6c6a\u4e9a\u5c18\u3001\u6768"},{"@id":"http:\/\/localhost:8080\/api\/resources\/405","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1933\u5e745\u6708\uff0c\u5434\u7a1a\u6656\u3001\u8521\u5143\u57f9\u3001\u674e\u77f3\u66fe\u7b49\u8bbe\u4e16\u754c\u6587\u5316\u5408\u4f5c\u4e2d\u56fd\u534f\u4f1a\u7b79\u529e\u59d4\u5458\u4f1a\u529e\u4e8b\u5904\u4e8e"},{"@id":"http:\/\/localhost:8080\/api\/resources\/406","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1933\u5e74\uff0c\u56fd\u6c11\u653f\u5e9c\u51fa\u8d44\uff0c\u4e8e\u9ec4\u516c\u9986\u81f3\u5176\u5317\u4fa7\u56f4\u5899\u7a7a\u9699\uff0c\u5efa\u85cf\u4e66\u697c\uff0c\u4e3a\u94a2\u7b4b\u6df7\u51dd\u571f\u7ed3\u6784\uff0c"},{"@id":"http:\/\/localhost:8080\/api\/resources\/407","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1933\u5e741\u670823\u65e5\uff0c\u7f8e\u56fd\u54e5\u4f26\u6bd4\u4e9a\u5927\u5b66\u6559\u6388\u5e9e\u798f\u5b89\u4e34\u6caa\uff0c\u4e16\u754c\u793e\u4e3e\u884c\u8336\u4f1a\u62db\u5f85\uff0c\u5230\u8521\u5143"},{"@id":"http:\/\/localhost:8080\/api\/resources\/408","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1933\u5e741\u670824\u65e5\uff0c\u6bb5\u797a\u745e\u4e34\u6caa\uff0c\u6682\u5bc4\u5c45\u798f\u5f00\u68ee\u8def393\u53f7"},{"@id":"http:\/\/localhost:8080\/api\/resources\/409","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1933\u5e742\u670817\u65e5\u4e0b\u53482\u65f6\uff0c\u82f1\u56fd\u6587\u8c6a\u8427\u4f2f\u7eb3\u53ca\u592b\u4eba\uff0c\u5055\u8521\u5143\u57f9\u3001\u6768\u674f\u4f5b\u3001\u6797\u8bed\u5802\u3001\u9c81"},{"@id":"http:\/\/localhost:8080\/api\/resources\/410","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1933\u5e746\u67084\u65e5\uff0c\u4e16\u754c\u6587\u5316\u5408\u4f5c\u4e2d\u56fd\u534f\u4f1a\u7b79\u5907\u6587\u5458\u4f1a\u7b2c\u4e00\u6b21\u5168\u4f53\u4f1a\u8bae\u51fa\u5e2d\u4eba\u7559\u5f71\u4e8e\u798f\u5f00"},{"@id":"http:\/\/localhost:8080\/api\/resources\/411","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1933\u5e7410\u67083\u65e5\uff0c\u7f8e\u56fd\u4f5c\u5bb6\u8d5b\u73cd\u73e0\u4e0e\u4e08\u592b\u53ca\u5973\u513f\u62b5\u6caa\uff0c\u7fcc\u65e5\u8d74\u4e16\u754c\u793e\u9884\u7b14\u4f1a\u6f14\u8bb2\u201c\u65b0"},{"@id":"http:\/\/localhost:8080\/api\/resources\/412","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1933\u5e7410\u670810\u65e5\uff0c\u51b3\u6f9c\u793e\u7b2c\u4e8c\u6b21\u753b\u5c55\u5728\u798f\u5f00\u68ee\u8def393\u53f7\u5f00\u5e55"},{"@id":"http:\/\/localhost:8080\/api\/resources\/413","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1933\u5e7410\u670815\u65e5\uff0c\u4e16\u754c\u6587\u5316\u5408\u4f5c\u4e2d\u56fd\u534f\u4f1a\u5e38\u52a1\u59d4\u5458\u4f1a\u8bae\u5728\u798f\u5f00\u68ee\u8def393\u53f7\u4e3e\u884c\uff0c"},{"@id":"http:\/\/localhost:8080\/api\/resources\/414","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1933\u5e7411\u670810\u65e5-11\u65e5\uff0c\u67cf\u6797\u4e2d\u56fd\u7f8e\u672f\u5c55\u89c8\u4f1a\u7b79\u5907\u59d4\u5458\u4f1a\u6240\u5f81\u96c6\u7684\u4e2d\u56fd\u8fd1\u4ee3\u7f8e\u672f"},{"@id":"http:\/\/localhost:8080\/api\/resources\/415","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1934\u5e74\uff0c\u674e\u77f3\u66fe\u4e8e1932\u5e74\u53d1\u8d77\u521b\u529e\u7684\u4e2d\u56fd\u56fd\u9645\u56fe\u4e66\u9986\u4e8e\u662f\u5e74\u5728\u798f\u5f00\u68ee\u8def393\u53f7\u5f00"},{"@id":"http:\/\/localhost:8080\/api\/resources\/416","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1934\u5e741\u67083\u65e5\u4e0b\u53483\u70b9\uff0c\u674e\u77f3\u66fe\u4e8e\u798f\u5f00\u68ee\u8def393\u53f7\u4e3e\u884c\u4e16\u754c\u793e\u65b0\u5e74\u8336\u4f1a\uff0c\u5230\u4f1a\u8005\u6709"},{"@id":"http:\/\/localhost:8080\/api\/resources\/417","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1934\u5e742\u67085\u65e5\uff0c\u73b0\u4ee3\u5fb7\u56fd\u5370\u5237\u5c55\u89c8\u5728\u798f\u5f00\u68ee\u8def393\u53f7\u5f00\u5e55"},{"@id":"http:\/\/localhost:8080\/api\/resources\/418","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1934\u5e745\u67086\u65e5\uff0c\u5357\u4eac\u4e2d\u592e\u5927\u5b66\u65b0\u7586\u5b66\u751f\u7ec4\u6210\u7684\u65b0\u7586\u56de\u65cf\u97f3\u4e50\u56e2\uff0c\u5e94\u4e16\u754c\u6587\u5316\u5408\u4f5c\u4e2d\u56fd"},{"@id":"http:\/\/localhost:8080\/api\/resources\/419","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1935\u5e743\u67084\u65e5\uff0c\u5f20\u516c\u6743\u3001\u674e\u77f3\u66fe\u5728\u798f\u5f00\u68ee\u8def393\u53f7\u4e3a\u675c\u91cd\u8fdc\u5174\u529e\u6c5f\u897f\u5149\u5927\u74f7\u5382\u52df\u80a1"},{"@id":"http:\/\/localhost:8080\/api\/resources\/420","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1935\u5e745\u670824\u65e5\u4e0b\u5348\u4e94\u65f6\uff0c\u4e2d\u56fd\u56fd\u9645\u56fe\u4e66\u9986\u4e3e\u884c\u8336\u4f1a\uff0c\u6b22\u8fce\u6cd5\u56fd\u72c4\u5fb7\u7f57\u793e\u4ee3\u8868\u3001\u4f5c\u5bb6"},{"@id":"http:\/\/localhost:8080\/api\/resources\/421","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1935\u5e747\u670826\u65e5\uff0c\u8521\u5143\u57f9\u3001\u674e\u77f3\u66fe\u53d1\u8d77\u8bbe\u9ec4\u5174\u7eaa\u5ff5\u9986\u4e8e\u798f\u5f00\u68ee\u8def393\u53f7"},{"@id":"http:\/\/localhost:8080\/api\/resources\/422","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1936\u5e74\uff0c\u4e16\u754c\u793e\u521b\u529e\u4e16\u754c\u5b66\u6821\u4e8e\u798f\u5f00\u68ee\u8def393\u53f7"},{"@id":"http:\/\/localhost:8080\/api\/resources\/423","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1937\u5e74\u6625\uff0c\u6cd5\u56fd\u72c4\u5fb7\u7f57\u5b66\u4f1a\u8d60\u4e0a\u6d77\u4e2d\u56fd\u56fd\u9645\u56fe\u4e66\u9986\u4ee5\u9996\u6279\u4e16\u754c\u5404\u56fd\u767e\u79d1\u5168\u4e66\uff0c\u8ba1\u4e00\u5343\u4e00"},{"@id":"http:\/\/localhost:8080\/api\/resources\/424","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1937\u5e7411\u6708\uff0c\u4e0a\u6d77\u6ca6\u9677"},{"@id":"http:\/\/localhost:8080\/api\/resources\/425","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1937\u5e744\u6708\uff0c\u4e0a\u6d77\u4e2d\u56fd\u56fd\u9645\u56fe\u4e66\u9986\u4e8e\u798f\u5f00\u68ee\u8def393\u53f7\u4e3e\u529e\u201c\u4e16\u754c\u767e\u79d1\u5168\u4e66\u8054\u5408\u5c55\u89c8\u4f1a"},{"@id":"http:\/\/localhost:8080\/api\/resources\/426","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1937\u5e74\u6625\uff0c\u674e\u77f3\u66fe\u8bbe\u4e0a\u6d77\u751f\u7269\u5b66\u7814\u7a76\u6240\u4e8e\u798f\u5f00\u68ee\u8def393\u53f7\u4e8c\u697c"},{"@id":"http:\/\/localhost:8080\/api\/resources\/427","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1937\u5e748\u670824\u65e5\uff0c\u6dde\u6caa\u6218\u4e89\u7206\u53d1\uff0c\u6551\u56fd\u516c\u503a\u529d\u52df\u603b\u4f1a\u6b63\u5f0f\u6210\u7acb\uff0c\u8bbe\u5728\u798f\u5f00\u68ee\u8def393"},{"@id":"http:\/\/localhost:8080\/api\/resources\/428","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1943\u5e74\uff0c\u6c6a\u4f2a\u653f\u5e9c\u6613\u798f\u5f00\u68ee\u8def\u4e3a\u201c\u6b66\u5eb7\u8def\u201d"},{"@id":"http:\/\/localhost:8080\/api\/resources\/429","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1945\u5e74\u6297\u6218\u80dc\u5229"},{"@id":"http:\/\/localhost:8080\/api\/resources\/430","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1946\u5e748\u6708\uff0c\u56fd\u7acb\u5317\u5e73\u7814\u7a76\u5458\u80dc\u5229\u5b66\u7814\u7a76\u6240\u4e0e\u4e0a\u6d77\u751f\u7269\u5b66\u7814\u7a76\u6240\u5408\u5e76\uff0c\u66f4\u540d\u56fd\u7acb\u5317\u5e73\u7814"},{"@id":"http:\/\/localhost:8080\/api\/resources\/431","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1946\u5e74\uff0c\u4e16\u754c\u5b66\u6821\u4e2d\u5b66\u90e8\u79f0\u4e3a\u4e16\u754c\u4e2d\u5b66\uff0c\u5c0f\u5b66\u90e8\u79f0\u4e3a\u4e16\u754c\u5c0f\u5b66"},{"@id":"http:\/\/localhost:8080\/api\/resources\/432","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1946\u5e74\uff0c\u4e16\u754c\u793e\u8fd8\u4e8e\u65e7\u5740\uff0c\u674e\u77f3\u66fe\u5728\u6caa\u7ec4\u7ec7\u4e16\u754c\u4e66\u5c40\u8463\u4e8b\u4f1a\uff0c\u521b\u529e\u300a\u4e16\u754c\u6708\u520a\u300b\u7b49\u520a\u7269"},{"@id":"http:\/\/localhost:8080\/api\/resources\/433","o:title":"\u9ec4\u5174\u6545\u5c45\uff1a1949\u5e745\u6708\uff0c\u4e0a\u6d77\u89e3\u653e"}],"dcterms:references":[{"@id":"http:\/\/localhost:8080\/api\/resources\/454","o:title":"\u9ec4\u516c\u9986\uff08\u4eca\u9ec4\u5174\u6545\u5c45\uff09\u5efa\u6210"}]},"o-module-mapping:feature":[{"@context":"http:\/\/localhost:8080\/api-context","@id":"http:\/\/localhost:8080\/api\/mapping_features\/431","@type":"o-module-mapping:Feature","o:id":431,"o:item":{"@id":"http:\/\/localhost:8080\/api\/items\/389","o:id":389},"o:media":null,"o:label":"\u9ec4\u5174\u6545\u5c45","o-module-mapping:geography-type":"Point","o-module-mapping:geography-coordinates":[121.4344076,31.2076185]}]}</script></div>
+            </div>
+            <footer>
+                                    <div class="shl-footer">
+    <div class="shl-footer-grid">
+        <div class="shl-footer-about">
+            <p class="shl-footer-name"><span lang="zh-Hans">上海历史资料</span><span lang="ko">상하이 역사자료</span><span lang="en">Shanghai History Archive</span></p>
+            <p><span lang="zh-Hans">上海图书馆开放数据里的老建筑与历史事件，以中文、韩文、英文三种语言呈现。</span><span lang="ko">상하이도서관 오픈 데이터 속 옛 건축과 역사적 사건을 중국어·한국어·영어로 소개합니다.</span><span lang="en">Old buildings and historical events from the Shanghai Library open data, in Chinese, Korean and English.</span></p>
+        </div>
+        <nav class="shl-footer-nav" aria-label="Footer">
+            <p class="shl-footer-h"><span lang="zh-Hans">浏览</span><span lang="ko">둘러보기</span><span lang="en">Explore</span></p>
+            <ul class="shl-footer-links">
+    <li>
+        <a href="../../page/shanghai-buildings-map/index.html">建筑地图 · 건축 지도 · Architecture Map</a>
+    </li>
+    <li>
+        <a href="../q-f492423a13/index.html">资料库 · 자료실 · The Archive</a>
+    </li>
+    <li>
+        <a href="../../page/specials/index.html">特别专题 · 특별 기획 · Special Features</a>
+    </li>
+    <li>
+        <a href="../../page/gallery/index.html">光影长廊 · 빛의 회랑 · Gallery of Light</a>
+    </li>
+    <li>
+        <a href="../../page/contact/index.html">联系我们 · 연락처 · Contact Us</a>
+    </li>
+</ul>        </nav>
+        <div class="shl-footer-source">
+            <p class="shl-footer-h"><span lang="zh-Hans">数据与图片</span><span lang="ko">자료와 사진</span><span lang="en">Data &amp; images</span></p>
+            <p><span lang="zh-Hans">资料来源：上海图书馆开放数据平台。</span><span lang="ko">자료 출처: 상하이도서관 오픈 데이터 플랫폼.</span><span lang="en">Data: Shanghai Library Open Data Platform.</span></p>
+            <p><span lang="zh-Hans">照片的作者与许可写在各自的建筑页面上。</span><span lang="ko">사진의 저작자와 라이선스는 각 건축 페이지에 있습니다.</span><span lang="en">Photo credits and licences are given on each building page.</span></p>
+                    </div>
+    </div>
+    <p class="shl-footer-base">© 2026 <span lang="zh-Hans">上海历史资料</span><span lang="ko">상하이 역사자료</span><span lang="en">Shanghai History Archive</span> · Omeka S</p>
+</div>
+                            </footer>
+        </div>
+        <script>
+          $(document).foundation();
+        </script>
+    </body>
+</html>

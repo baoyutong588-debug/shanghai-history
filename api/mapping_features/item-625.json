@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/527", "@type": "o-module-mapping:Feature", "o:id": 527, "o:item": {"@id": "http://localhost:8080/api/items/625", "o:id": 625}, "o:media": null, "o:label": "钮约克舞厅等", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.4831175, 31.2454395]}]

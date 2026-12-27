@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/325", "@type": "o-module-mapping:Feature", "o:id": 325, "o:item": {"@id": "http://localhost:8080/api/items/476", "o:id": 476}, "o:media": null, "o:label": "周冲宅", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.7042644, 31.0699806]}]

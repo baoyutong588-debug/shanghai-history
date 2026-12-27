@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/280", "@type": "o-module-mapping:Feature", "o:id": 280, "o:item": {"@id": "http://localhost:8080/api/items/88", "o:id": 88}, "o:media": null, "o:label": "王孝和旧居", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.5506548, 31.2719307]}]

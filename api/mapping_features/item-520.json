@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/367", "@type": "o-module-mapping:Feature", "o:id": 367, "o:item": {"@id": "http://localhost:8080/api/items/520", "o:id": 520}, "o:media": null, "o:label": "万宜坊", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.4666664, 31.2166531]}]

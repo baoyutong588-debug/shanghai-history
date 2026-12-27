@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/500", "@type": "o-module-mapping:Feature", "o:id": 500, "o:item": {"@id": "http://localhost:8080/api/items/595", "o:id": 595}, "o:media": null, "o:label": "徐家桥", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.2955043, 31.2281652]}]

@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/484", "@type": "o-module-mapping:Feature", "o:id": 484, "o:item": {"@id": "http://localhost:8080/api/items/573", "o:id": 573}, "o:media": null, "o:label": "杜少如住宅", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.614124, 31.5387251]}]

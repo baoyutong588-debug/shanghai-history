@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/494", "@type": "o-module-mapping:Feature", "o:id": 494, "o:item": {"@id": "http://localhost:8080/api/items/587", "o:id": 587}, "o:media": null, "o:label": "光明村顾家宅", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.6489621, 31.2958761]}]

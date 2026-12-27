@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/344", "@type": "o-module-mapping:Feature", "o:id": 344, "o:item": {"@id": "http://localhost:8080/api/items/497", "o:id": 497}, "o:media": null, "o:label": "东门街黄氏宅", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.7047389, 31.1981589]}]

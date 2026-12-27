@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/563", "@type": "o-module-mapping:Feature", "o:id": 563, "o:item": {"@id": "http://localhost:8080/api/items/733", "o:id": 733}, "o:media": null, "o:label": "吴淞炮台遗址", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.503874, 31.3930186]}]

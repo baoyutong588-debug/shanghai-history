@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/565", "@type": "o-module-mapping:Feature", "o:id": 565, "o:item": {"@id": "http://localhost:8080/api/items/746", "o:id": 746}, "o:media": null, "o:label": "南市难民区", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.4886818, 31.2274276]}]

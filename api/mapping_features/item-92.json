@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/282", "@type": "o-module-mapping:Feature", "o:id": 282, "o:item": {"@id": "http://localhost:8080/api/items/92", "o:id": 92}, "o:media": null, "o:label": "四行仓库抗日纪念地", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.4669405, 31.2422625]}]

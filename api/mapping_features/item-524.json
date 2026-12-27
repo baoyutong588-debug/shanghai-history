@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/371", "@type": "o-module-mapping:Feature", "o:id": 371, "o:item": {"@id": "http://localhost:8080/api/items/524", "o:id": 524}, "o:media": null, "o:label": "瑞金宾馆太原分馆", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.4503715, 31.2082347]}]

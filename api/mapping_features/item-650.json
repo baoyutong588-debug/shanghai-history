@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/552", "@type": "o-module-mapping:Feature", "o:id": 552, "o:item": {"@id": "http://localhost:8080/api/items/650", "o:id": 650}, "o:media": null, "o:label": "上海化工研究院", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.3850069, 31.2244325]}]

@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/264", "@type": "o-module-mapping:Feature", "o:id": 264, "o:item": {"@id": "http://localhost:8080/api/items/51", "o:id": 51}, "o:media": null, "o:label": "闵行区烈士陵园", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.3645141, 31.093525]}]

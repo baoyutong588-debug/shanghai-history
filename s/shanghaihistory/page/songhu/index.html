@@ -1,0 +1,304 @@
+<!DOCTYPE html><html lang="en-US">    <head>
+        <meta charset="utf-8">
+<meta name="viewport" content="width&#x3D;device-width,&#x20;initial-scale&#x3D;1">
+<meta name="description" content="&#x4E0A;&#x6D77;&#x56FE;&#x4E66;&#x9986;&#x5F00;&#x653E;&#x6570;&#x636E;&#x91CC;&#x7684;&#x8001;&#x5EFA;&#x7B51;&#x4E0E;&#x5386;&#x53F2;&#x4E8B;&#x4EF6;&#xFF1A;&#x5EFA;&#x7B51;&#x5730;&#x56FE;&#x3001;&#x8D44;&#x6599;&#x5E93;&#x4E0E;&#x7279;&#x522B;&#x4E13;&#x9898;&#x3002;&#xC911;&#xAD6D;&#xC5B4;&#xB7;&#xD55C;&#xAD6D;&#xC5B4;&#xB7;English.">
+<meta property="og&#x3A;site_name" content="&#x4E0A;&#x6D77;&#x5386;&#x53F2;&#x8D44;&#x6599;&#x20;&#xB7;&#x20;&#xC0C1;&#xD558;&#xC774;&#x20;&#xC5ED;&#xC0AC;&#xC790;&#xB8CC;&#x20;&#xB7;&#x20;Shanghai&#x20;History&#x20;Archive">
+<meta property="og&#x3A;description" content="&#x4E0A;&#x6D77;&#x56FE;&#x4E66;&#x9986;&#x5F00;&#x653E;&#x6570;&#x636E;&#x91CC;&#x7684;&#x8001;&#x5EFA;&#x7B51;&#x4E0E;&#x5386;&#x53F2;&#x4E8B;&#x4EF6;&#x20;&#xB7;&#x20;&#xC0C1;&#xD558;&#xC774;&#xC758;&#x20;&#xC61B;&#x20;&#xAC74;&#xCD95;&#xACFC;&#x20;&#xC5ED;&#xC0AC;&#x20;&#xB7;&#x20;Old&#x20;buildings&#x20;and&#x20;history&#x20;of&#x20;Shanghai">        <title>淞沪会战 · 쑹후 전투 · The Battle of Shanghai · 상하이 역사자료</title>        <link href="../../../../application/asset/css/iconfonts.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../application/asset/css/page-blocks.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../modules/Mapping/asset/vendor/leaflet/dist/leaflet.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../modules/Mapping/asset/vendor/leaflet.markercluster/dist/MarkerCluster.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../modules/Mapping/asset/vendor/leaflet.markercluster/dist/MarkerCluster.Default.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../modules/Mapping/asset/vendor/leaflet-groupedlayercontrol/dist/leaflet.groupedlayercontrol.min.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../modules/Mapping/asset/vendor/leaflet.fullscreen/Control.FullScreen.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../modules/Mapping/asset/css/mapping.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../themes/foundation/asset/css/seafoam.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../themes/foundation/asset/css/lang-toggle.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../themes/foundation/asset/css/shl-fonts.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../themes/foundation/asset/css/shl-style.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../themes/foundation/asset/css/shl-print.css" media="print" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../themes/foundation/asset/img/shl-favicon.svg" rel="icon" type="image&#x2F;svg&#x2B;xml">                <script  src="https&#x3A;&#x2F;&#x2F;code.jquery.com&#x2F;jquery-3.7.1.min.js"></script><script src="../../../../static-shim.js"></script>
+<script  src="../../../../themes/foundation/asset/vendor/foundation/foundation.min.js"></script>
+<script  src="../../../../application/asset/js/global.js"></script>
+<script  src="../../../../themes/foundation/asset/js/omeka-foundation.js"></script>
+<script  src="../../../../modules/Mapping/asset/vendor/leaflet/dist/leaflet.js"></script>
+<script  src="../../../../modules/Mapping/asset/vendor/leaflet.markercluster/dist/leaflet.markercluster-src.js"></script>
+<script  src="../../../../modules/Mapping/asset/vendor/leaflet-providers/leaflet-providers.js"></script>
+<script  src="../../../../modules/Mapping/asset/js/mapping-basemap.js"></script>
+<script >
+    //<!--
+    MappingBasemap.credentials.CartoDB.apikey = "";
+MappingBasemap.credentials.MapBox.accessToken = "";
+    //-->
+</script>
+<script  src="../../../../modules/Mapping/asset/vendor/leaflet-groupedlayercontrol/dist/leaflet.groupedlayercontrol.min.js"></script>
+<script  src="../../../../modules/Mapping/asset/vendor/leaflet.fullscreen/Control.FullScreen.js"></script>
+<script  src="../../../../modules/Mapping/asset/vendor/Leaflet.Deflate/dist/L.Deflate.js"></script>
+<script  src="../../../../modules/Mapping/asset/vendor/@allmaps/leaflet/dist/bundled/allmaps-leaflet-1.9.umd.js"></script>
+<script  src="../../../../modules/Mapping/asset/vendor/@alcalin/leaflet-tilelayer-wmts/dist/leaflet.tilelayer.wmts.min.js"></script>
+<script  src="../../../../modules/Mapping/asset/js/MappingModule.js"></script>
+<script  src="../../../../modules/Mapping/asset/js/control.opacity.js"></script>
+<script  src="../../../../modules/Mapping/asset/js/control.fit-bounds.js"></script>
+<script  src="../../../../modules/Mapping/asset/js/control.group-select.js"></script>
+<script  src="../../../../modules/Mapping/asset/js/control.group-item-features.js"></script>
+<script  src="../../../../modules/Mapping/asset/js/mapping-block.js"></script>
+<script  src="../../../../themes/foundation/asset/js/lang-toggle.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-map-callouts.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-carousel.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-filter.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-reco.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-walk.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-print.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-copy.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-item.js"></script>
+<script >
+    //<!--
+    
+Omeka.jsTranslate = function(str) {
+    var jsTranslations = {"Something went wrong":"Something went wrong","Make private":"Make private","Make public":"Make public","Expand":"Expand","Collapse":"Collapse","You have unsaved changes.":"You have unsaved changes.","Restore item set":"Restore item set","Close icon set":"Close icon set","Open icon set":"Open icon set","[Untitled]":"[Untitled]","Failed loading resource template from API":"Failed loading resource template from API","Restore property":"Restore property","There are no available pages.":"There are no available pages.","Please enter a valid language tag":"Please enter a valid language tag","Title":"Title","Description":"Description","Unknown block layout":"Unknown block layout","Required field must be completed":"Required field must be completed","Select a group":"Select a group","Return to groups":"Return to groups"};
+    return (str in jsTranslations) ? jsTranslations[str] : str;
+};
+    //-->
+</script>        <style>
+    .banner {
+        height: auto;
+                background-position: center;
+    }
+</style>    </head>
+
+    <body class="page&#x20;songhu&#x20;dropdown-menu">    
+        <div id="offCanvas" class="off-canvas position-left" data-off-canvas>
+            <nav id="offcanvas-nav" aria-label="Main Navigation">
+<ul class="vertical menu accordion-menu" data-accordion-menu data-submenu-toggle="true">
+                                                        <li>
+                <a
+                    class="nav-header"
+                    href="../shanghai-buildings-map/index.html"
+                                        >
+                                                <span class=""></span>
+                                        建筑地图 · 건축 지도 · Architecture Map                </a>
+            </li>
+                                                                <li>
+                <a
+                    class="nav-header"
+                    href="../../item/q-f492423a13/index.html"
+                                        >
+                                                <span class=""></span>
+                                        资料库 · 자료실 · The Archive                </a>
+            </li>
+                                                                                <li class="dropdown active">
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="../specials/index.html">
+                        特别专题 · 특별 기획 · Special Features                    </a>
+                    
+<ul class="menu vertical nested">
+					        
+                      <li>
+                <a
+                    class="nav-header"
+                    href="../wukang/index.html"
+                                        >
+                                                <span class=""></span>
+                                        武康路 · 우캉로 · Wukang Road                </a>
+            </li>
+            				        
+                      <li class="active">
+                <a
+                    class="nav-header"
+                    href="index.html"
+                                        >
+                                                <span class=""></span>
+                                        淞沪会战 · 쑹후 전투 · The Battle of Shanghai                </a>
+            </li>
+            				        
+                      <li>
+                <a
+                    class="nav-header"
+                    href="../korea-special/index.html"
+                                        >
+                                                <span class=""></span>
+                                        大韩民国临时政府在上海 · 상하이의 대한민국 임시정부 · The Korean Provisional Government in Shanghai                </a>
+            </li>
+            </ul>
+                </li>
+                                                                            <li>
+                <a
+                    class="nav-header"
+                    href="../gallery/index.html"
+                                        >
+                                                <span class=""></span>
+                                        光影长廊 · 빛의 회랑 · Gallery of Light                </a>
+            </li>
+                                                                <li>
+                <a
+                    class="nav-header"
+                    href="../contact/index.html"
+                                        >
+                                                <span class=""></span>
+                                        联系我们 · 연락처 · Contact Us                </a>
+            </li>
+            </ul>
+</nav>        </div>
+        <div class="off-canvas-content" data-off-canvas-content>
+            <a id="skipnav" href="#content">Skip to main content</a>
+                        <header>
+                                <div class="top-bar" id="dropdown-bar">
+    <div class="top-bar-left">
+        <nav class="title-bar" data-responsive-toggle="responsive-menu" data-hide-for="large" aria-label="Mobile navigation">
+            <button class="menu-toggle" type="button" data-toggle="offCanvas" aria-label="Menu"><i class="fas fa-bars"></i></button>
+        </nav>
+                <h1 class="site-title"><a href="../../index.html"><span class="site-title-label ">상하이 역사자료</span></a></h1>
+    </div>
+    <nav class="top-bar-right" id="responsive-menu" aria-label="Main">
+        <div class="flex-fix">
+            <nav id="main-nav" aria-label="Main Navigation">
+<ul class="dropdown menu" data-dropdown-menu>
+                                                        <li>
+                <a
+                    class="nav-header"
+                    href="../shanghai-buildings-map/index.html"
+                                        >
+                                                <span class=""></span>
+                                        建筑地图 · 건축 지도 · Architecture Map                </a>
+            </li>
+                                                                <li>
+                <a
+                    class="nav-header"
+                    href="../../item/q-f492423a13/index.html"
+                                        >
+                                                <span class=""></span>
+                                        资料库 · 자료실 · The Archive                </a>
+            </li>
+                                                                                <li class="dropdown active">
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="../specials/index.html">
+                        特别专题 · 특별 기획 · Special Features                    </a>
+                    
+<ul class="menu vertical nested">
+					        
+                      <li>
+                <a
+                    class="nav-header"
+                    href="../wukang/index.html"
+                                        >
+                                                <span class=""></span>
+                                        武康路 · 우캉로 · Wukang Road                </a>
+            </li>
+            				        
+                      <li class="active">
+                <a
+                    class="nav-header"
+                    href="index.html"
+                                        >
+                                                <span class=""></span>
+                                        淞沪会战 · 쑹후 전투 · The Battle of Shanghai                </a>
+            </li>
+            				        
+                      <li>
+                <a
+                    class="nav-header"
+                    href="../korea-special/index.html"
+                                        >
+                                                <span class=""></span>
+                                        大韩民国临时政府在上海 · 상하이의 대한민국 임시정부 · The Korean Provisional Government in Shanghai                </a>
+            </li>
+            </ul>
+                </li>
+                                                                            <li>
+                <a
+                    class="nav-header"
+                    href="../gallery/index.html"
+                                        >
+                                                <span class=""></span>
+                                        光影长廊 · 빛의 회랑 · Gallery of Light                </a>
+            </li>
+                                                                <li>
+                <a
+                    class="nav-header"
+                    href="../contact/index.html"
+                                        >
+                                                <span class=""></span>
+                                        联系我们 · 연락처 · Contact Us                </a>
+            </li>
+            </ul>
+</nav>        </div>
+    </nav>
+    <button type="button" class="search-toggle closed button" aria-controls="search-form" aria-expanded="false" aria-label="Toggle search form"><i class="fas fa-search"></i></button>
+</div>
+<div id="search-container" class="closed">
+    <form action="../../item/index.html" id="search-form" aria-label="搜索 · 검색 · Search" role="search">
+    <input type="text" id="fulltext-search" name="q" value=""
+        placeholder="&#x641C;&#x7D22;&#x5EFA;&#x7B51;&#x3001;&#x4EBA;&#x7269;&#x3001;&#x5730;&#x70B9;&#x20;&#x2F;&#x20;&#xAC74;&#xCD95;&#xB7;&#xC778;&#xBB3C;&#xB7;&#xC7A5;&#xC18C;&#x20;&#xAC80;&#xC0C9;&#x20;&#x2F;&#x20;Search&#x20;buildings,&#x20;people,&#x20;places" aria-label="搜索 · 검색 · Search">
+    <button id="search-submit" type="submit" aria-label="搜索 · 검색 · Search" title="搜索 · 검색 · Search"><span class="o-icon-search" aria-hidden="true"></span></button>
+</form>
+</div>
+                            </header>
+                        <div id="content" role="main">
+                                
+        <nav class="breadcrumbs">
+<ul class="breadcrumbs">
+                        <li>
+                <a href="../specials/index.html">特别专题 · 특별 기획 · Special Features</a> 
+            </li>
+                                <li class="active">
+                                淞沪会战 · 쑹후 전투 · The Battle of Shanghai                            </li>
+            </ul></nav>
+    
+    
+<div id="blocks" class="blocks">
+    <div class="blocks-inner page-layout-normal" style=""><div class="block block-html" style=""><div class="shl-special-hero shl-hero-war"><p class="shl-hero-year">1937</p><div class="shl-hero-grid"><div class="shl-hero-text"><p lang="zh-hans" class="shl-eyebrow" xml:lang="zh-hans">特别专题</p><p lang="ko" class="shl-eyebrow" xml:lang="ko">특별 기획</p><p lang="en" class="shl-eyebrow" xml:lang="en">Special Feature</p><h2 lang="zh-hans" class="shl-hero-title" xml:lang="zh-hans">淞沪会战</h2><h2 lang="ko" class="shl-hero-title" xml:lang="ko">쑹후 전투</h2><h2 lang="en" class="shl-hero-title" xml:lang="en">The Battle of Shanghai</h2><p lang="zh-hans" class="shl-hero-sub" xml:lang="zh-hans">一座城市的三个月　1937</p><p lang="ko" class="shl-hero-sub" xml:lang="ko">한 도시의 석 달　1937</p><p lang="en" class="shl-hero-sub" xml:lang="en">Three months of one city, 1937</p><div class="shl-keydates"><div class="shl-keydate"><p class="shl-keydate-num">8.13</p><p class="shl-keydate-label"><span lang="zh-hans" xml:lang="zh-hans">会战爆发</span><span lang="ko" xml:lang="ko">전투 발발</span><span lang="en" xml:lang="en">Battle begins</span></p></div><div class="shl-keydate"><p class="shl-keydate-num">10.27</p><p class="shl-keydate-label"><span lang="zh-hans" xml:lang="zh-hans">四行仓库</span><span lang="ko" xml:lang="ko">사행창고</span><span lang="en" xml:lang="en">Sihang Warehouse</span></p></div><div class="shl-keydate"><p class="shl-keydate-num">11.9</p><p class="shl-keydate-label"><span lang="zh-hans" xml:lang="zh-hans">南市难民区</span><span lang="ko" xml:lang="ko">난스 난민구</span><span lang="en" xml:lang="en">Refugee zone</span></p></div></div><p class="shl-hero-actions"><a class="button shl-hero-btn" href="../songhu-guide/index.html"><span lang="zh-hans" xml:lang="zh-hans">寻访攻略 →</span><span lang="ko" xml:lang="ko">답사 안내 →</span><span lang="en" xml:lang="en">Visiting Guide →</span></a></p></div><div class="shl-hero-visual"><a class="shl-hero-photo" href="../../item/92/index.html"><img src="../../../../files/large/36eb255fce5c0ca266515b7a695bd4194ebccadf.jpg" alt="四行仓库" /></a><p class="shl-hero-credit">四行仓库 · 照片：ScareCriterion12，CC BY-SA 4.0，来自维基共享资源（Wikimedia Commons）</p></div></div></div><p lang="zh-hans" class="lead" xml:lang="zh-hans">1937 年 8 月 13 日，闸北的枪声打破了夏夜。此后三个月，数十万中国军人在上海与日军血战，宝山城头、罗店镇外、苏州河畔，处处是战场。租界里挤满了逃难的人，一间间收容所里，孩子们排起了戏，工人们组起了服务团。炮火终会远去，而这些地方记得发生过的一切。</p><p lang="ko" class="lead" xml:lang="ko">1937년 8월 13일, 자베이의 총성이 여름밤을 깨뜨렸습니다. 이후 석 달 동안 수십만 명의 중국 군인이 상하이에서 일본군과 혈전을 벌였고, 바오산 성벽 위와 뤄뎬 마을 밖, 쑤저우강변 곳곳이 전장이 되었습니다. 조계는 피란민으로 가득 찼고, 수용소마다 아이들은 연극을 올렸으며 노동자들은 복무단을 꾸렸습니다. 포화는 언젠가 멀어지지만, 이 장소들은 그때 일어난 모든 것을 기억합니다.</p><p lang="en" class="lead" xml:lang="en">On 13 August 1937 gunfire in Zhabei broke the summer night. For the next three months hundreds of thousands of Chinese soldiers fought the Japanese army in Shanghai; the walls of Baoshan, the fields outside Luodian and the banks of Suzhou Creek all became battlefields. The concessions filled with refugees; in shelter after shelter children put on plays and workers formed service corps. The shelling would pass, but these places remember what happened.</p></div><div class="block block-html" style=""><h3 lang="zh-hans" class="shl-section" xml:lang="zh-hans">时间之线</h3><h3 lang="ko" class="shl-section" xml:lang="ko">시간의 흐름</h3><h3 lang="en" class="shl-section" xml:lang="en">A Thread Through Time</h3><ol class="shl-timeline"><li><p class="shl-year">1937.8.13</p><p lang="zh-hans" xml:lang="zh-hans">“八一三”事变，淞沪会战爆发。</p><p lang="ko" xml:lang="ko">8·13 사변, 쑹후 전투가 시작되다.</p><p lang="en" xml:lang="en">The August 13 Incident: the Battle of Shanghai begins.</p><p><a href="../../item/719/index.html"><span lang="zh-hans" xml:lang="zh-hans">查看条目</span><span lang="ko" xml:lang="ko">자료 보기</span><span lang="en" xml:lang="en">View record</span> →</a></p></li><li><p class="shl-year">1937.8.15</p><p lang="zh-hans" xml:lang="zh-hans">饶家驹在震旦大学设立第一国际难民收容所。</p><p lang="ko" xml:lang="ko">자키노 신부가 진단대학에 제1국제난민수용소를 세우다.</p><p lang="en" xml:lang="en">Father Jacquinot opens the First International Refugee Camp.</p><p><a href="../../item/93/index.html"><span lang="zh-hans" xml:lang="zh-hans">查看条目</span><span lang="ko" xml:lang="ko">자료 보기</span><span lang="en" xml:lang="en">View record</span> →</a></p></li><li><p class="shl-year">1937.8</p><p lang="zh-hans" xml:lang="zh-hans">上海话剧界组成救亡演剧队，奔赴各地宣传抗日。</p><p lang="ko" xml:lang="ko">상하이 연극계가 구국 연극대를 꾸려 각지로 항일 선전을 떠나다.</p><p lang="en" xml:lang="en">Shanghai's theatre world forms touring troupes for the resistance.</p><p><a href="../../item/770/index.html"><span lang="zh-hans" xml:lang="zh-hans">查看条目</span><span lang="ko" xml:lang="ko">자료 보기</span><span lang="en" xml:lang="en">View record</span> →</a></p></li><li><p class="shl-year">1937.8.23</p><p lang="zh-hans" xml:lang="zh-hans">日军在宝山小川沙河口登陆，罗泾一带平民惨遭屠杀。</p><p lang="ko" xml:lang="ko">일본군이 바오산 샤오촨사 하구에 상륙하고, 뤄징 일대 주민들이 학살당하다.</p><p lang="en" xml:lang="en">Japanese troops land at Xiaochuansha; civilians around Luojing are massacred.</p><p><a href="../../item/765/index.html"><span lang="zh-hans" xml:lang="zh-hans">查看条目</span><span lang="ko" xml:lang="ko">자료 보기</span><span lang="en" xml:lang="en">View record</span> →</a></p></li><li><p class="shl-year">1937.9.3</p><p lang="zh-hans" xml:lang="zh-hans">孩子剧团在难民收容所中成立。</p><p lang="ko" xml:lang="ko">난민 수용소에서 '어린이 극단'이 창립되다.</p><p lang="en" xml:lang="en">The Children's Troupe is founded in a refugee shelter.</p><p><a href="../../item/763/index.html"><span lang="zh-hans" xml:lang="zh-hans">查看条目</span><span lang="ko" xml:lang="ko">자료 보기</span><span lang="en" xml:lang="en">View record</span> →</a></p></li><li><p class="shl-year">1937.9.5</p><p lang="zh-hans" xml:lang="zh-hans">姚子青营据守宝山县城七昼夜，全营殉国。</p><p lang="ko" xml:lang="ko">야오쯔칭 대대가 바오산 현성을 이레 밤낮 지키다 전원 순국하다.</p><p lang="en" xml:lang="en">Yao Ziqing's battalion falls after holding Baoshan town for seven days.</p><p><a href="../../item/766/index.html"><span lang="zh-hans" xml:lang="zh-hans">查看条目</span><span lang="ko" xml:lang="ko">자료 보기</span><span lang="en" xml:lang="en">View record</span> →</a></p></li><li><p class="shl-year">1937.10.27–31</p><p lang="zh-hans" xml:lang="zh-hans">四行仓库保卫战：谢晋元率部坚守四昼夜。</p><p lang="ko" xml:lang="ko">사행창고 전투: 셰진위안의 부대가 나흘 밤낮을 버티다.</p><p lang="en" xml:lang="en">The defence of Sihang Warehouse: Xie Jinyuan's men hold out for four days.</p><p><a href="../../item/767/index.html"><span lang="zh-hans" xml:lang="zh-hans">查看条目</span><span lang="ko" xml:lang="ko">자료 보기</span><span lang="en" xml:lang="en">View record</span> →</a></p></li><li><p class="shl-year">1937.10.31</p><p lang="zh-hans" xml:lang="zh-hans">孤军撤入公共租界，被羁留于“孤军营”，直至 1941 年。</p><p lang="ko" xml:lang="ko">고군이 공동 조계로 철수해 '고군영'에 억류되다(1941년까지).</p><p lang="en" xml:lang="en">The battalion withdraws into the International Settlement and is interned until 1941.</p><p><a href="../../item/210/index.html"><span lang="zh-hans" xml:lang="zh-hans">查看条目</span><span lang="ko" xml:lang="ko">자료 보기</span><span lang="en" xml:lang="en">View record</span> →</a></p></li><li><p class="shl-year">1937.11.5</p><p lang="zh-hans" xml:lang="zh-hans">日军在金山卫登陆，守军百余人以寡敌众，壮烈牺牲。</p><p lang="ko" xml:lang="ko">일본군이 진산웨이에 상륙하고, 백여 명의 수비군이 중과부적으로 순국하다.</p><p lang="en" xml:lang="en">Japanese troops land at Jinshanwei; its hundred-odd defenders die fighting.</p><p><a href="../../item/762/index.html"><span lang="zh-hans" xml:lang="zh-hans">查看条目</span><span lang="ko" xml:lang="ko">자료 보기</span><span lang="en" xml:lang="en">View record</span> →</a></p></li><li><p class="shl-year">1937.11.9</p><p lang="zh-hans" xml:lang="zh-hans">南市难民区正式成立，此后保护了约 30 万平民。</p><p lang="ko" xml:lang="ko">난스 난민구가 정식으로 세워져, 이후 약 30만 명의 민간인을 보호하다.</p><p lang="en" xml:lang="en">The Nanshi Refugee Zone opens and goes on to shelter some 300,000 civilians.</p><p><a href="../../item/746/index.html"><span lang="zh-hans" xml:lang="zh-hans">查看条目</span><span lang="ko" xml:lang="ko">자료 보기</span><span lang="en" xml:lang="en">View record</span> →</a></p></li><li><p class="shl-year">1937 冬</p><p lang="zh-hans" xml:lang="zh-hans">难民收容所里开设扫盲与技能课程，炮火之后，生活仍在继续。</p><p lang="ko" xml:lang="ko">난민 수용소에서 글 깨치기와 기술 교육이 열리다. 포화 뒤에도 삶은 이어졌다.</p><p lang="en" xml:lang="en">Literacy and skills classes start in the shelters: after the shelling, life goes on.</p><p><a href="../../item/769/index.html"><span lang="zh-hans" xml:lang="zh-hans">查看条目</span><span lang="ko" xml:lang="ko">자료 보기</span><span lang="en" xml:lang="en">View record</span> →</a></p></li></ol></div><div class="block block-html" style=""><h3 lang="zh-hans" class="shl-section" xml:lang="zh-hans">十九份档案</h3><h3 lang="ko" class="shl-section" xml:lang="ko">열아홉 개의 기록철</h3><h3 lang="en" class="shl-section" xml:lang="en">Nineteen Files</h3><p class="shl-group-label"><span lang="zh-hans" xml:lang="zh-hans">战场与战斗</span><span lang="ko" xml:lang="ko">전장과 전투</span><span lang="en" xml:lang="en">Battlefields</span></p><div class="shl-dossiers"><div class="shl-dossier shl-dossier-battle shl-tilt-1"><p class="shl-dossier-no">No. 01 · 1937.08.13</p><p class="shl-dossier-stamp"><span lang="zh-hans" xml:lang="zh-hans">战场</span><span lang="ko" xml:lang="ko">전장</span><span lang="en" xml:lang="en">FRONT</span></p><p class="shl-dossier-name"><strong><span lang="zh-hans" xml:lang="zh-hans">“八一三”事变爆发地</span><span lang="ko" xml:lang="ko">8·13 사변 발발지</span><span lang="en" xml:lang="en">Where the August 13 Incident Began</span></strong></p><p lang="zh-hans" class="shl-dossier-text" xml:lang="zh-hans">1937 年 8 月 13 日，淞沪会战从这一带打响。</p><p lang="ko" class="shl-dossier-text" xml:lang="ko">1937년 8월 13일, 쑹후 전투가 이 일대에서 시작되었습니다.</p><p lang="en" class="shl-dossier-text" xml:lang="en">On 13 August 1937 the Battle of Shanghai broke out around here.</p><p class="shl-dossier-link"><a href="../../item/719/index.html"><span lang="zh-hans" xml:lang="zh-hans">调阅档案</span><span lang="ko" xml:lang="ko">기록 열람</span><span lang="en" xml:lang="en">Open the file</span> →</a></p></div><div class="shl-dossier shl-dossier-battle shl-tilt-2"><p class="shl-dossier-no">No. 02 · 1937.08</p><p class="shl-dossier-stamp"><span lang="zh-hans" xml:lang="zh-hans">战场</span><span lang="ko" xml:lang="ko">전장</span><span lang="en" xml:lang="en">FRONT</span></p><p class="shl-dossier-name"><strong><span lang="zh-hans" xml:lang="zh-hans">八字桥</span><span lang="ko" xml:lang="ko">바쯔차오</span><span lang="en" xml:lang="en">Bazi Bridge</span></strong></p><p lang="zh-hans" class="shl-dossier-text" xml:lang="zh-hans">1932 年与 1937 年两度激战之地（接口坐标有误，未标在地图上）。</p><p lang="ko" class="shl-dossier-text" xml:lang="ko">1932년과 1937년 두 차례 격전지 (API 좌표 오류로 지도에는 표시하지 않음).</p><p lang="en" class="shl-dossier-text" xml:lang="en">Fought over in 1932 and again in 1937 (API coordinates wrong, so not on the map).</p><p class="shl-dossier-link"><a href="../../item/721/index.html"><span lang="zh-hans" xml:lang="zh-hans">调阅档案</span><span lang="ko" xml:lang="ko">기록 열람</span><span lang="en" xml:lang="en">Open the file</span> →</a></p></div><div class="shl-dossier shl-dossier-battle shl-tilt-3"><p class="shl-dossier-no">No. 03 · 1937.10.27</p><p class="shl-dossier-stamp"><span lang="zh-hans" xml:lang="zh-hans">战场</span><span lang="ko" xml:lang="ko">전장</span><span lang="en" xml:lang="en">FRONT</span></p><span class="shl-dossier-photo"><img src="../../../../files/medium/36eb255fce5c0ca266515b7a695bd4194ebccadf.jpg" alt="" /></span><p class="shl-dossier-name"><strong><span lang="zh-hans" xml:lang="zh-hans">四行仓库</span><span lang="ko" xml:lang="ko">사행창고</span><span lang="en" xml:lang="en">Sihang Warehouse</span></strong></p><p lang="zh-hans" class="shl-dossier-text" xml:lang="zh-hans">1937 年 10 月，谢晋元率四百余人坚守四昼夜，掩护大部队撤退。</p><p lang="ko" class="shl-dossier-text" xml:lang="ko">1937년 10월, 셰진위안이 4백여 명을 이끌고 나흘 밤낮을 버티며 본대의 철수를 엄호했습니다.</p><p lang="en" class="shl-dossier-text" xml:lang="en">In October 1937 Xie Jinyuan and 400-odd men held out for four days to cover the retreat.</p><p class="shl-dossier-link"><a href="../../item/92/index.html"><span lang="zh-hans" xml:lang="zh-hans">调阅档案</span><span lang="ko" xml:lang="ko">기록 열람</span><span lang="en" xml:lang="en">Open the file</span> →</a></p></div><div class="shl-dossier shl-dossier-battle shl-tilt-0"><p class="shl-dossier-no">No. 04 · 1937.10.31</p><p class="shl-dossier-stamp"><span lang="zh-hans" xml:lang="zh-hans">战场</span><span lang="ko" xml:lang="ko">전장</span><span lang="en" xml:lang="en">FRONT</span></p><p class="shl-dossier-name"><strong><span lang="zh-hans" xml:lang="zh-hans">孤军营</span><span lang="ko" xml:lang="ko">고군영</span><span lang="en" xml:lang="en">The Lone Battalion's Camp</span></strong></p><p lang="zh-hans" class="shl-dossier-text" xml:lang="zh-hans">撤入租界的孤军在这里被羁留四年（1937—1941）。</p><p lang="ko" class="shl-dossier-text" xml:lang="ko">조계로 철수한 고군이 이곳에 4년간 억류되었습니다(1937–1941).</p><p lang="en" class="shl-dossier-text" xml:lang="en">The battalion was interned here for four years after entering the concession (1937–1941).</p><p class="shl-dossier-link"><a href="../../item/210/index.html"><span lang="zh-hans" xml:lang="zh-hans">调阅档案</span><span lang="ko" xml:lang="ko">기록 열람</span><span lang="en" xml:lang="en">Open the file</span> →</a></p></div><div class="shl-dossier shl-dossier-battle shl-tilt-1"><p class="shl-dossier-no">No. 05 · 1937.09.05</p><p class="shl-dossier-stamp"><span lang="zh-hans" xml:lang="zh-hans">战场</span><span lang="ko" xml:lang="ko">전장</span><span lang="en" xml:lang="en">FRONT</span></p><p class="shl-dossier-name"><strong><span lang="zh-hans" xml:lang="zh-hans">姚子青营牺牲处</span><span lang="ko" xml:lang="ko">야오쯔칭 대대 순국지</span><span lang="en" xml:lang="en">Where Yao Ziqing's Battalion Fell</span></strong></p><p lang="zh-hans" class="shl-dossier-text" xml:lang="zh-hans">1937 年 9 月，姚子青营据守宝山县城七昼夜，全营殉国。</p><p lang="ko" class="shl-dossier-text" xml:lang="ko">1937년 9월, 야오쯔칭 대대는 바오산 현성을 이레 밤낮 지키다 전원 순국했습니다.</p><p lang="en" class="shl-dossier-text" xml:lang="en">In September 1937 Yao Ziqing's battalion held Baoshan town for seven days and fell to the last man.</p><p class="shl-dossier-link"><a href="../../item/723/index.html"><span lang="zh-hans" xml:lang="zh-hans">调阅档案</span><span lang="ko" xml:lang="ko">기록 열람</span><span lang="en" xml:lang="en">Open the file</span> →</a></p></div><div class="shl-dossier shl-dossier-battle shl-tilt-2"><p class="shl-dossier-no">No. 06 · 1937.08.23</p><p class="shl-dossier-stamp"><span lang="zh-hans" xml:lang="zh-hans">战场</span><span lang="ko" xml:lang="ko">전장</span><span lang="en" xml:lang="en">FRONT</span></p><p class="shl-dossier-name"><strong><span lang="zh-hans" xml:lang="zh-hans">小川沙登陆地点</span><span lang="ko" xml:lang="ko">샤오촨사 상륙 지점</span><span lang="en" xml:lang="en">Xiaochuansha Landing Site</span></strong></p><p lang="zh-hans" class="shl-dossier-text" xml:lang="zh-hans">1937 年 8 月 23 日日军在此登陆，罗泾一带平民惨遭屠杀。</p><p lang="ko" class="shl-dossier-text" xml:lang="ko">1937년 8월 23일 일본군이 이곳에 상륙했고, 뤄징 일대 주민들이 학살당했습니다.</p><p lang="en" class="shl-dossier-text" xml:lang="en">Japanese troops landed here on 23 August 1937; civilians around Luojing were massacred.</p><p class="shl-dossier-link"><a href="../../item/727/index.html"><span lang="zh-hans" xml:lang="zh-hans">调阅档案</span><span lang="ko" xml:lang="ko">기록 열람</span><span lang="en" xml:lang="en">Open the file</span> →</a></p></div><div class="shl-dossier shl-dossier-battle shl-tilt-3"><p class="shl-dossier-no">No. 07 · 1937.08.23</p><p class="shl-dossier-stamp"><span lang="zh-hans" xml:lang="zh-hans">战场</span><span lang="ko" xml:lang="ko">전장</span><span lang="en" xml:lang="en">FRONT</span></p><p class="shl-dossier-name"><strong><span lang="zh-hans" xml:lang="zh-hans">罗店红十字纪念碑</span><span lang="ko" xml:lang="ko">뤄뎬 적십자 기념비</span><span lang="en" xml:lang="en">Luodian Red Cross Memorial</span></strong></p><p lang="zh-hans" class="shl-dossier-text" xml:lang="zh-hans">纪念为救护飞行员而遇害的红十字会救护队员。</p><p lang="ko" class="shl-dossier-text" xml:lang="ko">추락한 비행사를 구하다 희생된 적십자 구호대원들을 기리는 비.</p><p lang="en" class="shl-dossier-text" xml:lang="en">Remembers Red Cross rescuers killed while saving a downed pilot.</p><p class="shl-dossier-link"><a href="../../item/728/index.html"><span lang="zh-hans" xml:lang="zh-hans">调阅档案</span><span lang="ko" xml:lang="ko">기록 열람</span><span lang="en" xml:lang="en">Open the file</span> →</a></p></div><div class="shl-dossier shl-dossier-battle shl-tilt-0"><p class="shl-dossier-no">No. 08 · 1937</p><p class="shl-dossier-stamp"><span lang="zh-hans" xml:lang="zh-hans">战场</span><span lang="ko" xml:lang="ko">전장</span><span lang="en" xml:lang="en">FRONT</span></p><p class="shl-dossier-name"><strong><span lang="zh-hans" xml:lang="zh-hans">吴淞炮台遗址</span><span lang="ko" xml:lang="ko">우쑹 포대 유적</span><span lang="en" xml:lang="en">Wusong Fort Site</span></strong></p><p lang="zh-hans" class="shl-dossier-text" xml:lang="zh-hans">扼守吴淞口的炮台，1932 年遭日军轰炸，1937 年战火再次蔓延到这一带。</p><p lang="ko" class="shl-dossier-text" xml:lang="ko">우쑹커우를 지키던 포대. 1932년 일본군의 폭격을 받았고, 1937년 전화가 다시 이 일대를 덮쳤습니다.</p><p lang="en" class="shl-dossier-text" xml:lang="en">The fort guarding the Wusong mouth, bombed in 1932; in 1937 the fighting reached this area again.</p><p class="shl-dossier-link"><a href="../../item/733/index.html"><span lang="zh-hans" xml:lang="zh-hans">调阅档案</span><span lang="ko" xml:lang="ko">기록 열람</span><span lang="en" xml:lang="en">Open the file</span> →</a></p></div><div class="shl-dossier shl-dossier-battle shl-tilt-1"><p class="shl-dossier-no">No. 09 · 1937.08</p><p class="shl-dossier-stamp"><span lang="zh-hans" xml:lang="zh-hans">战场</span><span lang="ko" xml:lang="ko">전장</span><span lang="en" xml:lang="en">FRONT</span></p><p class="shl-dossier-name"><strong><span lang="zh-hans" xml:lang="zh-hans">上海公共体育场旧址</span><span lang="ko" xml:lang="ko">상하이 공공체육장 옛터</span><span lang="en" xml:lang="en">Former Shanghai Public Stadium</span></strong></p><p lang="zh-hans" class="shl-dossier-text" xml:lang="zh-hans">上海最早由国人自建的公共体育场，1937 年被日军炸成废墟。</p><p lang="ko" class="shl-dossier-text" xml:lang="ko">중국인이 세운 상하이 최초의 공공체육장으로, 1937년 일본군의 폭격으로 폐허가 되었습니다.</p><p lang="en" class="shl-dossier-text" xml:lang="en">Shanghai's first stadium built by the Chinese themselves, bombed into ruins in 1937.</p><p class="shl-dossier-link"><a href="../../item/181/index.html"><span lang="zh-hans" xml:lang="zh-hans">调阅档案</span><span lang="ko" xml:lang="ko">기록 열람</span><span lang="en" xml:lang="en">Open the file</span> →</a></p></div><div class="shl-dossier shl-dossier-battle shl-tilt-2"><p class="shl-dossier-no">No. 10 · 1937.11.07</p><p class="shl-dossier-stamp"><span lang="zh-hans" xml:lang="zh-hans">战场</span><span lang="ko" xml:lang="ko">전장</span><span lang="en" xml:lang="en">FRONT</span></p><p class="shl-dossier-name"><strong><span lang="zh-hans" xml:lang="zh-hans">第八集团军司令部旧址</span><span lang="ko" xml:lang="ko">제8집단군 사령부 옛터</span><span lang="en" xml:lang="en">Former HQ of the 8th Army Group</span></strong></p><p lang="zh-hans" class="shl-dossier-text" xml:lang="zh-hans">1937 年驻防浦东、浦南时的司令部，11 月奉命撤离。</p><p lang="ko" class="shl-dossier-text" xml:lang="ko">1937년 푸둥·푸난을 지키던 사령부로, 11월 명령에 따라 철수했습니다.</p><p lang="en" class="shl-dossier-text" xml:lang="en">Headquarters while defending Pudong and the south bank in 1937; withdrawn in November.</p><p class="shl-dossier-link"><a href="../../item/745/index.html"><span lang="zh-hans" xml:lang="zh-hans">调阅档案</span><span lang="ko" xml:lang="ko">기록 열람</span><span lang="en" xml:lang="en">Open the file</span> →</a></p></div></div><p class="shl-group-label"><span lang="zh-hans" xml:lang="zh-hans">难民救护</span><span lang="ko" xml:lang="ko">난민 구호</span><span lang="en" xml:lang="en">Refugee Relief</span></p><div class="shl-dossiers"><div class="shl-dossier shl-dossier-refugee shl-tilt-3"><p class="shl-dossier-no">No. 11 · 1937.11.09</p><p class="shl-dossier-stamp"><span lang="zh-hans" xml:lang="zh-hans">救护</span><span lang="ko" xml:lang="ko">구호</span><span lang="en" xml:lang="en">RELIEF</span></p><p class="shl-dossier-name"><strong><span lang="zh-hans" xml:lang="zh-hans">南市难民区</span><span lang="ko" xml:lang="ko">난스 난민구</span><span lang="en" xml:lang="en">Nanshi Refugee Zone</span></strong></p><p lang="zh-hans" class="shl-dossier-text" xml:lang="zh-hans">饶家驹倡设的安全区，1937 年 11 月至 1940 年 6 月保护了约 30 万平民。</p><p lang="ko" class="shl-dossier-text" xml:lang="ko">자키노 신부가 제안한 안전구로, 1937년 11월부터 1940년 6월까지 약 30만 명의 민간인을 보호했습니다.</p><p lang="en" class="shl-dossier-text" xml:lang="en">The safety zone proposed by Father Jacquinot, which sheltered some 300,000 civilians, 1937–1940.</p><p class="shl-dossier-link"><a href="../../item/746/index.html"><span lang="zh-hans" xml:lang="zh-hans">调阅档案</span><span lang="ko" xml:lang="ko">기록 열람</span><span lang="en" xml:lang="en">Open the file</span> →</a></p></div><div class="shl-dossier shl-dossier-refugee shl-tilt-0"><p class="shl-dossier-no">No. 12 · 1937.08.15</p><p class="shl-dossier-stamp"><span lang="zh-hans" xml:lang="zh-hans">救护</span><span lang="ko" xml:lang="ko">구호</span><span lang="en" xml:lang="en">RELIEF</span></p><p class="shl-dossier-name"><strong><span lang="zh-hans" xml:lang="zh-hans">第一国际难民收容所</span><span lang="ko" xml:lang="ko">제1국제난민수용소</span><span lang="en" xml:lang="en">First International Refugee Camp</span></strong></p><p lang="zh-hans" class="shl-dossier-text" xml:lang="zh-hans">1937 年 8 月 15 日，饶家驹在震旦大学校园内设立。</p><p lang="ko" class="shl-dossier-text" xml:lang="ko">1937년 8월 15일, 자키노 신부가 진단대학 캠퍼스에 세웠습니다.</p><p lang="en" class="shl-dossier-text" xml:lang="en">Set up by Father Jacquinot on the Aurora University campus on 15 August 1937.</p><p class="shl-dossier-link"><a href="../../item/93/index.html"><span lang="zh-hans" xml:lang="zh-hans">调阅档案</span><span lang="ko" xml:lang="ko">기록 열람</span><span lang="en" xml:lang="en">Open the file</span> →</a></p></div><div class="shl-dossier shl-dossier-refugee shl-tilt-1"><p class="shl-dossier-no">No. 13 · 1938.02</p><p class="shl-dossier-stamp"><span lang="zh-hans" xml:lang="zh-hans">救护</span><span lang="ko" xml:lang="ko">구호</span><span lang="en" xml:lang="en">RELIEF</span></p><p class="shl-dossier-name"><strong><span lang="zh-hans" xml:lang="zh-hans">佛教净业妇孺难民收容所</span><span lang="ko" xml:lang="ko">불교 정업 부녀·아동 난민 수용소</span><span lang="en" xml:lang="en">Buddhist Jingye Shelter</span></strong></p><p lang="zh-hans" class="shl-dossier-text" xml:lang="zh-hans">1938 年由佛教团体设立、赵朴初主持，收容妇孺难民。</p><p lang="ko" class="shl-dossier-text" xml:lang="ko">1938년 불교 단체가 세우고 자오푸추가 이끈, 여성·아동 난민 수용소.</p><p lang="en" class="shl-dossier-text" xml:lang="en">Opened in 1938 by a Buddhist society under Zhao Puchu for refugee women and children.</p><p class="shl-dossier-link"><a href="../../item/189/index.html"><span lang="zh-hans" xml:lang="zh-hans">调阅档案</span><span lang="ko" xml:lang="ko">기록 열람</span><span lang="en" xml:lang="en">Open the file</span> →</a></p></div><div class="shl-dossier shl-dossier-refugee shl-tilt-2"><p class="shl-dossier-no">No. 14 · 1937.08</p><p class="shl-dossier-stamp"><span lang="zh-hans" xml:lang="zh-hans">救护</span><span lang="ko" xml:lang="ko">구호</span><span lang="en" xml:lang="en">RELIEF</span></p><p class="shl-dossier-name"><strong><span lang="zh-hans" xml:lang="zh-hans">华员总会难民收容所</span><span lang="ko" xml:lang="ko">화원총회 난민 수용소</span><span lang="en" xml:lang="en">Chinese Staff Club Refugee Shelter</span></strong></p><p lang="zh-hans" class="shl-dossier-text" xml:lang="zh-hans">“八一三”后由爱国团体“蚁社”等合办。</p><p lang="ko" class="shl-dossier-text" xml:lang="ko">8·13 이후 애국 단체 '의사(蟻社)' 등이 함께 운영했습니다.</p><p lang="en" class="shl-dossier-text" xml:lang="en">Run after August 13 by the patriotic Ant Society and partners.</p><p class="shl-dossier-link"><a href="../../item/228/index.html"><span lang="zh-hans" xml:lang="zh-hans">调阅档案</span><span lang="ko" xml:lang="ko">기록 열람</span><span lang="en" xml:lang="en">Open the file</span> →</a></p></div><div class="shl-dossier shl-dossier-refugee shl-tilt-3"><p class="shl-dossier-no">No. 15 · 1937</p><p class="shl-dossier-stamp"><span lang="zh-hans" xml:lang="zh-hans">救护</span><span lang="ko" xml:lang="ko">구호</span><span lang="en" xml:lang="en">RELIEF</span></p><p class="shl-dossier-name"><strong><span lang="zh-hans" xml:lang="zh-hans">大慈收容所</span><span lang="ko" xml:lang="ko">대자 수용소</span><span lang="en" xml:lang="en">Daci Refugee Shelter</span></strong></p><p lang="zh-hans" class="shl-dossier-text" xml:lang="zh-hans">救济战区难民委员会设立的收容所，也是抗日宣传的据点。</p><p lang="ko" class="shl-dossier-text" xml:lang="ko">전구 난민 구제위원회가 세운 수용소로, 항일 선전의 거점이기도 했습니다.</p><p lang="en" class="shl-dossier-text" xml:lang="en">A shelter of the War Zone Refugee Relief Committee, and a base for resistance propaganda.</p><p class="shl-dossier-link"><a href="../../item/748/index.html"><span lang="zh-hans" xml:lang="zh-hans">调阅档案</span><span lang="ko" xml:lang="ko">기록 열람</span><span lang="en" xml:lang="en">Open the file</span> →</a></p></div></div><p class="shl-group-label"><span lang="zh-hans" xml:lang="zh-hans">后方与支援</span><span lang="ko" xml:lang="ko">후방과 지원</span><span lang="en" xml:lang="en">Behind the Lines</span></p><div class="shl-dossiers"><div class="shl-dossier shl-dossier-support shl-tilt-0"><p class="shl-dossier-no">No. 16 · 1937.09.03</p><p class="shl-dossier-stamp"><span lang="zh-hans" xml:lang="zh-hans">后援</span><span lang="ko" xml:lang="ko">후원</span><span lang="en" xml:lang="en">SUPPORT</span></p><p class="shl-dossier-name"><strong><span lang="zh-hans" xml:lang="zh-hans">“孩子剧团”成立地</span><span lang="ko" xml:lang="ko">'어린이 극단' 창립지</span><span lang="en" xml:lang="en">Birthplace of the Children's Troupe</span></strong></p><p lang="zh-hans" class="shl-dossier-text" xml:lang="zh-hans">1937 年 9 月 3 日，22 名失去家庭的少年儿童在此组成剧团。</p><p lang="ko" class="shl-dossier-text" xml:lang="ko">1937년 9월 3일, 가족을 잃은 아이들 22명이 이곳에서 극단을 꾸렸습니다.</p><p lang="en" class="shl-dossier-text" xml:lang="en">On 3 September 1937, 22 children who had lost their homes formed a troupe here.</p><p class="shl-dossier-link"><a href="../../item/750/index.html"><span lang="zh-hans" xml:lang="zh-hans">调阅档案</span><span lang="ko" xml:lang="ko">기록 열람</span><span lang="en" xml:lang="en">Open the file</span> →</a></p></div><div class="shl-dossier shl-dossier-support shl-tilt-1"><p class="shl-dossier-no">No. 17 · 1937.08.09</p><p class="shl-dossier-stamp"><span lang="zh-hans" xml:lang="zh-hans">后援</span><span lang="ko" xml:lang="ko">후원</span><span lang="en" xml:lang="en">SUPPORT</span></p><p class="shl-dossier-name"><strong><span lang="zh-hans" xml:lang="zh-hans">国民战时服务团</span><span lang="ko" xml:lang="ko">국민 전시 복무단</span><span lang="en" xml:lang="en">National Wartime Service Corps</span></strong></p><p lang="zh-hans" class="shl-dossier-text" xml:lang="zh-hans">1937 年 8 月由失业工人组成，最多时达 3000 余人。</p><p lang="ko" class="shl-dossier-text" xml:lang="ko">1937년 8월 실직 노동자들이 결성했으며, 많을 때는 3천여 명에 달했습니다.</p><p lang="en" class="shl-dossier-text" xml:lang="en">Formed by unemployed workers in August 1937; at its height over 3,000 strong.</p><p class="shl-dossier-link"><a href="../../item/754/index.html"><span lang="zh-hans" xml:lang="zh-hans">调阅档案</span><span lang="ko" xml:lang="ko">기록 열람</span><span lang="en" xml:lang="en">Open the file</span> →</a></p></div><div class="shl-dossier shl-dossier-support shl-tilt-2"><p class="shl-dossier-no">No. 18 · 1937.07.22</p><p class="shl-dossier-stamp"><span lang="zh-hans" xml:lang="zh-hans">后援</span><span lang="ko" xml:lang="ko">후원</span><span lang="en" xml:lang="en">SUPPORT</span></p><p class="shl-dossier-name"><strong><span lang="zh-hans" xml:lang="zh-hans">中国妇女抗敌后援会</span><span lang="ko" xml:lang="ko">중국 여성 항적 후원회</span><span lang="en" xml:lang="en">Chinese Women's War Relief Association</span></strong></p><p lang="zh-hans" class="shl-dossier-text" xml:lang="zh-hans">何香凝等发起的妇女救亡团体，1937 年 7 月成立。</p><p lang="ko" class="shl-dossier-text" xml:lang="ko">허샹닝 등이 발기한 여성 구국 단체로, 1937년 7월에 창립했습니다.</p><p lang="en" class="shl-dossier-text" xml:lang="en">A women's relief group founded by He Xiangning and others in July 1937.</p><p class="shl-dossier-link"><a href="../../item/758/index.html"><span lang="zh-hans" xml:lang="zh-hans">调阅档案</span><span lang="ko" xml:lang="ko">기록 열람</span><span lang="en" xml:lang="en">Open the file</span> →</a></p></div></div><p class="shl-group-label"><span lang="zh-hans" xml:lang="zh-hans">纪念</span><span lang="ko" xml:lang="ko">기념</span><span lang="en" xml:lang="en">Remembrance</span></p><div class="shl-dossiers"><div class="shl-dossier shl-dossier-memorial shl-tilt-3"><p class="shl-dossier-no">No. 19 · 2000</p><p class="shl-dossier-stamp"><span lang="zh-hans" xml:lang="zh-hans">纪念</span><span lang="ko" xml:lang="ko">기념</span><span lang="en" xml:lang="en">MEMORIAL</span></p><p class="shl-dossier-name"><strong><span lang="zh-hans" xml:lang="zh-hans">上海淞沪抗战纪念馆</span><span lang="ko" xml:lang="ko">상하이 쑹후 항전 기념관</span><span lang="en" xml:lang="en">Songhu Resistance Memorial Hall</span></strong></p><p lang="zh-hans" class="shl-dossier-text" xml:lang="zh-hans">全面反映两次淞沪抗战的专题纪念馆，2000 年开馆。</p><p lang="ko" class="shl-dossier-text" xml:lang="ko">두 차례의 쑹후 항전을 다룬 기념관으로, 2000년에 개관했습니다.</p><p lang="en" class="shl-dossier-text" xml:lang="en">A memorial hall on both battles for Shanghai, opened in 2000.</p><p class="shl-dossier-link"><a href="../../item/761/index.html"><span lang="zh-hans" xml:lang="zh-hans">调阅档案</span><span lang="ko" xml:lang="ko">기록 열람</span><span lang="en" xml:lang="en">Open the file</span> →</a></p></div></div></div><div class="block block-html" style=""><h3 lang="zh-hans" class="shl-section" xml:lang="zh-hans">在地图上寻访</h3><h3 lang="ko" class="shl-section" xml:lang="ko">지도에서 찾아가기</h3><h3 lang="en" class="shl-section" xml:lang="en">Find Them on the Map</h3></div><div class="block block-mappingMapQuery" style=""><div class="mapping-block">
+
+    
+    <div class="mapping-map" style="height:500px;"
+        data-data="{&quot;basemap_provider&quot;:&quot;Esri.WorldGrayCanvas&quot;,&quot;min_zoom&quot;:null,&quot;max_zoom&quot;:null,&quot;scroll_wheel_zoom&quot;:&quot;click&quot;,&quot;bounds&quot;:&quot;121.3143,30.8508,121.5242,31.5553&quot;,&quot;overlay_mode&quot;:&quot;&quot;,&quot;overlays&quot;:[],&quot;timeline&quot;:{&quot;title_headline&quot;:null,&quot;title_text&quot;:null,&quot;fly_to&quot;:null,&quot;show_contemporaneous&quot;:null,&quot;timeline_theme&quot;:null,&quot;timenav_position&quot;:null,&quot;data_type_properties&quot;:null},&quot;query&quot;:&quot;item_set_id=12&amp;resource_class_id=32&amp;property%5B0%5D%5Bproperty%5D=3&amp;property%5B0%5D%5Btype%5D=eq&amp;property%5B0%5D%5Btext%5D=%E6%B7%9E%E6%B2%AA%E4%BC%9A%E6%88%98&quot;}"
+        data-disable-clustering="0"
+        data-basemap-provider=""
+        data-features-url="/s/shanghaihistory/mapping/index/get-features"
+        data-feature-popup-content-url="/s/shanghaihistory/mapping/index/get-feature-popup-content"
+        data-items-query="{&quot;item_set_id&quot;:&quot;12&quot;,&quot;resource_class_id&quot;:&quot;32&quot;,&quot;property&quot;:[{&quot;property&quot;:&quot;3&quot;,&quot;type&quot;:&quot;eq&quot;,&quot;text&quot;:&quot;\u6dde\u6caa\u4f1a\u6218&quot;}]}"
+        data-features-query="[]">
+    </div>
+
+</div>
+</div><div class="block block-html" style=""><div class="shl-callouts shl-list"><div class="shl-callout shl-auto"><a href="../../item/719/index.html"><strong>“八一三”事变爆发地遗址</strong><span class="shl-callout-note">静安 · 宝山路东宝兴路路口</span></a></div><div class="shl-callout shl-auto"><a href="../../item/721/index.html"><strong>八字桥抗战纪念地遗址</strong><span class="shl-callout-note">虹口 · 水电路、柳营路、同心路交界处</span></a></div><div class="shl-callout shl-auto"><a href="../../item/92/index.html"><strong>四行仓库抗日纪念地</strong><span class="shl-callout-note">静安 · 光复路1号</span></a></div><div class="shl-callout shl-auto"><a href="../../item/210/index.html"><strong>孤军营遗址</strong><span class="shl-callout-note">静安 · 余姚路321弄一带</span></a></div><div class="shl-callout shl-auto"><a href="../../item/723/index.html"><strong>姚子青营抗日牺牲处</strong><span class="shl-callout-note">宝山 · 友谊路1号（上海淞沪抗战纪念公园内）</span></a></div><div class="shl-callout shl-auto"><a href="../../item/727/index.html"><strong>侵华日军小川沙登陆地点</strong><span class="shl-callout-note">宝山 · 罗泾镇川纪路158号（罗泾工业园开源物流公司）</span></a></div><div class="shl-callout shl-auto"><a href="../../item/728/index.html"><strong>罗店红十字纪念碑</strong><span class="shl-callout-note">宝山 · 罗店镇罗太路352弄15号（现陈伯吹中学内）</span></a></div><div class="shl-callout shl-auto"><a href="../../item/733/index.html"><strong>吴淞炮台遗址</strong><span class="shl-callout-note">宝山 · 吴淞街道海江新村居委塘后支路27号内</span></a></div><div class="shl-callout shl-auto"><a href="../../item/181/index.html"><strong>上海公共体育场旧址</strong><span class="shl-callout-note">黄浦 · 方斜路515号</span></a></div><div class="shl-callout shl-auto"><a href="../../item/745/index.html"><strong>抗日第八集团军司令部旧址</strong><span class="shl-callout-note">奉贤 · 南桥镇新建中路558号</span></a></div><div class="shl-callout shl-auto"><a href="../../item/746/index.html"><strong>南市难民区</strong><span class="shl-callout-note">黄浦 · 人民路方浜中路范围内</span></a></div><div class="shl-callout shl-auto"><a href="../../item/93/index.html"><strong>第一国际难民收容所旧址</strong><span class="shl-callout-note">黄浦 · 重庆南路227号</span></a></div><div class="shl-callout shl-auto"><a href="../../item/189/index.html"><strong>佛教净业妇孺难民收容所遗址</strong><span class="shl-callout-note">静安 · 常德路</span></a></div><div class="shl-callout shl-auto"><a href="../../item/228/index.html"><strong>上海工部局华员总会难民收容所遗址</strong><span class="shl-callout-note">静安 · 石门二路</span></a></div><div class="shl-callout shl-auto"><a href="../../item/748/index.html"><strong>救济战区难民委员会大慈收容所遗址</strong><span class="shl-callout-note">黄浦 · 宁波路浙江路</span></a></div><div class="shl-callout shl-auto"><a href="../../item/750/index.html"><strong>“孩子剧团”成立地遗址</strong><span class="shl-callout-note">黄浦 · 淮海中路嵩山路路口</span></a></div><div class="shl-callout shl-auto"><a href="../../item/754/index.html"><strong>国民战时服务团遗址</strong><span class="shl-callout-note">静安 · 余姚路</span></a></div><div class="shl-callout shl-auto"><a href="../../item/758/index.html"><strong>中国妇女抗敌后援会旧址</strong><span class="shl-callout-note">黄浦 · 复兴中路553弄8号</span></a></div><div class="shl-callout shl-auto"><a href="../../item/761/index.html"><strong>上海淞沪抗战纪念馆</strong><span class="shl-callout-note">宝山 · 友谊路1号（上海淞沪抗战纪念公园内）</span></a></div></div></div><div class="block block-html" style=""><div class="callout shl-note"><p lang="zh-hans" xml:lang="zh-hans"><strong>后记</strong>　1937 年 11 月，中国军队撤出上海，租界成为“孤岛”。南市难民区一直维持到 1940 年，孤军营里的官兵直到 1941 年才走出铁丝网。今天，宝山的纪念馆与苏州河边修复的四行仓库，把这段历史留给了后来的人。</p><p lang="ko" xml:lang="ko"><strong>맺으며</strong>　1937년 11월 중국군이 상하이에서 철수하자 조계는 '고도(孤島)'가 되었습니다. 난스 난민구는 1940년까지 유지되었고, 고군영의 장병들은 1941년에야 철조망을 벗어났습니다. 오늘날 바오산의 기념관과 쑤저우강변에 복원된 사행창고가 이 역사를 다음 세대에 전하고 있습니다.</p><p lang="en" xml:lang="en"><strong>Afterword</strong>　In November 1937 the Chinese army withdrew and the concessions became a “solitary island”. The Nanshi Refugee Zone lasted until 1940; the interned battalion left its barbed wire only in 1941. Today the memorial hall in Baoshan and the restored Sihang Warehouse on Suzhou Creek hand this history on.</p></div></div></div></div>
+<div class="site-page-pagination">
+    <a href="../wukang/index.html">Prev</a>    <a href="../korea-special/index.html">Next</a></div>
+            </div>
+            <footer>
+                                    <div class="shl-footer">
+    <div class="shl-footer-grid">
+        <div class="shl-footer-about">
+            <p class="shl-footer-name"><span lang="zh-Hans">上海历史资料</span><span lang="ko">상하이 역사자료</span><span lang="en">Shanghai History Archive</span></p>
+            <p><span lang="zh-Hans">上海图书馆开放数据里的老建筑与历史事件，以中文、韩文、英文三种语言呈现。</span><span lang="ko">상하이도서관 오픈 데이터 속 옛 건축과 역사적 사건을 중국어·한국어·영어로 소개합니다.</span><span lang="en">Old buildings and historical events from the Shanghai Library open data, in Chinese, Korean and English.</span></p>
+        </div>
+        <nav class="shl-footer-nav" aria-label="Footer">
+            <p class="shl-footer-h"><span lang="zh-Hans">浏览</span><span lang="ko">둘러보기</span><span lang="en">Explore</span></p>
+            <ul class="shl-footer-links">
+    <li>
+        <a href="../shanghai-buildings-map/index.html">建筑地图 · 건축 지도 · Architecture Map</a>
+    </li>
+    <li>
+        <a href="../../item/q-f492423a13/index.html">资料库 · 자료실 · The Archive</a>
+    </li>
+    <li class="active">
+        <a href="../specials/index.html">特别专题 · 특별 기획 · Special Features</a>
+    </li>
+    <li>
+        <a href="../gallery/index.html">光影长廊 · 빛의 회랑 · Gallery of Light</a>
+    </li>
+    <li>
+        <a href="../contact/index.html">联系我们 · 연락처 · Contact Us</a>
+    </li>
+</ul>        </nav>
+        <div class="shl-footer-source">
+            <p class="shl-footer-h"><span lang="zh-Hans">数据与图片</span><span lang="ko">자료와 사진</span><span lang="en">Data &amp; images</span></p>
+            <p><span lang="zh-Hans">资料来源：上海图书馆开放数据平台。</span><span lang="ko">자료 출처: 상하이도서관 오픈 데이터 플랫폼.</span><span lang="en">Data: Shanghai Library Open Data Platform.</span></p>
+            <p><span lang="zh-Hans">照片的作者与许可写在各自的建筑页面上。</span><span lang="ko">사진의 저작자와 라이선스는 각 건축 페이지에 있습니다.</span><span lang="en">Photo credits and licences are given on each building page.</span></p>
+                    </div>
+    </div>
+    <p class="shl-footer-base">© 2026 <span lang="zh-Hans">上海历史资料</span><span lang="ko">상하이 역사자료</span><span lang="en">Shanghai History Archive</span> · Omeka S</p>
+</div>
+                            </footer>
+        </div>
+        <script>
+          $(document).foundation();
+        </script>
+    </body>
+</html>

@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/349", "@type": "o-module-mapping:Feature", "o:id": 349, "o:item": {"@id": "http://localhost:8080/api/items/502", "o:id": 502}, "o:media": null, "o:label": "下塘街13弄水桥", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [120.9156673, 31.0358531]}]

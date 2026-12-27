@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/467", "@type": "o-module-mapping:Feature", "o:id": 467, "o:item": {"@id": "http://localhost:8080/api/items/554", "o:id": 554}, "o:media": null, "o:label": "西井街79号水桥", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.0490117, 31.1147119]}]

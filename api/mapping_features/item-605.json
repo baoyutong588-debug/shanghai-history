@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/507", "@type": "o-module-mapping:Feature", "o:id": 507, "o:item": {"@id": "http://localhost:8080/api/items/605", "o:id": 605}, "o:media": null, "o:label": "蜜丰绒线厂", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.5500105, 31.2763719]}]

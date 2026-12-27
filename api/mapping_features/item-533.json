@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/380", "@type": "o-module-mapping:Feature", "o:id": 380, "o:item": {"@id": "http://localhost:8080/api/items/533", "o:id": 533}, "o:media": null, "o:label": "市三女中", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.4252962, 31.2243139]}]

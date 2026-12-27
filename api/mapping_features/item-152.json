@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/432", "@type": "o-module-mapping:Feature", "o:id": 432, "o:item": {"@id": "http://localhost:8080/api/items/152", "o:id": 152}, "o:media": null, "o:label": "时代出版社", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.4791445, 31.2390558]}]

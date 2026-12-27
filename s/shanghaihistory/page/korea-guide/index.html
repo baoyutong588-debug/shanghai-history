@@ -1,0 +1,295 @@
+<!DOCTYPE html><html lang="en-US">    <head>
+        <meta charset="utf-8">
+<meta name="viewport" content="width&#x3D;device-width,&#x20;initial-scale&#x3D;1">
+<meta name="description" content="&#x4E0A;&#x6D77;&#x56FE;&#x4E66;&#x9986;&#x5F00;&#x653E;&#x6570;&#x636E;&#x91CC;&#x7684;&#x8001;&#x5EFA;&#x7B51;&#x4E0E;&#x5386;&#x53F2;&#x4E8B;&#x4EF6;&#xFF1A;&#x5EFA;&#x7B51;&#x5730;&#x56FE;&#x3001;&#x8D44;&#x6599;&#x5E93;&#x4E0E;&#x7279;&#x522B;&#x4E13;&#x9898;&#x3002;&#xC911;&#xAD6D;&#xC5B4;&#xB7;&#xD55C;&#xAD6D;&#xC5B4;&#xB7;English.">
+<meta property="og&#x3A;site_name" content="&#x4E0A;&#x6D77;&#x5386;&#x53F2;&#x8D44;&#x6599;&#x20;&#xB7;&#x20;&#xC0C1;&#xD558;&#xC774;&#x20;&#xC5ED;&#xC0AC;&#xC790;&#xB8CC;&#x20;&#xB7;&#x20;Shanghai&#x20;History&#x20;Archive">
+<meta property="og&#x3A;description" content="&#x4E0A;&#x6D77;&#x56FE;&#x4E66;&#x9986;&#x5F00;&#x653E;&#x6570;&#x636E;&#x91CC;&#x7684;&#x8001;&#x5EFA;&#x7B51;&#x4E0E;&#x5386;&#x53F2;&#x4E8B;&#x4EF6;&#x20;&#xB7;&#x20;&#xC0C1;&#xD558;&#xC774;&#xC758;&#x20;&#xC61B;&#x20;&#xAC74;&#xCD95;&#xACFC;&#x20;&#xC5ED;&#xC0AC;&#x20;&#xB7;&#x20;Old&#x20;buildings&#x20;and&#x20;history&#x20;of&#x20;Shanghai">        <title>寻访攻略 · 찾아가는 길 · Visiting Guide · 상하이 역사자료</title>        <link href="../../../../application/asset/css/iconfonts.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../application/asset/css/page-blocks.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../modules/Mapping/asset/vendor/leaflet/dist/leaflet.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../modules/Mapping/asset/vendor/leaflet.markercluster/dist/MarkerCluster.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../modules/Mapping/asset/vendor/leaflet.markercluster/dist/MarkerCluster.Default.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../modules/Mapping/asset/vendor/leaflet-groupedlayercontrol/dist/leaflet.groupedlayercontrol.min.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../modules/Mapping/asset/vendor/leaflet.fullscreen/Control.FullScreen.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../modules/Mapping/asset/css/mapping.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../themes/foundation/asset/css/seafoam.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../themes/foundation/asset/css/lang-toggle.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../themes/foundation/asset/css/shl-fonts.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../themes/foundation/asset/css/shl-style.css" media="screen" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../themes/foundation/asset/css/shl-print.css" media="print" rel="stylesheet" type="text&#x2F;css">
+<link href="../../../../themes/foundation/asset/img/shl-favicon.svg" rel="icon" type="image&#x2F;svg&#x2B;xml">                <script  src="https&#x3A;&#x2F;&#x2F;code.jquery.com&#x2F;jquery-3.7.1.min.js"></script><script src="../../../../static-shim.js"></script>
+<script  src="../../../../themes/foundation/asset/vendor/foundation/foundation.min.js"></script>
+<script  src="../../../../application/asset/js/global.js"></script>
+<script  src="../../../../themes/foundation/asset/js/omeka-foundation.js"></script>
+<script  src="../../../../modules/Mapping/asset/vendor/leaflet/dist/leaflet.js"></script>
+<script  src="../../../../modules/Mapping/asset/vendor/leaflet.markercluster/dist/leaflet.markercluster-src.js"></script>
+<script  src="../../../../modules/Mapping/asset/vendor/leaflet-providers/leaflet-providers.js"></script>
+<script  src="../../../../modules/Mapping/asset/js/mapping-basemap.js"></script>
+<script >
+    //<!--
+    MappingBasemap.credentials.CartoDB.apikey = "";
+MappingBasemap.credentials.MapBox.accessToken = "";
+    //-->
+</script>
+<script  src="../../../../modules/Mapping/asset/vendor/leaflet-groupedlayercontrol/dist/leaflet.groupedlayercontrol.min.js"></script>
+<script  src="../../../../modules/Mapping/asset/vendor/leaflet.fullscreen/Control.FullScreen.js"></script>
+<script  src="../../../../modules/Mapping/asset/vendor/Leaflet.Deflate/dist/L.Deflate.js"></script>
+<script  src="../../../../modules/Mapping/asset/vendor/@allmaps/leaflet/dist/bundled/allmaps-leaflet-1.9.umd.js"></script>
+<script  src="../../../../modules/Mapping/asset/vendor/@alcalin/leaflet-tilelayer-wmts/dist/leaflet.tilelayer.wmts.min.js"></script>
+<script  src="../../../../modules/Mapping/asset/js/MappingModule.js"></script>
+<script  src="../../../../modules/Mapping/asset/js/control.opacity.js"></script>
+<script  src="../../../../modules/Mapping/asset/js/control.fit-bounds.js"></script>
+<script  src="../../../../modules/Mapping/asset/js/control.group-select.js"></script>
+<script  src="../../../../modules/Mapping/asset/js/control.group-item-features.js"></script>
+<script  src="../../../../modules/Mapping/asset/js/mapping-block.js"></script>
+<script  src="../../../../themes/foundation/asset/js/lang-toggle.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-map-callouts.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-carousel.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-filter.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-reco.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-walk.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-print.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-copy.js"></script>
+<script  src="../../../../themes/foundation/asset/js/shl-item.js"></script>
+<script >
+    //<!--
+    
+Omeka.jsTranslate = function(str) {
+    var jsTranslations = {"Something went wrong":"Something went wrong","Make private":"Make private","Make public":"Make public","Expand":"Expand","Collapse":"Collapse","You have unsaved changes.":"You have unsaved changes.","Restore item set":"Restore item set","Close icon set":"Close icon set","Open icon set":"Open icon set","[Untitled]":"[Untitled]","Failed loading resource template from API":"Failed loading resource template from API","Restore property":"Restore property","There are no available pages.":"There are no available pages.","Please enter a valid language tag":"Please enter a valid language tag","Title":"Title","Description":"Description","Unknown block layout":"Unknown block layout","Required field must be completed":"Required field must be completed","Select a group":"Select a group","Return to groups":"Return to groups"};
+    return (str in jsTranslations) ? jsTranslations[str] : str;
+};
+    //-->
+</script>        <style>
+    .banner {
+        height: auto;
+                background-position: center;
+    }
+</style>    </head>
+
+    <body class="page&#x20;korea-guide&#x20;dropdown-menu">    
+        <div id="offCanvas" class="off-canvas position-left" data-off-canvas>
+            <nav id="offcanvas-nav" aria-label="Main Navigation">
+<ul class="vertical menu accordion-menu" data-accordion-menu data-submenu-toggle="true">
+                                                        <li>
+                <a
+                    class="nav-header"
+                    href="../shanghai-buildings-map/index.html"
+                                        >
+                                                <span class=""></span>
+                                        建筑地图 · 건축 지도 · Architecture Map                </a>
+            </li>
+                                                                <li>
+                <a
+                    class="nav-header"
+                    href="../../item/q-f492423a13/index.html"
+                                        >
+                                                <span class=""></span>
+                                        资料库 · 자료실 · The Archive                </a>
+            </li>
+                                                                                <li class="dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="../specials/index.html">
+                        特别专题 · 특별 기획 · Special Features                    </a>
+                    
+<ul class="menu vertical nested">
+					        
+                      <li>
+                <a
+                    class="nav-header"
+                    href="../wukang/index.html"
+                                        >
+                                                <span class=""></span>
+                                        武康路 · 우캉로 · Wukang Road                </a>
+            </li>
+            				        
+                      <li>
+                <a
+                    class="nav-header"
+                    href="../songhu/index.html"
+                                        >
+                                                <span class=""></span>
+                                        淞沪会战 · 쑹후 전투 · The Battle of Shanghai                </a>
+            </li>
+            				        
+                      <li>
+                <a
+                    class="nav-header"
+                    href="../korea-special/index.html"
+                                        >
+                                                <span class=""></span>
+                                        大韩民国临时政府在上海 · 상하이의 대한민국 임시정부 · The Korean Provisional Government in Shanghai                </a>
+            </li>
+            </ul>
+                </li>
+                                                                            <li>
+                <a
+                    class="nav-header"
+                    href="../gallery/index.html"
+                                        >
+                                                <span class=""></span>
+                                        光影长廊 · 빛의 회랑 · Gallery of Light                </a>
+            </li>
+                                                                <li>
+                <a
+                    class="nav-header"
+                    href="../contact/index.html"
+                                        >
+                                                <span class=""></span>
+                                        联系我们 · 연락처 · Contact Us                </a>
+            </li>
+            </ul>
+</nav>        </div>
+        <div class="off-canvas-content" data-off-canvas-content>
+            <a id="skipnav" href="#content">Skip to main content</a>
+                        <header>
+                                <div class="top-bar" id="dropdown-bar">
+    <div class="top-bar-left">
+        <nav class="title-bar" data-responsive-toggle="responsive-menu" data-hide-for="large" aria-label="Mobile navigation">
+            <button class="menu-toggle" type="button" data-toggle="offCanvas" aria-label="Menu"><i class="fas fa-bars"></i></button>
+        </nav>
+                <h1 class="site-title"><a href="../../index.html"><span class="site-title-label ">상하이 역사자료</span></a></h1>
+    </div>
+    <nav class="top-bar-right" id="responsive-menu" aria-label="Main">
+        <div class="flex-fix">
+            <nav id="main-nav" aria-label="Main Navigation">
+<ul class="dropdown menu" data-dropdown-menu>
+                                                        <li>
+                <a
+                    class="nav-header"
+                    href="../shanghai-buildings-map/index.html"
+                                        >
+                                                <span class=""></span>
+                                        建筑地图 · 건축 지도 · Architecture Map                </a>
+            </li>
+                                                                <li>
+                <a
+                    class="nav-header"
+                    href="../../item/q-f492423a13/index.html"
+                                        >
+                                                <span class=""></span>
+                                        资料库 · 자료실 · The Archive                </a>
+            </li>
+                                                                                <li class="dropdown">
+                    <a class="dropdown-toggle" data-toggle="dropdown" href="../specials/index.html">
+                        特别专题 · 특별 기획 · Special Features                    </a>
+                    
+<ul class="menu vertical nested">
+					        
+                      <li>
+                <a
+                    class="nav-header"
+                    href="../wukang/index.html"
+                                        >
+                                                <span class=""></span>
+                                        武康路 · 우캉로 · Wukang Road                </a>
+            </li>
+            				        
+                      <li>
+                <a
+                    class="nav-header"
+                    href="../songhu/index.html"
+                                        >
+                                                <span class=""></span>
+                                        淞沪会战 · 쑹후 전투 · The Battle of Shanghai                </a>
+            </li>
+            				        
+                      <li>
+                <a
+                    class="nav-header"
+                    href="../korea-special/index.html"
+                                        >
+                                                <span class=""></span>
+                                        大韩民国临时政府在上海 · 상하이의 대한민국 임시정부 · The Korean Provisional Government in Shanghai                </a>
+            </li>
+            </ul>
+                </li>
+                                                                            <li>
+                <a
+                    class="nav-header"
+                    href="../gallery/index.html"
+                                        >
+                                                <span class=""></span>
+                                        光影长廊 · 빛의 회랑 · Gallery of Light                </a>
+            </li>
+                                                                <li>
+                <a
+                    class="nav-header"
+                    href="../contact/index.html"
+                                        >
+                                                <span class=""></span>
+                                        联系我们 · 연락처 · Contact Us                </a>
+            </li>
+            </ul>
+</nav>        </div>
+    </nav>
+    <button type="button" class="search-toggle closed button" aria-controls="search-form" aria-expanded="false" aria-label="Toggle search form"><i class="fas fa-search"></i></button>
+</div>
+<div id="search-container" class="closed">
+    <form action="../../item/index.html" id="search-form" aria-label="搜索 · 검색 · Search" role="search">
+    <input type="text" id="fulltext-search" name="q" value=""
+        placeholder="&#x641C;&#x7D22;&#x5EFA;&#x7B51;&#x3001;&#x4EBA;&#x7269;&#x3001;&#x5730;&#x70B9;&#x20;&#x2F;&#x20;&#xAC74;&#xCD95;&#xB7;&#xC778;&#xBB3C;&#xB7;&#xC7A5;&#xC18C;&#x20;&#xAC80;&#xC0C9;&#x20;&#x2F;&#x20;Search&#x20;buildings,&#x20;people,&#x20;places" aria-label="搜索 · 검색 · Search">
+    <button id="search-submit" type="submit" aria-label="搜索 · 검색 · Search" title="搜索 · 검색 · Search"><span class="o-icon-search" aria-hidden="true"></span></button>
+</form>
+</div>
+                            </header>
+                        <div id="content" role="main">
+                                
+
+
+<div id="blocks" class="blocks">
+    <div class="blocks-inner page-layout-normal" style=""><div class="block block-pageTitle" style=""><h2>寻访攻略 · 찾아가는 길 · Visiting Guide</h2>
+</div><div class="block block-html" style=""><p lang="zh-hans" class="lead" xml:lang="zh-hans">一天走完三处：从瑞金二路到鲁迅公园</p><p lang="ko" class="lead" xml:lang="ko">하루에 세 곳: 루이진2로에서 루쉰 공원까지</p><p lang="en" class="lead" xml:lang="en">Three Places in a Day: From Ruijin No. 2 Road to Lu Xun Park</p><ol class="shl-route"><li class="shl-stop"><span class="shl-stop-no">1</span><div class="shl-stop-body"><p class="shl-stop-name"><strong><span lang="zh-hans" xml:lang="zh-hans">临时政府诞生地</span><span lang="ko" xml:lang="ko">임시정부 수립지</span><span lang="en" xml:lang="en">Birthplace of the Government</span></strong></p><p class="shl-stop-addr"><span lang="zh-hans" xml:lang="zh-hans">瑞金二路50号</span><span lang="ko" xml:lang="ko">루이진2로 50호</span><span lang="en" xml:lang="en">50 Ruijin No. 2 Road</span></p><p class="shl-metro"><span class="shl-line shl-line-13">13</span><span lang="zh-hans" xml:lang="zh-hans">淮海中路站，步行约 7 分钟</span><span lang="ko" xml:lang="ko">화이하이중루역, 도보 약 7분</span><span lang="en" xml:lang="en">Huaihai Middle Road, ~7 min walk</span></p><p class="shl-metro"><span class="shl-line shl-line-1">1</span><span lang="zh-hans" xml:lang="zh-hans">陕西南路站（1、10、12号线），步行约 10 分钟</span><span lang="ko" xml:lang="ko">산시난루역(1·10·12호선), 도보 약 10분</span><span lang="en" xml:lang="en">South Shaanxi Road (Lines 1, 10, 12), ~10 min walk</span></p><p class="shl-stop-tip"><span lang="zh-hans" xml:lang="zh-hans">以外观寻访为主，请留意现场标识。</span><span lang="ko" xml:lang="ko">외관 위주로 둘러보며, 현장 표지를 확인하세요.</span><span lang="en" xml:lang="en">Mainly seen from outside; look for the plaque on site.</span></p></div></li><li class="shl-leg"><span class="shl-leg-arrow">↓</span><p><span lang="zh-hans" xml:lang="zh-hans">向东步行约 15–20 分钟（约 1.2 公里）；或乘 13号线 淮海中路站 → 一大会址·新天地站，1 站</span><span lang="ko" xml:lang="ko">동쪽으로 도보 약 15–20분(약 1.2km). 또는 13호선 화이하이중루역 → 이다후이즈·신톈디역, 1정거장</span><span lang="en" xml:lang="en">Walk east for 15–20 min (about 1.2 km), or take Line 13 one stop from Huaihai Middle Road to Xintiandi</span></p></li><li class="shl-stop"><span class="shl-stop-no">2</span><div class="shl-stop-body"><p class="shl-stop-name"><strong><span lang="zh-hans" xml:lang="zh-hans">马当路临时政府旧址</span><span lang="ko" xml:lang="ko">마당로 임시정부 청사</span><span lang="en" xml:lang="en">Madang Road Government Building</span></strong></p><p class="shl-stop-addr"><span lang="zh-hans" xml:lang="zh-hans">马当路306弄4号</span><span lang="ko" xml:lang="ko">마당로 306농 4호</span><span lang="en" xml:lang="en">No. 4, Lane 306, Madang Road</span></p><p class="shl-metro"><span class="shl-line shl-line-10">10</span><span lang="zh-hans" xml:lang="zh-hans">一大会址·新天地站（10、13号线），步行约 2–5 分钟</span><span lang="ko" xml:lang="ko">이다후이즈·신톈디역(10·13호선), 도보 약 2–5분</span><span lang="en" xml:lang="en">Xintiandi station (Lines 10, 13), ~2–5 min walk</span></p><p class="shl-metro"><span class="shl-line shl-line-1">1</span><span lang="zh-hans" xml:lang="zh-hans">一大会址·黄陂南路站（1、14号线），步行约 11 分钟</span><span lang="ko" xml:lang="ko">이다후이즈·황피난루역(1·14호선), 도보 약 11분</span><span lang="en" xml:lang="en">South Huangpi Road station (Lines 1, 14), ~11 min walk</span></p><p class="shl-stop-tip"><span lang="zh-hans" xml:lang="zh-hans">已辟为纪念馆，建议预留 1 小时；附近新天地可用餐。</span><span lang="ko" xml:lang="ko">기념관으로 운영되며 1시간 정도 여유를 두세요. 근처 신톈디에서 식사할 수 있습니다.</span><span lang="en" xml:lang="en">Now a memorial hall; allow about an hour. Xintiandi nearby for lunch.</span></p></div></li><li class="shl-leg"><span class="shl-leg-arrow">↓</span><p><span lang="zh-hans" xml:lang="zh-hans">乘 10号线 坐 1 站到老西门站，换乘 8号线（往市光路方向）到虹口足球场站，全程约 35–45 分钟</span><span lang="ko" xml:lang="ko">10호선으로 1정거장 이동해 라오시먼역에서 8호선(스광로 방면)으로 갈아타고 훙커우축구장역 하차, 총 35–45분</span><span lang="en" xml:lang="en">Take Line 10 one stop to Laoximen, change to Line 8 (towards Shiguang Road) and ride to Hongkou Football Stadium; 35–45 minutes in all</span></p></li><li class="shl-stop"><span class="shl-stop-no">3</span><div class="shl-stop-body"><p class="shl-stop-name"><strong><span lang="zh-hans" xml:lang="zh-hans">虹口公园（今鲁迅公园）</span><span lang="ko" xml:lang="ko">훙커우 공원 (현 루쉰 공원)</span><span lang="en" xml:lang="en">Hongkew Park (now Lu Xun Park)</span></strong></p><p class="shl-stop-addr"><span lang="zh-hans" xml:lang="zh-hans">四川北路2288号</span><span lang="ko" xml:lang="ko">쓰촨베이로 2288호</span><span lang="en" xml:lang="en">2288 North Sichuan Road</span></p><p class="shl-metro"><span class="shl-line shl-line-3">3</span><span lang="zh-hans" xml:lang="zh-hans">虹口足球场站（3、8号线），步行约 8 分钟</span><span lang="ko" xml:lang="ko">훙커우축구장역(3·8호선), 도보 약 8분</span><span lang="en" xml:lang="en">Hongkou Football Stadium (Lines 3, 8), ~8 min walk</span></p><p class="shl-stop-tip"><span lang="zh-hans" xml:lang="zh-hans">纪念尹奉吉的梅亭在园内梅园中，可顺访园内的鲁迅纪念馆。</span><span lang="ko" xml:lang="ko">윤봉길 의사를 기리는 매정은 공원 안 매원에 있습니다. 공원 안 루쉰 기념관도 함께 둘러볼 수 있습니다.</span><span lang="en" xml:lang="en">The Plum Pavilion honouring Yun Bong-gil is in the park's plum garden; the Lu Xun Memorial Hall is in the park too.</span></p></div></li></ol><div class="callout shl-note"><p lang="zh-hans" xml:lang="zh-hans"><strong>一日寻访建议</strong>　上午先到瑞金二路看诞生地，步行到马当路参观纪念馆，中午在新天地用餐；下午乘地铁去鲁迅公园，在梅亭前停一停，再顺访鲁迅纪念馆。全程约 5–6 小时。</p><p lang="ko" xml:lang="ko"><strong>하루 코스 제안</strong>　오전에 루이진2로의 수립지를 본 뒤 걸어서 마당로 기념관으로, 점심은 신톈디에서. 오후에는 지하철로 루쉰 공원에 가서 매정 앞에 잠시 머물고, 루쉰 기념관도 들러 보세요. 전체 약 5–6시간.</p><p lang="en" xml:lang="en"><strong>A day's route</strong>　Morning: the birthplace on Ruijin No. 2 Road, then walk to the Madang Road memorial hall; lunch at Xintiandi. Afternoon: metro to Lu Xun Park, pause at the Plum Pavilion, and visit the Lu Xun Memorial Hall. About 5–6 hours in all.</p></div><div class="callout shl-note shl-quiet"><p lang="zh-hans" xml:lang="zh-hans"><strong>出发前</strong>　纪念馆的开放时间、是否需要预约以及园内梅园的门票会有调整，请以官方公告为准；参观纪念馆建议携带护照或身份证。车站与距离依据公开地理数据计算，步行时间为估算。</p><p lang="ko" xml:lang="ko"><strong>출발 전에</strong>　기념관 개방 시간, 예약 필요 여부, 공원 내 매원 입장료는 바뀔 수 있으니 공식 안내를 확인하세요. 기념관 관람 시 여권이나 신분증을 지참하는 것이 좋습니다. 역과 거리는 공개 지리 데이터로 계산했으며, 도보 시간은 추정치입니다.</p><p lang="en" xml:lang="en"><strong>Before you go</strong>　Opening hours, booking rules and the plum-garden ticket change; check the official notices. Bring a passport or ID for the memorial hall. Stations and distances were worked out from open map data; walking times are estimates.</p></div><div class="callout shl-note shl-links"><p lang="zh-hans" xml:lang="zh-hans"><strong>官方网站与参考</strong></p><p lang="ko" xml:lang="ko"><strong>공식 웹사이트와 참고</strong></p><p lang="en" xml:lang="en"><strong>Official sites &amp; references</strong></p><ul><li><strong><span lang="zh-hans" xml:lang="zh-hans">马当路临时政府旧址</span><span lang="ko" xml:lang="ko">마당로 임시정부 청사</span><span lang="en" xml:lang="en">Madang Road Government Building</span></strong>　<a href="http://dh.huangpuqu.sh.cn"><span lang="zh-hans" xml:lang="zh-hans">管理处网站（中文）</span><span lang="ko" xml:lang="ko">관리처 웹사이트(중국어)</span><span lang="en" xml:lang="en">Management office website (Chinese)</span> ↗</a>　<a href="https://govt.chinadaily.com.cn/s/201906/13/WS5d01b00e498e079e68022d30/shanghai-former-provisional-government-site-of-the-republic-of-korea.html"><span lang="zh-hans" xml:lang="zh-hans">中国日报政务频道介绍（英文）</span><span lang="ko" xml:lang="ko">중국일보 정부 채널 소개(영어)</span><span lang="en" xml:lang="en">China Daily government channel (English)</span> ↗</a></li><li><strong><span lang="zh-hans" xml:lang="zh-hans">鲁迅公园</span><span lang="ko" xml:lang="ko">루쉰 공원</span><span lang="en" xml:lang="en">Lu Xun Park</span></strong>　<a href="https://english.shanghai.gov.cn/en-ScenicSpots/20250321/4c723d5d75064d0da60ae2be855ac702.html"><span lang="zh-hans" xml:lang="zh-hans">上海市政府景点介绍（英文）</span><span lang="ko" xml:lang="ko">상하이시 정부 관광지 소개(영어)</span><span lang="en" xml:lang="en">Shanghai government scenic-spot page (English)</span> ↗</a></li><li><strong><span lang="zh-hans" xml:lang="zh-hans">上海鲁迅纪念馆（园内）</span><span lang="ko" xml:lang="ko">상하이 루쉰 기념관(공원 안)</span><span lang="en" xml:lang="en">Shanghai Lu Xun Museum (in the park)</span></strong>　<a href="http://www.luxunmuseum.cn"><span lang="zh-hans" xml:lang="zh-hans">纪念馆官网（中文）</span><span lang="ko" xml:lang="ko">기념관 공식 웹사이트(중국어)</span><span lang="en" xml:lang="en">Museum website (Chinese)</span> ↗</a></li><li><strong><span lang="zh-hans" xml:lang="zh-hans">临时政府诞生地</span><span lang="ko" xml:lang="ko">임시정부 수립지</span><span lang="en" xml:lang="en">Birthplace of the Government</span></strong>　<span lang="zh-hans" xml:lang="zh-hans">暂无官方网站</span><span lang="ko" xml:lang="ko">공식 웹사이트 없음</span><span lang="en" xml:lang="en">No official website</span></li></ul><p lang="zh-hans" class="shl-links-note" xml:lang="zh-hans">部分中文网站在中国大陆以外可能无法打开或打开较慢。</p><p lang="ko" class="shl-links-note" xml:lang="ko">일부 중국어 웹사이트는 중국 본토 밖에서 열리지 않거나 느릴 수 있습니다.</p><p lang="en" class="shl-links-note" xml:lang="en">Some Chinese sites may not open, or may be slow, outside mainland China.</p></div></div><div class="block block-html" style=""><h3 lang="zh-hans" class="shl-section" xml:lang="zh-hans">三处位置</h3><h3 lang="ko" class="shl-section" xml:lang="ko">세 곳의 위치</h3><h3 lang="en" class="shl-section" xml:lang="en">Where They Are</h3></div><div class="block block-mappingMapQuery" style=""><div class="mapping-block">
+
+    
+    <div class="mapping-map" style="height:500px;"
+        data-data="{&quot;basemap_provider&quot;:&quot;Esri.WorldGrayCanvas&quot;,&quot;min_zoom&quot;:null,&quot;max_zoom&quot;:null,&quot;scroll_wheel_zoom&quot;:&quot;click&quot;,&quot;bounds&quot;:&quot;121.452,31.208,121.488,31.280&quot;,&quot;overlay_mode&quot;:&quot;&quot;,&quot;overlays&quot;:[],&quot;timeline&quot;:{&quot;title_headline&quot;:null,&quot;title_text&quot;:null,&quot;fly_to&quot;:null,&quot;show_contemporaneous&quot;:null,&quot;timeline_theme&quot;:null,&quot;timenav_position&quot;:null,&quot;data_type_properties&quot;:null},&quot;query&quot;:&quot;item_set_id=12&amp;resource_class_id=32&amp;property%5B0%5D%5Bproperty%5D=3&amp;property%5B0%5D%5Btype%5D=eq&amp;property%5B0%5D%5Btext%5D=%E9%9F%A9%E5%9B%BD%E7%9B%B8%E5%85%B3%E5%8F%B2%E8%BF%B9&quot;}"
+        data-disable-clustering="0"
+        data-basemap-provider=""
+        data-features-url="/s/shanghaihistory/mapping/index/get-features"
+        data-feature-popup-content-url="/s/shanghaihistory/mapping/index/get-feature-popup-content"
+        data-items-query="{&quot;item_set_id&quot;:&quot;12&quot;,&quot;resource_class_id&quot;:&quot;32&quot;,&quot;property&quot;:[{&quot;property&quot;:&quot;3&quot;,&quot;type&quot;:&quot;eq&quot;,&quot;text&quot;:&quot;\u97e9\u56fd\u76f8\u5173\u53f2\u8ff9&quot;}]}"
+        data-features-query="[]">
+    </div>
+
+</div>
+</div><div class="block block-html" style=""><div class="shl-callouts"><div class="shl-callout shl-left"><a href="../../item/677/index.html"><strong><span lang="zh-hans" xml:lang="zh-hans">临时政府诞生地</span><span lang="ko" xml:lang="ko">임시정부 수립지</span><span lang="en" xml:lang="en">Birthplace of the Government</span></strong><span class="shl-callout-note"><span lang="zh-hans" xml:lang="zh-hans">1919 · 瑞金二路</span><span lang="ko" xml:lang="ko">1919 · 루이진2로</span><span lang="en" xml:lang="en">1919 · Ruijin No. 2 Road</span></span></a></div><div class="shl-callout shl-left"><a href="../../item/678/index.html"><strong><span lang="zh-hans" xml:lang="zh-hans">马当路临时政府旧址</span><span lang="ko" xml:lang="ko">마당로 임시정부 청사</span><span lang="en" xml:lang="en">Madang Road Government Building</span></strong><span class="shl-callout-note"><span lang="zh-hans" xml:lang="zh-hans">1926–1932 · 普庆里4号</span><span lang="ko" xml:lang="ko">1926–1932 · 보경리 4호</span><span lang="en" xml:lang="en">1926–1932 · No. 4, Puqing Li</span></span></a></div><div class="shl-callout shl-right"><a href="../../item/679/index.html"><strong><span lang="zh-hans" xml:lang="zh-hans">虹口公园</span><span lang="ko" xml:lang="ko">훙커우 공원</span><span lang="en" xml:lang="en">Hongkew Park</span></strong><span class="shl-callout-note"><span lang="zh-hans" xml:lang="zh-hans">1932.4.29 · 尹奉吉义举</span><span lang="ko" xml:lang="ko">1932.4.29 · 윤봉길 의거</span><span lang="en" xml:lang="en">29 April 1932 · Yun Bong-gil</span></span></a></div></div></div><div class="block block-html" style=""><p class="text-center"><a class="button" href="../korea-special/index.html"><span lang="zh-hans" xml:lang="zh-hans">← 回到特别专题</span><span lang="ko" xml:lang="ko">← 특별 기획으로 돌아가기</span><span lang="en" xml:lang="en">← Back to the Special Feature</span></a></p></div></div></div>
+            </div>
+            <footer>
+                                    <div class="shl-footer">
+    <div class="shl-footer-grid">
+        <div class="shl-footer-about">
+            <p class="shl-footer-name"><span lang="zh-Hans">上海历史资料</span><span lang="ko">상하이 역사자료</span><span lang="en">Shanghai History Archive</span></p>
+            <p><span lang="zh-Hans">上海图书馆开放数据里的老建筑与历史事件，以中文、韩文、英文三种语言呈现。</span><span lang="ko">상하이도서관 오픈 데이터 속 옛 건축과 역사적 사건을 중국어·한국어·영어로 소개합니다.</span><span lang="en">Old buildings and historical events from the Shanghai Library open data, in Chinese, Korean and English.</span></p>
+        </div>
+        <nav class="shl-footer-nav" aria-label="Footer">
+            <p class="shl-footer-h"><span lang="zh-Hans">浏览</span><span lang="ko">둘러보기</span><span lang="en">Explore</span></p>
+            <ul class="shl-footer-links">
+    <li>
+        <a href="../shanghai-buildings-map/index.html">建筑地图 · 건축 지도 · Architecture Map</a>
+    </li>
+    <li>
+        <a href="../../item/q-f492423a13/index.html">资料库 · 자료실 · The Archive</a>
+    </li>
+    <li>
+        <a href="../specials/index.html">特别专题 · 특별 기획 · Special Features</a>
+    </li>
+    <li>
+        <a href="../gallery/index.html">光影长廊 · 빛의 회랑 · Gallery of Light</a>
+    </li>
+    <li>
+        <a href="../contact/index.html">联系我们 · 연락처 · Contact Us</a>
+    </li>
+</ul>        </nav>
+        <div class="shl-footer-source">
+            <p class="shl-footer-h"><span lang="zh-Hans">数据与图片</span><span lang="ko">자료와 사진</span><span lang="en">Data &amp; images</span></p>
+            <p><span lang="zh-Hans">资料来源：上海图书馆开放数据平台。</span><span lang="ko">자료 출처: 상하이도서관 오픈 데이터 플랫폼.</span><span lang="en">Data: Shanghai Library Open Data Platform.</span></p>
+            <p><span lang="zh-Hans">照片的作者与许可写在各自的建筑页面上。</span><span lang="ko">사진의 저작자와 라이선스는 각 건축 페이지에 있습니다.</span><span lang="en">Photo credits and licences are given on each building page.</span></p>
+                    </div>
+    </div>
+    <p class="shl-footer-base">© 2026 <span lang="zh-Hans">上海历史资料</span><span lang="ko">상하이 역사자료</span><span lang="en">Shanghai History Archive</span> · Omeka S</p>
+</div>
+                            </footer>
+        </div>
+        <script>
+          $(document).foundation();
+        </script>
+    </body>
+</html>

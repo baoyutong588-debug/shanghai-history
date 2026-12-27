@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/345", "@type": "o-module-mapping:Feature", "o:id": 345, "o:item": {"@id": "http://localhost:8080/api/items/498", "o:id": 498}, "o:media": null, "o:label": "平凉路桥遗址", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.527179, 31.2621739]}]

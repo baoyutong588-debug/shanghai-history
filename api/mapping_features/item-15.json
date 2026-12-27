@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/252", "@type": "o-module-mapping:Feature", "o:id": 252, "o:item": {"@id": "http://localhost:8080/api/items/15", "o:id": 15}, "o:media": null, "o:label": "陶晶孙旧居", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.4772644, 31.259833]}]

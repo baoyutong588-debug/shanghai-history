@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/394", "@type": "o-module-mapping:Feature", "o:id": 394, "o:item": {"@id": "http://localhost:8080/api/items/547", "o:id": 547}, "o:media": null, "o:label": "上海音乐学院附校", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.4457122, 31.2103688]}]

@@ -1,0 +1,1 @@
+[{"@context": "http://localhost:8080/api-context", "@id": "http://localhost:8080/api/mapping_features/501", "@type": "o-module-mapping:Feature", "o:id": 501, "o:item": {"@id": "http://localhost:8080/api/items/597", "o:id": 597}, "o:media": null, "o:label": "杜家祠堂", "o-module-mapping:geography-type": "Point", "o-module-mapping:geography-coordinates": [121.5761936, 31.3087589]}]
