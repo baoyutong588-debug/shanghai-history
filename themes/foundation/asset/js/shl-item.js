@@ -60,7 +60,7 @@
     document.addEventListener('DOMContentLoaded', function () {
         var body = document.body;
         if (!body.classList.contains('item') || !body.classList.contains('show')) { return; }
-        var m = location.pathname.match(/^(\/s\/[^/]+)\/item\/(\d+)/);
+        var m = location.pathname.match(/(\/s\/[^/]+)\/item\/(\d+)/);
         var titleBox = document.querySelector('#content .resource-title');
         if (!m || !titleBox) { return; }
         var sitePath = m[1], id = Number(m[2]);

@@ -4,6 +4,18 @@
     var me = document.currentScript;
     var BASE = me.src.replace(/static-shim\.js(\?.*)?$/, '');
     var SITE = '/s/shanghaihistory';
+    var ARCHIVE = 's/shanghaihistory/item/index.html';
+    var realFetch = window.fetch.bind(window);
+    window.SHL_STATIC = {BASE: BASE, ARCHIVE: ARCHIVE, fetch: realFetch};
+    // The archive page with a query (?q=…, filters): static-search.js works out the results in the browser.
+    var here = location.href.split(/[?#]/)[0];
+    var searching = location.search.length > 1 &&
+        (here === BASE + ARCHIVE || here === BASE + ARCHIVE.replace(/index\.html$/, ''));
+    if (searching) {
+        document.documentElement.classList.add('shl-static-searching');
+        document.write('<style>html.shl-static-searching .shl-archive-grid,html.shl-static-searching .shl-archive-pages,' +
+            'html.shl-static-searching .shl-archive-status{visibility:hidden}</style>');
+    }
     function fnv(s) {
         var b = new TextEncoder().encode(s), h = 0x811c9dc5;
         for (var i = 0; i < b.length; i++) { h ^= b[i]; h = Math.imul(h, 0x01000193) >>> 0; }
@@ -36,7 +48,6 @@
     }
 
     // The theme scripts' fetch() calls.
-    var realFetch = window.fetch.bind(window);
     var LOCALHOST = /https?:\/\/localhost:8080\//g;
     function json(text) { return new Response(text, {headers: {'Content-Type': 'application/json'}}); }
     function apiFile(path) {
@@ -47,6 +58,7 @@
     }
     window.fetch = function (input, init) {
         var u = typeof input === 'string' ? input : input.url, m;
+        if (u.indexOf(BASE) === 0) { return realFetch(input, init); }   // already a saved file
         if (u.indexOf(location.origin) === 0) { u = u.slice(location.origin.length); }
         if ((m = u.match(/^\/api\/items\?(.*)$/))) {
             var ids = [];
@@ -75,8 +87,10 @@
         var h = a.getAttribute('href');
         if (!h || h.charAt(0) !== '/' || h.charAt(1) === '/') { return; }
         var hash = h.indexOf('#') !== -1 ? h.slice(h.indexOf('#')) : '';
-        var path = h.split('#')[0];
-        if (path.indexOf('?') !== -1 || path.indexOf(SITE) !== 0) { a.setAttribute('href', local('offline.html')); return; }
+        var path = h.split('#')[0], query = path.split('?')[1];
+        path = path.split('?')[0].replace(/\/$/, '');
+        if (path === SITE + '/item' && query && query.indexOf('dossier=') === -1) { a.setAttribute('href', BASE + ARCHIVE + '?' + query); return; }
+        if (query || path.indexOf(SITE) !== 0) { a.setAttribute('href', local('offline.html')); return; }
         a.setAttribute('href', local(path.replace(/\/$/, '') + '/index.html') + hash);
     }
     function fixAll(root) { Array.prototype.forEach.call((root || document).querySelectorAll('a[href^="/"]'), fix); }
@@ -91,18 +105,25 @@
                 });
             });
         }).observe(document.body, {childList: true, subtree: true});
-        // Search and filter forms cannot work without the server.
+        // Search forms (the archive's, the header's): open the archive page with the query; static-search.js
+        // runs it there.
+        var KEEP = /^(q|person|photo|type|sort|yfrom|yto)$|^(btype|etype|district|category|style|period)\[\]$/;
         Array.prototype.forEach.call(document.querySelectorAll('form'), function (f) {
-            f.addEventListener('submit', function (e) { e.preventDefault(); alert(NOTICE[lang()]); }, true);
+            f.addEventListener('submit', function (e) {
+                e.preventDefault();
+                var parts = [];
+                new FormData(f).forEach(function (v, k) {
+                    v = String(v).trim();
+                    if (k === 'fulltext_search') { k = 'q'; }
+                    if (v !== '' && KEEP.test(k)) { parts.push(encodeURIComponent(k) + '=' + encodeURIComponent(v)); }
+                });
+                location.href = BASE + ARCHIVE + (parts.length ? '?' + parts.join('&') : '');
+            }, true);
         });
-        // A short note on archive pages.
-        var title = document.querySelector('.shl-archive-title');
-        if (title) {
-            var p = document.createElement('p');
-            p.className = 'callout shl-note';
-            p.innerHTML = '<span lang="zh-Hans">' + NOTICE.zh + '</span><span lang="ko">' + NOTICE.ko +
-                '</span><span lang="en">' + NOTICE.en + '</span>';
-            title.parentNode.insertBefore(p, title.nextSibling);
+        if (searching) {
+            var s = document.createElement('script');
+            s.src = BASE + 'static-search.js';
+            document.body.appendChild(s);
         }
     });
 })();

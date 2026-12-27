@@ -26,7 +26,7 @@
 
     document.addEventListener('DOMContentLoaded', function () {
         if (!document.body.classList.contains('item') || !document.body.classList.contains('show')) { return; }
-        var m = location.pathname.match(/^(\/s\/[^/]+)\/item\/(\d+)/);
+        var m = location.pathname.match(/(\/s\/[^/]+)\/item\/(\d+)/);
         var content = document.getElementById('content');
         if (!m || !content) { return; }
         var sitePath = m[1], id = m[2];
